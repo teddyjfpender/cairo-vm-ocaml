@@ -20,3 +20,5 @@ To rebuild all programs, verify the pinned fixture identities and replay all eig
 ```sh
 python3 bench/pq_span/integrated/replay.py "$perseverance" "$bindings" "$new_output" --pairs 1
 ```
+
+In the BLAKE2s transfer, the remaining prefix scan consumed 41,251 instructions, byte validation 39,806 and unsigned division 39,012. Their sum alone is 120,069, compared with a 38,746-step budget for 100× over the original BLAKE2s transfer. The corresponding BLAKE3 budget is 80,356 steps. Reaching those budgets requires changes to the trie witness search or its Cairo representation as well as hashing.
