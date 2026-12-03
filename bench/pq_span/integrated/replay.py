@@ -69,6 +69,16 @@ def main():
                         raise ValueError(f"{name} {mode} differs from the pinned step count")
                 print(name, receipt["median_paired_ratios"], flush=True)
 
+    for suite, other in (("blake2s", "blake3"), ("blake3", "blake2s")):
+        for case, workload in (("source", "source"), ("state", "declare"), ("transactions", "tx")):
+            attempt = subprocess.run(
+                [program, out / f"{suite}-{case}/program.json", out / f"{other}-{workload}.input",
+                 out / f"{other}-{workload}.output", "200000000"],
+                capture_output=True, text=True,
+            )
+            if attempt.returncode == 0 or "ASSERT_EQ" not in attempt.stderr:
+                raise ValueError(f"{suite} {case} did not reject the opposite suite inside Cairo")
+
 
 if __name__ == "__main__":
     main()
