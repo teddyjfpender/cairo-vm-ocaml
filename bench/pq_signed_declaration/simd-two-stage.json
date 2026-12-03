@@ -1,0 +1,1486 @@
+{
+  "public_bytes": [
+    142,
+    110
+  ],
+  "vm_sha256": "a2d21f0b4327b73acce9918a48af62269a23aab69dd0daae67efd6bee9e7786c",
+  "pins": {
+    "old-tx.packed": "af412058bd53edd6b1d4ff6483fc9290a336216214fd0d9a289530cf02413e3c",
+    "2-payload": "f74b0ca710f2e5fb2f964ea0a247418f31ebd89bd0d9294cb99494a2900272dd",
+    "2-tx-checked.out": "01ed21e25477b302eeccda431d7bf9419e215b79faa3a382383a1b143f88e98f",
+    "old-state.packed": "44d216c39f876dd75430f2800e3c016b3cce836cc7ea5a06f2a4f1a0fef791d0",
+    "2-state": "aa7f3d0795f456fce2f576b468edd80311f6befecd8a32d891e1122be4667b51",
+    "2-state-checked.out": "070a9b81168442c6adcc2e0b5effb5a233007bbe9259bfece54880a6031612e3",
+    "current-transactions.packed": "f6b5119225027afaf08236ff4d1d3928036931f341f3e2eb795108a22635f230",
+    "current-state.packed": "b6bf38dff69f5c3a1c234d6091450f543333d90ff62ff44824bece1cfe0cb5ea",
+    "blake2s-transactions.packed": "f3fd6529f1023c56b00181a1061332a393c9ef08d2b28a44f9126c21196866bb",
+    "blake2s-simd-forest.packed": "709ba065bdb1ee1f612af2a9277af5c700516cd837e4a4b0bb49122a05be3270",
+    "blake2s.forest": "b312203f44d723382eb27900b916100bb3874d50c35031b94e450a42210f41b6"
+  },
+  "samples": [
+    {
+      "historical": {
+        "stages": [
+          {
+            "steps": 19802501,
+            "public_bytes": 142,
+            "vm_seconds": 0.106355,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 18638816,
+            "public_bytes": 110,
+            "vm_seconds": 0.127294,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 38441317,
+        "vm_seconds": 0.233649,
+        "wall_seconds": 0.251344166
+      },
+      "four_word": {
+        "stages": [
+          {
+            "steps": 4034582,
+            "public_bytes": 142,
+            "vm_seconds": 0.039636,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 5415582,
+            "public_bytes": 110,
+            "vm_seconds": 0.041813,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 9450164,
+        "vm_seconds": 0.081449,
+        "wall_seconds": 0.095567291
+      },
+      "candidate": {
+        "stages": [
+          {
+            "steps": 9483,
+            "public_bytes": 142,
+            "vm_seconds": 0.00097,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 23023,
+            "public_bytes": 110,
+            "vm_seconds": 0.002314,
+            "blake2s_batches": 1
+          }
+        ],
+        "steps": 32506,
+        "vm_seconds": 0.003284,
+        "wall_seconds": 0.012804417
+      }
+    },
+    {
+      "historical": {
+        "stages": [
+          {
+            "steps": 19802501,
+            "public_bytes": 142,
+            "vm_seconds": 0.107407,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 18638816,
+            "public_bytes": 110,
+            "vm_seconds": 0.134033,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 38441317,
+        "vm_seconds": 0.24144000000000002,
+        "wall_seconds": 0.2598205
+      },
+      "candidate": {
+        "stages": [
+          {
+            "steps": 9483,
+            "public_bytes": 142,
+            "vm_seconds": 0.000921,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 23023,
+            "public_bytes": 110,
+            "vm_seconds": 0.00226,
+            "blake2s_batches": 1
+          }
+        ],
+        "steps": 32506,
+        "vm_seconds": 0.003181,
+        "wall_seconds": 0.011984084
+      },
+      "four_word": {
+        "stages": [
+          {
+            "steps": 4034582,
+            "public_bytes": 142,
+            "vm_seconds": 0.039925,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 5415582,
+            "public_bytes": 110,
+            "vm_seconds": 0.042504,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 9450164,
+        "vm_seconds": 0.082429,
+        "wall_seconds": 0.096119625
+      }
+    },
+    {
+      "four_word": {
+        "stages": [
+          {
+            "steps": 4034582,
+            "public_bytes": 142,
+            "vm_seconds": 0.040134,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 5415582,
+            "public_bytes": 110,
+            "vm_seconds": 0.041475,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 9450164,
+        "vm_seconds": 0.081609,
+        "wall_seconds": 0.09551625
+      },
+      "historical": {
+        "stages": [
+          {
+            "steps": 19802501,
+            "public_bytes": 142,
+            "vm_seconds": 0.102991,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 18638816,
+            "public_bytes": 110,
+            "vm_seconds": 0.126014,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 38441317,
+        "vm_seconds": 0.229005,
+        "wall_seconds": 0.247270625
+      },
+      "candidate": {
+        "stages": [
+          {
+            "steps": 9483,
+            "public_bytes": 142,
+            "vm_seconds": 0.000914,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 23023,
+            "public_bytes": 110,
+            "vm_seconds": 0.002344,
+            "blake2s_batches": 1
+          }
+        ],
+        "steps": 32506,
+        "vm_seconds": 0.003258,
+        "wall_seconds": 0.012419959
+      }
+    },
+    {
+      "four_word": {
+        "stages": [
+          {
+            "steps": 4034582,
+            "public_bytes": 142,
+            "vm_seconds": 0.037536,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 5415582,
+            "public_bytes": 110,
+            "vm_seconds": 0.04496,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 9450164,
+        "vm_seconds": 0.082496,
+        "wall_seconds": 0.095462959
+      },
+      "candidate": {
+        "stages": [
+          {
+            "steps": 9483,
+            "public_bytes": 142,
+            "vm_seconds": 0.000928,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 23023,
+            "public_bytes": 110,
+            "vm_seconds": 0.002187,
+            "blake2s_batches": 1
+          }
+        ],
+        "steps": 32506,
+        "vm_seconds": 0.003115,
+        "wall_seconds": 0.012072291
+      },
+      "historical": {
+        "stages": [
+          {
+            "steps": 19802501,
+            "public_bytes": 142,
+            "vm_seconds": 0.107456,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 18638816,
+            "public_bytes": 110,
+            "vm_seconds": 0.129021,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 38441317,
+        "vm_seconds": 0.236477,
+        "wall_seconds": 0.252746167
+      }
+    },
+    {
+      "candidate": {
+        "stages": [
+          {
+            "steps": 9483,
+            "public_bytes": 142,
+            "vm_seconds": 0.000943,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 23023,
+            "public_bytes": 110,
+            "vm_seconds": 0.002524,
+            "blake2s_batches": 1
+          }
+        ],
+        "steps": 32506,
+        "vm_seconds": 0.0034670000000000005,
+        "wall_seconds": 0.012741083
+      },
+      "historical": {
+        "stages": [
+          {
+            "steps": 19802501,
+            "public_bytes": 142,
+            "vm_seconds": 0.105574,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 18638816,
+            "public_bytes": 110,
+            "vm_seconds": 0.123181,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 38441317,
+        "vm_seconds": 0.228755,
+        "wall_seconds": 0.245766
+      },
+      "four_word": {
+        "stages": [
+          {
+            "steps": 4034582,
+            "public_bytes": 142,
+            "vm_seconds": 0.036588,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 5415582,
+            "public_bytes": 110,
+            "vm_seconds": 0.040874,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 9450164,
+        "vm_seconds": 0.077462,
+        "wall_seconds": 0.090720125
+      }
+    },
+    {
+      "candidate": {
+        "stages": [
+          {
+            "steps": 9483,
+            "public_bytes": 142,
+            "vm_seconds": 0.000803,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 23023,
+            "public_bytes": 110,
+            "vm_seconds": 0.0021,
+            "blake2s_batches": 1
+          }
+        ],
+        "steps": 32506,
+        "vm_seconds": 0.0029029999999999998,
+        "wall_seconds": 0.011845708
+      },
+      "four_word": {
+        "stages": [
+          {
+            "steps": 4034582,
+            "public_bytes": 142,
+            "vm_seconds": 0.038065,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 5415582,
+            "public_bytes": 110,
+            "vm_seconds": 0.041887,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 9450164,
+        "vm_seconds": 0.079952,
+        "wall_seconds": 0.093774416
+      },
+      "historical": {
+        "stages": [
+          {
+            "steps": 19802501,
+            "public_bytes": 142,
+            "vm_seconds": 0.110927,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 18638816,
+            "public_bytes": 110,
+            "vm_seconds": 0.124283,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 38441317,
+        "vm_seconds": 0.23521,
+        "wall_seconds": 0.252235666
+      }
+    },
+    {
+      "historical": {
+        "stages": [
+          {
+            "steps": 19802501,
+            "public_bytes": 142,
+            "vm_seconds": 0.106765,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 18638816,
+            "public_bytes": 110,
+            "vm_seconds": 0.128075,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 38441317,
+        "vm_seconds": 0.23484,
+        "wall_seconds": 0.252754584
+      },
+      "four_word": {
+        "stages": [
+          {
+            "steps": 4034582,
+            "public_bytes": 142,
+            "vm_seconds": 0.037024,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 5415582,
+            "public_bytes": 110,
+            "vm_seconds": 0.040104,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 9450164,
+        "vm_seconds": 0.077128,
+        "wall_seconds": 0.090559959
+      },
+      "candidate": {
+        "stages": [
+          {
+            "steps": 9483,
+            "public_bytes": 142,
+            "vm_seconds": 0.000893,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 23023,
+            "public_bytes": 110,
+            "vm_seconds": 0.002127,
+            "blake2s_batches": 1
+          }
+        ],
+        "steps": 32506,
+        "vm_seconds": 0.00302,
+        "wall_seconds": 0.011904666
+      }
+    },
+    {
+      "historical": {
+        "stages": [
+          {
+            "steps": 19802501,
+            "public_bytes": 142,
+            "vm_seconds": 0.101868,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 18638816,
+            "public_bytes": 110,
+            "vm_seconds": 0.122996,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 38441317,
+        "vm_seconds": 0.224864,
+        "wall_seconds": 0.241097375
+      },
+      "candidate": {
+        "stages": [
+          {
+            "steps": 9483,
+            "public_bytes": 142,
+            "vm_seconds": 0.000901,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 23023,
+            "public_bytes": 110,
+            "vm_seconds": 0.002173,
+            "blake2s_batches": 1
+          }
+        ],
+        "steps": 32506,
+        "vm_seconds": 0.003074,
+        "wall_seconds": 0.011761125
+      },
+      "four_word": {
+        "stages": [
+          {
+            "steps": 4034582,
+            "public_bytes": 142,
+            "vm_seconds": 0.036686,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 5415582,
+            "public_bytes": 110,
+            "vm_seconds": 0.040052,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 9450164,
+        "vm_seconds": 0.076738,
+        "wall_seconds": 0.089692958
+      }
+    },
+    {
+      "four_word": {
+        "stages": [
+          {
+            "steps": 4034582,
+            "public_bytes": 142,
+            "vm_seconds": 0.036127,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 5415582,
+            "public_bytes": 110,
+            "vm_seconds": 0.040957,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 9450164,
+        "vm_seconds": 0.077084,
+        "wall_seconds": 0.08934675
+      },
+      "historical": {
+        "stages": [
+          {
+            "steps": 19802501,
+            "public_bytes": 142,
+            "vm_seconds": 0.10102,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 18638816,
+            "public_bytes": 110,
+            "vm_seconds": 0.123518,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 38441317,
+        "vm_seconds": 0.22453800000000002,
+        "wall_seconds": 0.241457
+      },
+      "candidate": {
+        "stages": [
+          {
+            "steps": 9483,
+            "public_bytes": 142,
+            "vm_seconds": 0.000887,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 23023,
+            "public_bytes": 110,
+            "vm_seconds": 0.002158,
+            "blake2s_batches": 1
+          }
+        ],
+        "steps": 32506,
+        "vm_seconds": 0.003045,
+        "wall_seconds": 0.011385833
+      }
+    },
+    {
+      "four_word": {
+        "stages": [
+          {
+            "steps": 4034582,
+            "public_bytes": 142,
+            "vm_seconds": 0.03646,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 5415582,
+            "public_bytes": 110,
+            "vm_seconds": 0.041338,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 9450164,
+        "vm_seconds": 0.077798,
+        "wall_seconds": 0.09007475
+      },
+      "candidate": {
+        "stages": [
+          {
+            "steps": 9483,
+            "public_bytes": 142,
+            "vm_seconds": 0.000921,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 23023,
+            "public_bytes": 110,
+            "vm_seconds": 0.002187,
+            "blake2s_batches": 1
+          }
+        ],
+        "steps": 32506,
+        "vm_seconds": 0.003108,
+        "wall_seconds": 0.0116285
+      },
+      "historical": {
+        "stages": [
+          {
+            "steps": 19802501,
+            "public_bytes": 142,
+            "vm_seconds": 0.102047,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 18638816,
+            "public_bytes": 110,
+            "vm_seconds": 0.12478,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 38441317,
+        "vm_seconds": 0.226827,
+        "wall_seconds": 0.24253475
+      }
+    },
+    {
+      "candidate": {
+        "stages": [
+          {
+            "steps": 9483,
+            "public_bytes": 142,
+            "vm_seconds": 0.000897,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 23023,
+            "public_bytes": 110,
+            "vm_seconds": 0.002153,
+            "blake2s_batches": 1
+          }
+        ],
+        "steps": 32506,
+        "vm_seconds": 0.0030499999999999998,
+        "wall_seconds": 0.011591917
+      },
+      "historical": {
+        "stages": [
+          {
+            "steps": 19802501,
+            "public_bytes": 142,
+            "vm_seconds": 0.103314,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 18638816,
+            "public_bytes": 110,
+            "vm_seconds": 0.120588,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 38441317,
+        "vm_seconds": 0.223902,
+        "wall_seconds": 0.239318166
+      },
+      "four_word": {
+        "stages": [
+          {
+            "steps": 4034582,
+            "public_bytes": 142,
+            "vm_seconds": 0.037066,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 5415582,
+            "public_bytes": 110,
+            "vm_seconds": 0.040121,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 9450164,
+        "vm_seconds": 0.077187,
+        "wall_seconds": 0.089853375
+      }
+    },
+    {
+      "candidate": {
+        "stages": [
+          {
+            "steps": 9483,
+            "public_bytes": 142,
+            "vm_seconds": 0.000898,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 23023,
+            "public_bytes": 110,
+            "vm_seconds": 0.002183,
+            "blake2s_batches": 1
+          }
+        ],
+        "steps": 32506,
+        "vm_seconds": 0.003081,
+        "wall_seconds": 0.012074667
+      },
+      "four_word": {
+        "stages": [
+          {
+            "steps": 4034582,
+            "public_bytes": 142,
+            "vm_seconds": 0.037468,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 5415582,
+            "public_bytes": 110,
+            "vm_seconds": 0.040595,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 9450164,
+        "vm_seconds": 0.078063,
+        "wall_seconds": 0.090704708
+      },
+      "historical": {
+        "stages": [
+          {
+            "steps": 19802501,
+            "public_bytes": 142,
+            "vm_seconds": 0.101303,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 18638816,
+            "public_bytes": 110,
+            "vm_seconds": 0.123652,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 38441317,
+        "vm_seconds": 0.22495500000000002,
+        "wall_seconds": 0.241106709
+      }
+    },
+    {
+      "historical": {
+        "stages": [
+          {
+            "steps": 19802501,
+            "public_bytes": 142,
+            "vm_seconds": 0.103027,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 18638816,
+            "public_bytes": 110,
+            "vm_seconds": 0.123745,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 38441317,
+        "vm_seconds": 0.22677199999999997,
+        "wall_seconds": 0.243376417
+      },
+      "four_word": {
+        "stages": [
+          {
+            "steps": 4034582,
+            "public_bytes": 142,
+            "vm_seconds": 0.036896,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 5415582,
+            "public_bytes": 110,
+            "vm_seconds": 0.041058,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 9450164,
+        "vm_seconds": 0.077954,
+        "wall_seconds": 0.091579459
+      },
+      "candidate": {
+        "stages": [
+          {
+            "steps": 9483,
+            "public_bytes": 142,
+            "vm_seconds": 0.000911,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 23023,
+            "public_bytes": 110,
+            "vm_seconds": 0.002342,
+            "blake2s_batches": 1
+          }
+        ],
+        "steps": 32506,
+        "vm_seconds": 0.003253,
+        "wall_seconds": 0.012064
+      }
+    },
+    {
+      "historical": {
+        "stages": [
+          {
+            "steps": 19802501,
+            "public_bytes": 142,
+            "vm_seconds": 0.103037,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 18638816,
+            "public_bytes": 110,
+            "vm_seconds": 0.119506,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 38441317,
+        "vm_seconds": 0.222543,
+        "wall_seconds": 0.238580375
+      },
+      "candidate": {
+        "stages": [
+          {
+            "steps": 9483,
+            "public_bytes": 142,
+            "vm_seconds": 0.000878,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 23023,
+            "public_bytes": 110,
+            "vm_seconds": 0.002159,
+            "blake2s_batches": 1
+          }
+        ],
+        "steps": 32506,
+        "vm_seconds": 0.0030369999999999998,
+        "wall_seconds": 0.012005625
+      },
+      "four_word": {
+        "stages": [
+          {
+            "steps": 4034582,
+            "public_bytes": 142,
+            "vm_seconds": 0.036673,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 5415582,
+            "public_bytes": 110,
+            "vm_seconds": 0.03987,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 9450164,
+        "vm_seconds": 0.076543,
+        "wall_seconds": 0.088761333
+      }
+    },
+    {
+      "four_word": {
+        "stages": [
+          {
+            "steps": 4034582,
+            "public_bytes": 142,
+            "vm_seconds": 0.036679,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 5415582,
+            "public_bytes": 110,
+            "vm_seconds": 0.040548,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 9450164,
+        "vm_seconds": 0.077227,
+        "wall_seconds": 0.090543875
+      },
+      "historical": {
+        "stages": [
+          {
+            "steps": 19802501,
+            "public_bytes": 142,
+            "vm_seconds": 0.101284,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 18638816,
+            "public_bytes": 110,
+            "vm_seconds": 0.124857,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 38441317,
+        "vm_seconds": 0.22614099999999998,
+        "wall_seconds": 0.242353
+      },
+      "candidate": {
+        "stages": [
+          {
+            "steps": 9483,
+            "public_bytes": 142,
+            "vm_seconds": 0.000968,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 23023,
+            "public_bytes": 110,
+            "vm_seconds": 0.002135,
+            "blake2s_batches": 1
+          }
+        ],
+        "steps": 32506,
+        "vm_seconds": 0.0031030000000000003,
+        "wall_seconds": 0.013026833
+      }
+    },
+    {
+      "four_word": {
+        "stages": [
+          {
+            "steps": 4034582,
+            "public_bytes": 142,
+            "vm_seconds": 0.036149,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 5415582,
+            "public_bytes": 110,
+            "vm_seconds": 0.040749,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 9450164,
+        "vm_seconds": 0.076898,
+        "wall_seconds": 0.089355042
+      },
+      "candidate": {
+        "stages": [
+          {
+            "steps": 9483,
+            "public_bytes": 142,
+            "vm_seconds": 0.00091,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 23023,
+            "public_bytes": 110,
+            "vm_seconds": 0.002137,
+            "blake2s_batches": 1
+          }
+        ],
+        "steps": 32506,
+        "vm_seconds": 0.0030470000000000002,
+        "wall_seconds": 0.011693083
+      },
+      "historical": {
+        "stages": [
+          {
+            "steps": 19802501,
+            "public_bytes": 142,
+            "vm_seconds": 0.102535,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 18638816,
+            "public_bytes": 110,
+            "vm_seconds": 0.122504,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 38441317,
+        "vm_seconds": 0.225039,
+        "wall_seconds": 0.2402905
+      }
+    },
+    {
+      "candidate": {
+        "stages": [
+          {
+            "steps": 9483,
+            "public_bytes": 142,
+            "vm_seconds": 0.000884,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 23023,
+            "public_bytes": 110,
+            "vm_seconds": 0.002141,
+            "blake2s_batches": 1
+          }
+        ],
+        "steps": 32506,
+        "vm_seconds": 0.003025,
+        "wall_seconds": 0.011315083
+      },
+      "historical": {
+        "stages": [
+          {
+            "steps": 19802501,
+            "public_bytes": 142,
+            "vm_seconds": 0.104436,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 18638816,
+            "public_bytes": 110,
+            "vm_seconds": 0.120912,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 38441317,
+        "vm_seconds": 0.225348,
+        "wall_seconds": 0.240536167
+      },
+      "four_word": {
+        "stages": [
+          {
+            "steps": 4034582,
+            "public_bytes": 142,
+            "vm_seconds": 0.036804,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 5415582,
+            "public_bytes": 110,
+            "vm_seconds": 0.039504,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 9450164,
+        "vm_seconds": 0.076308,
+        "wall_seconds": 0.090127542
+      }
+    },
+    {
+      "candidate": {
+        "stages": [
+          {
+            "steps": 9483,
+            "public_bytes": 142,
+            "vm_seconds": 0.000889,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 23023,
+            "public_bytes": 110,
+            "vm_seconds": 0.002217,
+            "blake2s_batches": 1
+          }
+        ],
+        "steps": 32506,
+        "vm_seconds": 0.003106,
+        "wall_seconds": 0.012522916
+      },
+      "four_word": {
+        "stages": [
+          {
+            "steps": 4034582,
+            "public_bytes": 142,
+            "vm_seconds": 0.035694,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 5415582,
+            "public_bytes": 110,
+            "vm_seconds": 0.040414,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 9450164,
+        "vm_seconds": 0.076108,
+        "wall_seconds": 0.089092334
+      },
+      "historical": {
+        "stages": [
+          {
+            "steps": 19802501,
+            "public_bytes": 142,
+            "vm_seconds": 0.099358,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 18638816,
+            "public_bytes": 110,
+            "vm_seconds": 0.121055,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 38441317,
+        "vm_seconds": 0.220413,
+        "wall_seconds": 0.236329583
+      }
+    },
+    {
+      "historical": {
+        "stages": [
+          {
+            "steps": 19802501,
+            "public_bytes": 142,
+            "vm_seconds": 0.099504,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 18638816,
+            "public_bytes": 110,
+            "vm_seconds": 0.123235,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 38441317,
+        "vm_seconds": 0.222739,
+        "wall_seconds": 0.240626083
+      },
+      "four_word": {
+        "stages": [
+          {
+            "steps": 4034582,
+            "public_bytes": 142,
+            "vm_seconds": 0.036374,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 5415582,
+            "public_bytes": 110,
+            "vm_seconds": 0.040644,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 9450164,
+        "vm_seconds": 0.077018,
+        "wall_seconds": 0.090046
+      },
+      "candidate": {
+        "stages": [
+          {
+            "steps": 9483,
+            "public_bytes": 142,
+            "vm_seconds": 0.000881,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 23023,
+            "public_bytes": 110,
+            "vm_seconds": 0.002142,
+            "blake2s_batches": 1
+          }
+        ],
+        "steps": 32506,
+        "vm_seconds": 0.0030229999999999996,
+        "wall_seconds": 0.011264
+      }
+    },
+    {
+      "historical": {
+        "stages": [
+          {
+            "steps": 19802501,
+            "public_bytes": 142,
+            "vm_seconds": 0.101419,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 18638816,
+            "public_bytes": 110,
+            "vm_seconds": 0.123177,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 38441317,
+        "vm_seconds": 0.224596,
+        "wall_seconds": 0.240956125
+      },
+      "candidate": {
+        "stages": [
+          {
+            "steps": 9483,
+            "public_bytes": 142,
+            "vm_seconds": 0.000923,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 23023,
+            "public_bytes": 110,
+            "vm_seconds": 0.00216,
+            "blake2s_batches": 1
+          }
+        ],
+        "steps": 32506,
+        "vm_seconds": 0.003083,
+        "wall_seconds": 0.012117084
+      },
+      "four_word": {
+        "stages": [
+          {
+            "steps": 4034582,
+            "public_bytes": 142,
+            "vm_seconds": 0.037552,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 5415582,
+            "public_bytes": 110,
+            "vm_seconds": 0.040807,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 9450164,
+        "vm_seconds": 0.07835900000000001,
+        "wall_seconds": 0.091436334
+      }
+    },
+    {
+      "four_word": {
+        "stages": [
+          {
+            "steps": 4034582,
+            "public_bytes": 142,
+            "vm_seconds": 0.037448,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 5415582,
+            "public_bytes": 110,
+            "vm_seconds": 0.040895,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 9450164,
+        "vm_seconds": 0.078343,
+        "wall_seconds": 0.091108459
+      },
+      "historical": {
+        "stages": [
+          {
+            "steps": 19802501,
+            "public_bytes": 142,
+            "vm_seconds": 0.101133,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 18638816,
+            "public_bytes": 110,
+            "vm_seconds": 0.12292,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 38441317,
+        "vm_seconds": 0.224053,
+        "wall_seconds": 0.239956417
+      },
+      "candidate": {
+        "stages": [
+          {
+            "steps": 9483,
+            "public_bytes": 142,
+            "vm_seconds": 0.000896,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 23023,
+            "public_bytes": 110,
+            "vm_seconds": 0.002196,
+            "blake2s_batches": 1
+          }
+        ],
+        "steps": 32506,
+        "vm_seconds": 0.003092,
+        "wall_seconds": 0.012360416
+      }
+    },
+    {
+      "four_word": {
+        "stages": [
+          {
+            "steps": 4034582,
+            "public_bytes": 142,
+            "vm_seconds": 0.036154,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 5415582,
+            "public_bytes": 110,
+            "vm_seconds": 0.040658,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 9450164,
+        "vm_seconds": 0.07681199999999999,
+        "wall_seconds": 0.089123167
+      },
+      "candidate": {
+        "stages": [
+          {
+            "steps": 9483,
+            "public_bytes": 142,
+            "vm_seconds": 0.000896,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 23023,
+            "public_bytes": 110,
+            "vm_seconds": 0.002185,
+            "blake2s_batches": 1
+          }
+        ],
+        "steps": 32506,
+        "vm_seconds": 0.003081,
+        "wall_seconds": 0.01191825
+      },
+      "historical": {
+        "stages": [
+          {
+            "steps": 19802501,
+            "public_bytes": 142,
+            "vm_seconds": 0.101572,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 18638816,
+            "public_bytes": 110,
+            "vm_seconds": 0.124566,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 38441317,
+        "vm_seconds": 0.226138,
+        "wall_seconds": 0.24133475
+      }
+    },
+    {
+      "candidate": {
+        "stages": [
+          {
+            "steps": 9483,
+            "public_bytes": 142,
+            "vm_seconds": 0.000888,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 23023,
+            "public_bytes": 110,
+            "vm_seconds": 0.002129,
+            "blake2s_batches": 1
+          }
+        ],
+        "steps": 32506,
+        "vm_seconds": 0.0030169999999999997,
+        "wall_seconds": 0.01112475
+      },
+      "historical": {
+        "stages": [
+          {
+            "steps": 19802501,
+            "public_bytes": 142,
+            "vm_seconds": 0.101542,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 18638816,
+            "public_bytes": 110,
+            "vm_seconds": 0.120117,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 38441317,
+        "vm_seconds": 0.221659,
+        "wall_seconds": 0.237401292
+      },
+      "four_word": {
+        "stages": [
+          {
+            "steps": 4034582,
+            "public_bytes": 142,
+            "vm_seconds": 0.036232,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 5415582,
+            "public_bytes": 110,
+            "vm_seconds": 0.03958,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 9450164,
+        "vm_seconds": 0.07581199999999999,
+        "wall_seconds": 0.088730417
+      }
+    },
+    {
+      "candidate": {
+        "stages": [
+          {
+            "steps": 9483,
+            "public_bytes": 142,
+            "vm_seconds": 0.000893,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 23023,
+            "public_bytes": 110,
+            "vm_seconds": 0.002491,
+            "blake2s_batches": 1
+          }
+        ],
+        "steps": 32506,
+        "vm_seconds": 0.0033840000000000003,
+        "wall_seconds": 0.011693792
+      },
+      "four_word": {
+        "stages": [
+          {
+            "steps": 4034582,
+            "public_bytes": 142,
+            "vm_seconds": 0.036567,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 5415582,
+            "public_bytes": 110,
+            "vm_seconds": 0.039402,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 9450164,
+        "vm_seconds": 0.07596900000000001,
+        "wall_seconds": 0.088402542
+      },
+      "historical": {
+        "stages": [
+          {
+            "steps": 19802501,
+            "public_bytes": 142,
+            "vm_seconds": 0.101861,
+            "blake2s_batches": 0
+          },
+          {
+            "steps": 18638816,
+            "public_bytes": 110,
+            "vm_seconds": 0.122454,
+            "blake2s_batches": 0
+          }
+        ],
+        "steps": 38441317,
+        "vm_seconds": 0.224315,
+        "wall_seconds": 0.242396917
+      }
+    }
+  ],
+  "speedups": {
+    "historical": {
+      "steps": {
+        "q1": 1182.5914292745954,
+        "median": 1182.5914292745954,
+        "q3": 1182.5914292745954,
+        "above_100": 24,
+        "pairs": 24
+      },
+      "vm_seconds": {
+        "q1": 72.13354174775027,
+        "median": 73.21377003082134,
+        "q3": 73.76890707325788,
+        "above_100": 0,
+        "pairs": 24
+      },
+      "wall_seconds": {
+        "q1": 19.882335261262362,
+        "median": 20.524657479300778,
+        "q3": 21.21298353961694,
+        "above_100": 0,
+        "pairs": 24
+      }
+    },
+    "four_word": {
+      "steps": {
+        "q1": 290.72060542669044,
+        "median": 290.72060542669044,
+        "q3": 290.72060542669044,
+        "above_100": 24,
+        "pairs": 24
+      },
+      "vm_seconds": {
+        "q1": 24.920112568136936,
+        "median": 25.214637705216926,
+        "q3": 25.3571109554587,
+        "above_100": 0,
+        "pairs": 24
+      },
+      "wall_seconds": {
+        "q1": 7.474309967335255,
+        "median": 7.616660250151394,
+        "q3": 7.862291837259626,
+        "above_100": 0,
+        "pairs": 24
+      }
+    }
+  }
+}

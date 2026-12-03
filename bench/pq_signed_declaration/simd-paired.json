@@ -1,0 +1,3078 @@
+{
+  "boundary": "Historical packed transaction and state programs followed by the separately qualified product Cairo declaration join; one fixed-suite candidate checks the same ordered 142+110+94 public bytes.",
+  "host": "arm64 Darwin 24.3.0",
+  "vm_sha256": "a2d21f0b4327b73acce9918a48af62269a23aab69dd0daae67efd6bee9e7786c",
+  "packer_sha256": "413005fc4bbcd1e44e093e95b37e6dd77fb8d8e1474f4997c2ac921f61872364",
+  "standard_join_json_sha256": "72a4eb5642ee2a12ca15f05a45d69afa2bf9da3954cf7bed35adcd4c19eb57b0",
+  "trials_per_suite": 24,
+  "suites": {
+    "blake3": {
+      "stages": {
+        "reference": [
+          {
+            "program": {
+              "name": "old-tx.packed",
+              "bytes": 123489,
+              "sha256": "af412058bd53edd6b1d4ff6483fc9290a336216214fd0d9a289530cf02413e3c"
+            },
+            "witness": {
+              "name": "1-payload",
+              "bytes": 185911,
+              "sha256": "4ee373214b8ed5cf5b01075bc511f55902c1530c3f3cde3eaf3989e1dcae9b1d"
+            },
+            "public": {
+              "name": "1-tx-checked.out",
+              "bytes": 142,
+              "sha256": "189f68d4ce7720cb1cbf49104d34c432ecb8c6cd6810d0ef409d1696bc1778e9"
+            }
+          },
+          {
+            "program": {
+              "name": "old-state.packed",
+              "bytes": 363212,
+              "sha256": "44d216c39f876dd75430f2800e3c016b3cce836cc7ea5a06f2a4f1a0fef791d0"
+            },
+            "witness": {
+              "name": "1-state",
+              "bytes": 423004,
+              "sha256": "39b2083f2dba6235e7cec0131c32140427fa58416bdff2b38b99ae9d7be2675d"
+            },
+            "public": {
+              "name": "1-state-checked.out",
+              "bytes": 110,
+              "sha256": "882a26e92d0c5fe084f0c7964eaefb9944abc4603b44b12447272c71741ecac9"
+            }
+          },
+          {
+            "program": {
+              "name": "product-standard-join.packed",
+              "bytes": 241633,
+              "sha256": "c863aacc99bc6c70b26780675be919cdfa32694288cf0b9360dd1173a4b54e05"
+            },
+            "witness": {
+              "name": "1-input",
+              "bytes": 606828,
+              "sha256": "b637e724b6cbea611105ad96212352a48cd99aa85606d0cfe7176b62a7248254"
+            },
+            "public": {
+              "name": "1-output",
+              "bytes": 94,
+              "sha256": "efc373b2f1bcba424c9053e63b26b804b0eaf6d1f881e7cb0f8cd2d4576c36e0"
+            }
+          }
+        ],
+        "full": [
+          {
+            "program": {
+              "name": "blake3-signed.packed",
+              "bytes": 193876,
+              "sha256": "e760185dfd270e42e26bb00f8ec581068746bb865f2b341830f90f9c914133c2"
+            },
+            "witness": {
+              "name": "blake3-signed.input",
+              "bytes": 609668,
+              "sha256": "9819f4c74aff2a513f8bdcfb8e6e5c050a5253b3d8105adc8b8419e193d8b17b"
+            },
+            "public": {
+              "name": "blake3-signed.expected",
+              "bytes": 346,
+              "sha256": "7cc08b69b820973dc17ea060161b55f2e03bc42d2b9e8bdc34cbc7414693e5d3"
+            }
+          }
+        ],
+        "compact": [
+          {
+            "program": {
+              "name": "blake3-compact.packed",
+              "bytes": 191842,
+              "sha256": "ebc09652b5ab8ff1ac7515723d01363e2455f4f5db882e9fc75593a6dafc49d9"
+            },
+            "witness": {
+              "name": "blake3-compact.input",
+              "bytes": 424214,
+              "sha256": "905bab1da18c238b6f6431ed6d1bfe1373cf9c12c9da24bac4393b7efb1aa944"
+            },
+            "public": {
+              "name": "blake3-signed.expected",
+              "bytes": 346,
+              "sha256": "7cc08b69b820973dc17ea060161b55f2e03bc42d2b9e8bdc34cbc7414693e5d3"
+            }
+          }
+        ]
+      },
+      "trials": [
+        {
+          "order": [
+            "reference",
+            "full",
+            "compact"
+          ],
+          "reference": {
+            "stages": [
+              {
+                "steps": 30147881,
+                "public_bytes": 142,
+                "vm_seconds": 0.194774,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 65810128,
+                "public_bytes": 110,
+                "vm_seconds": 0.556285,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 32905625,
+                "public_bytes": 94,
+                "vm_seconds": 0.399247,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 128863634,
+            "vm_seconds": 1.150306,
+            "wall_seconds": 1.2000955
+          },
+          "full": {
+            "stages": [
+              {
+                "steps": 30262,
+                "public_bytes": 346,
+                "vm_seconds": 0.003087,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 30262,
+            "vm_seconds": 0.003087,
+            "wall_seconds": 0.00846275
+          },
+          "compact": {
+            "stages": [
+              {
+                "steps": 32594,
+                "public_bytes": 346,
+                "vm_seconds": 0.002369,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 32594,
+            "vm_seconds": 0.002369,
+            "wall_seconds": 0.007404875
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "compact",
+            "full"
+          ],
+          "reference": {
+            "stages": [
+              {
+                "steps": 30147881,
+                "public_bytes": 142,
+                "vm_seconds": 0.196293,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 65810128,
+                "public_bytes": 110,
+                "vm_seconds": 0.543866,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 32905625,
+                "public_bytes": 94,
+                "vm_seconds": 0.404386,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 128863634,
+            "vm_seconds": 1.144545,
+            "wall_seconds": 1.195534125
+          },
+          "compact": {
+            "stages": [
+              {
+                "steps": 32594,
+                "public_bytes": 346,
+                "vm_seconds": 0.002488,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 32594,
+            "vm_seconds": 0.002488,
+            "wall_seconds": 0.007898
+          },
+          "full": {
+            "stages": [
+              {
+                "steps": 30262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002613,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 30262,
+            "vm_seconds": 0.002613,
+            "wall_seconds": 0.007214667
+          }
+        },
+        {
+          "order": [
+            "full",
+            "reference",
+            "compact"
+          ],
+          "full": {
+            "stages": [
+              {
+                "steps": 30262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002796,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 30262,
+            "vm_seconds": 0.002796,
+            "wall_seconds": 0.007804583
+          },
+          "reference": {
+            "stages": [
+              {
+                "steps": 30147881,
+                "public_bytes": 142,
+                "vm_seconds": 0.197307,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 65810128,
+                "public_bytes": 110,
+                "vm_seconds": 0.560376,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 32905625,
+                "public_bytes": 94,
+                "vm_seconds": 0.401384,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 128863634,
+            "vm_seconds": 1.159067,
+            "wall_seconds": 1.209441333
+          },
+          "compact": {
+            "stages": [
+              {
+                "steps": 32594,
+                "public_bytes": 346,
+                "vm_seconds": 0.0024,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 32594,
+            "vm_seconds": 0.0024,
+            "wall_seconds": 0.007751042
+          }
+        },
+        {
+          "order": [
+            "full",
+            "compact",
+            "reference"
+          ],
+          "full": {
+            "stages": [
+              {
+                "steps": 30262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002764,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 30262,
+            "vm_seconds": 0.002764,
+            "wall_seconds": 0.007909625
+          },
+          "compact": {
+            "stages": [
+              {
+                "steps": 32594,
+                "public_bytes": 346,
+                "vm_seconds": 0.002353,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 32594,
+            "vm_seconds": 0.002353,
+            "wall_seconds": 0.006992167
+          },
+          "reference": {
+            "stages": [
+              {
+                "steps": 30147881,
+                "public_bytes": 142,
+                "vm_seconds": 0.194024,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 65810128,
+                "public_bytes": 110,
+                "vm_seconds": 0.537211,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 32905625,
+                "public_bytes": 94,
+                "vm_seconds": 0.40059,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 128863634,
+            "vm_seconds": 1.131825,
+            "wall_seconds": 1.184993291
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "reference",
+            "full"
+          ],
+          "compact": {
+            "stages": [
+              {
+                "steps": 32594,
+                "public_bytes": 346,
+                "vm_seconds": 0.002381,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 32594,
+            "vm_seconds": 0.002381,
+            "wall_seconds": 0.007781292
+          },
+          "reference": {
+            "stages": [
+              {
+                "steps": 30147881,
+                "public_bytes": 142,
+                "vm_seconds": 0.198109,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 65810128,
+                "public_bytes": 110,
+                "vm_seconds": 0.54527,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 32905625,
+                "public_bytes": 94,
+                "vm_seconds": 0.394664,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 128863634,
+            "vm_seconds": 1.1380430000000001,
+            "wall_seconds": 1.189910625
+          },
+          "full": {
+            "stages": [
+              {
+                "steps": 30262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002721,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 30262,
+            "vm_seconds": 0.002721,
+            "wall_seconds": 0.008231041
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "full",
+            "reference"
+          ],
+          "compact": {
+            "stages": [
+              {
+                "steps": 32594,
+                "public_bytes": 346,
+                "vm_seconds": 0.002399,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 32594,
+            "vm_seconds": 0.002399,
+            "wall_seconds": 0.00809425
+          },
+          "full": {
+            "stages": [
+              {
+                "steps": 30262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002723,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 30262,
+            "vm_seconds": 0.002723,
+            "wall_seconds": 0.007709125
+          },
+          "reference": {
+            "stages": [
+              {
+                "steps": 30147881,
+                "public_bytes": 142,
+                "vm_seconds": 0.193021,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 65810128,
+                "public_bytes": 110,
+                "vm_seconds": 0.543074,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 32905625,
+                "public_bytes": 94,
+                "vm_seconds": 0.395639,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 128863634,
+            "vm_seconds": 1.131734,
+            "wall_seconds": 1.181872792
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "full",
+            "compact"
+          ],
+          "reference": {
+            "stages": [
+              {
+                "steps": 30147881,
+                "public_bytes": 142,
+                "vm_seconds": 0.194279,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 65810128,
+                "public_bytes": 110,
+                "vm_seconds": 0.53851,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 32905625,
+                "public_bytes": 94,
+                "vm_seconds": 0.393529,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 128863634,
+            "vm_seconds": 1.126318,
+            "wall_seconds": 1.175658958
+          },
+          "full": {
+            "stages": [
+              {
+                "steps": 30262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002729,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 30262,
+            "vm_seconds": 0.002729,
+            "wall_seconds": 0.007964833
+          },
+          "compact": {
+            "stages": [
+              {
+                "steps": 32594,
+                "public_bytes": 346,
+                "vm_seconds": 0.002437,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 32594,
+            "vm_seconds": 0.002437,
+            "wall_seconds": 0.007744
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "compact",
+            "full"
+          ],
+          "reference": {
+            "stages": [
+              {
+                "steps": 30147881,
+                "public_bytes": 142,
+                "vm_seconds": 0.191398,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 65810128,
+                "public_bytes": 110,
+                "vm_seconds": 0.540289,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 32905625,
+                "public_bytes": 94,
+                "vm_seconds": 0.390939,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 128863634,
+            "vm_seconds": 1.122626,
+            "wall_seconds": 1.170494625
+          },
+          "compact": {
+            "stages": [
+              {
+                "steps": 32594,
+                "public_bytes": 346,
+                "vm_seconds": 0.002312,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 32594,
+            "vm_seconds": 0.002312,
+            "wall_seconds": 0.007275708
+          },
+          "full": {
+            "stages": [
+              {
+                "steps": 30262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002711,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 30262,
+            "vm_seconds": 0.002711,
+            "wall_seconds": 0.007234167
+          }
+        },
+        {
+          "order": [
+            "full",
+            "reference",
+            "compact"
+          ],
+          "full": {
+            "stages": [
+              {
+                "steps": 30262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002668,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 30262,
+            "vm_seconds": 0.002668,
+            "wall_seconds": 0.007090125
+          },
+          "reference": {
+            "stages": [
+              {
+                "steps": 30147881,
+                "public_bytes": 142,
+                "vm_seconds": 0.188686,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 65810128,
+                "public_bytes": 110,
+                "vm_seconds": 0.533938,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 32905625,
+                "public_bytes": 94,
+                "vm_seconds": 0.393632,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 128863634,
+            "vm_seconds": 1.116256,
+            "wall_seconds": 1.16549025
+          },
+          "compact": {
+            "stages": [
+              {
+                "steps": 32594,
+                "public_bytes": 346,
+                "vm_seconds": 0.002408,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 32594,
+            "vm_seconds": 0.002408,
+            "wall_seconds": 0.008277959
+          }
+        },
+        {
+          "order": [
+            "full",
+            "compact",
+            "reference"
+          ],
+          "full": {
+            "stages": [
+              {
+                "steps": 30262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002736,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 30262,
+            "vm_seconds": 0.002736,
+            "wall_seconds": 0.007676042
+          },
+          "compact": {
+            "stages": [
+              {
+                "steps": 32594,
+                "public_bytes": 346,
+                "vm_seconds": 0.002293,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 32594,
+            "vm_seconds": 0.002293,
+            "wall_seconds": 0.006770167
+          },
+          "reference": {
+            "stages": [
+              {
+                "steps": 30147881,
+                "public_bytes": 142,
+                "vm_seconds": 0.192398,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 65810128,
+                "public_bytes": 110,
+                "vm_seconds": 0.535335,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 32905625,
+                "public_bytes": 94,
+                "vm_seconds": 0.391705,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 128863634,
+            "vm_seconds": 1.119438,
+            "wall_seconds": 1.16764475
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "reference",
+            "full"
+          ],
+          "compact": {
+            "stages": [
+              {
+                "steps": 32594,
+                "public_bytes": 346,
+                "vm_seconds": 0.002306,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 32594,
+            "vm_seconds": 0.002306,
+            "wall_seconds": 0.007230417
+          },
+          "reference": {
+            "stages": [
+              {
+                "steps": 30147881,
+                "public_bytes": 142,
+                "vm_seconds": 0.189459,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 65810128,
+                "public_bytes": 110,
+                "vm_seconds": 0.540006,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 32905625,
+                "public_bytes": 94,
+                "vm_seconds": 0.391284,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 128863634,
+            "vm_seconds": 1.120749,
+            "wall_seconds": 1.167272
+          },
+          "full": {
+            "stages": [
+              {
+                "steps": 30262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002683,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 30262,
+            "vm_seconds": 0.002683,
+            "wall_seconds": 0.007421417
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "full",
+            "reference"
+          ],
+          "compact": {
+            "stages": [
+              {
+                "steps": 32594,
+                "public_bytes": 346,
+                "vm_seconds": 0.002362,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 32594,
+            "vm_seconds": 0.002362,
+            "wall_seconds": 0.007235
+          },
+          "full": {
+            "stages": [
+              {
+                "steps": 30262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002698,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 30262,
+            "vm_seconds": 0.002698,
+            "wall_seconds": 0.007178042
+          },
+          "reference": {
+            "stages": [
+              {
+                "steps": 30147881,
+                "public_bytes": 142,
+                "vm_seconds": 0.189518,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 65810128,
+                "public_bytes": 110,
+                "vm_seconds": 0.531491,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 32905625,
+                "public_bytes": 94,
+                "vm_seconds": 0.391366,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 128863634,
+            "vm_seconds": 1.1123750000000001,
+            "wall_seconds": 1.15954425
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "full",
+            "compact"
+          ],
+          "reference": {
+            "stages": [
+              {
+                "steps": 30147881,
+                "public_bytes": 142,
+                "vm_seconds": 0.189537,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 65810128,
+                "public_bytes": 110,
+                "vm_seconds": 0.538261,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 32905625,
+                "public_bytes": 94,
+                "vm_seconds": 0.391123,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 128863634,
+            "vm_seconds": 1.1189209999999998,
+            "wall_seconds": 1.166944167
+          },
+          "full": {
+            "stages": [
+              {
+                "steps": 30262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002796,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 30262,
+            "vm_seconds": 0.002796,
+            "wall_seconds": 0.007829959
+          },
+          "compact": {
+            "stages": [
+              {
+                "steps": 32594,
+                "public_bytes": 346,
+                "vm_seconds": 0.002288,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 32594,
+            "vm_seconds": 0.002288,
+            "wall_seconds": 0.00700825
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "compact",
+            "full"
+          ],
+          "reference": {
+            "stages": [
+              {
+                "steps": 30147881,
+                "public_bytes": 142,
+                "vm_seconds": 0.191939,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 65810128,
+                "public_bytes": 110,
+                "vm_seconds": 0.530849,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 32905625,
+                "public_bytes": 94,
+                "vm_seconds": 0.394154,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 128863634,
+            "vm_seconds": 1.1169419999999999,
+            "wall_seconds": 1.165745334
+          },
+          "compact": {
+            "stages": [
+              {
+                "steps": 32594,
+                "public_bytes": 346,
+                "vm_seconds": 0.002448,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 32594,
+            "vm_seconds": 0.002448,
+            "wall_seconds": 0.007988958
+          },
+          "full": {
+            "stages": [
+              {
+                "steps": 30262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002649,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 30262,
+            "vm_seconds": 0.002649,
+            "wall_seconds": 0.007657208
+          }
+        },
+        {
+          "order": [
+            "full",
+            "reference",
+            "compact"
+          ],
+          "full": {
+            "stages": [
+              {
+                "steps": 30262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002904,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 30262,
+            "vm_seconds": 0.002904,
+            "wall_seconds": 0.008137041
+          },
+          "reference": {
+            "stages": [
+              {
+                "steps": 30147881,
+                "public_bytes": 142,
+                "vm_seconds": 0.194499,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 65810128,
+                "public_bytes": 110,
+                "vm_seconds": 0.535377,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 32905625,
+                "public_bytes": 94,
+                "vm_seconds": 0.392078,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 128863634,
+            "vm_seconds": 1.121954,
+            "wall_seconds": 1.171504959
+          },
+          "compact": {
+            "stages": [
+              {
+                "steps": 32594,
+                "public_bytes": 346,
+                "vm_seconds": 0.00227,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 32594,
+            "vm_seconds": 0.00227,
+            "wall_seconds": 0.0070605
+          }
+        },
+        {
+          "order": [
+            "full",
+            "compact",
+            "reference"
+          ],
+          "full": {
+            "stages": [
+              {
+                "steps": 30262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002608,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 30262,
+            "vm_seconds": 0.002608,
+            "wall_seconds": 0.008079167
+          },
+          "compact": {
+            "stages": [
+              {
+                "steps": 32594,
+                "public_bytes": 346,
+                "vm_seconds": 0.002294,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 32594,
+            "vm_seconds": 0.002294,
+            "wall_seconds": 0.00651875
+          },
+          "reference": {
+            "stages": [
+              {
+                "steps": 30147881,
+                "public_bytes": 142,
+                "vm_seconds": 0.19046,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 65810128,
+                "public_bytes": 110,
+                "vm_seconds": 0.530801,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 32905625,
+                "public_bytes": 94,
+                "vm_seconds": 0.388504,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 128863634,
+            "vm_seconds": 1.109765,
+            "wall_seconds": 1.157635292
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "reference",
+            "full"
+          ],
+          "compact": {
+            "stages": [
+              {
+                "steps": 32594,
+                "public_bytes": 346,
+                "vm_seconds": 0.002316,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 32594,
+            "vm_seconds": 0.002316,
+            "wall_seconds": 0.007211916
+          },
+          "reference": {
+            "stages": [
+              {
+                "steps": 30147881,
+                "public_bytes": 142,
+                "vm_seconds": 0.189727,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 65810128,
+                "public_bytes": 110,
+                "vm_seconds": 0.540716,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 32905625,
+                "public_bytes": 94,
+                "vm_seconds": 0.390887,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 128863634,
+            "vm_seconds": 1.12133,
+            "wall_seconds": 1.168616334
+          },
+          "full": {
+            "stages": [
+              {
+                "steps": 30262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002677,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 30262,
+            "vm_seconds": 0.002677,
+            "wall_seconds": 0.007536792
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "full",
+            "reference"
+          ],
+          "compact": {
+            "stages": [
+              {
+                "steps": 32594,
+                "public_bytes": 346,
+                "vm_seconds": 0.002358,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 32594,
+            "vm_seconds": 0.002358,
+            "wall_seconds": 0.008184459
+          },
+          "full": {
+            "stages": [
+              {
+                "steps": 30262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002686,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 30262,
+            "vm_seconds": 0.002686,
+            "wall_seconds": 0.007487
+          },
+          "reference": {
+            "stages": [
+              {
+                "steps": 30147881,
+                "public_bytes": 142,
+                "vm_seconds": 0.190391,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 65810128,
+                "public_bytes": 110,
+                "vm_seconds": 0.531507,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 32905625,
+                "public_bytes": 94,
+                "vm_seconds": 0.396628,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 128863634,
+            "vm_seconds": 1.118526,
+            "wall_seconds": 1.169769416
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "full",
+            "compact"
+          ],
+          "reference": {
+            "stages": [
+              {
+                "steps": 30147881,
+                "public_bytes": 142,
+                "vm_seconds": 0.189826,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 65810128,
+                "public_bytes": 110,
+                "vm_seconds": 0.551517,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 32905625,
+                "public_bytes": 94,
+                "vm_seconds": 0.405548,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 128863634,
+            "vm_seconds": 1.146891,
+            "wall_seconds": 1.196735459
+          },
+          "full": {
+            "stages": [
+              {
+                "steps": 30262,
+                "public_bytes": 346,
+                "vm_seconds": 0.00272,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 30262,
+            "vm_seconds": 0.00272,
+            "wall_seconds": 0.007557375
+          },
+          "compact": {
+            "stages": [
+              {
+                "steps": 32594,
+                "public_bytes": 346,
+                "vm_seconds": 0.002302,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 32594,
+            "vm_seconds": 0.002302,
+            "wall_seconds": 0.007275041
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "compact",
+            "full"
+          ],
+          "reference": {
+            "stages": [
+              {
+                "steps": 30147881,
+                "public_bytes": 142,
+                "vm_seconds": 0.191403,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 65810128,
+                "public_bytes": 110,
+                "vm_seconds": 0.535243,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 32905625,
+                "public_bytes": 94,
+                "vm_seconds": 0.39342,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 128863634,
+            "vm_seconds": 1.120066,
+            "wall_seconds": 1.170611375
+          },
+          "compact": {
+            "stages": [
+              {
+                "steps": 32594,
+                "public_bytes": 346,
+                "vm_seconds": 0.002332,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 32594,
+            "vm_seconds": 0.002332,
+            "wall_seconds": 0.007082625
+          },
+          "full": {
+            "stages": [
+              {
+                "steps": 30262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002661,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 30262,
+            "vm_seconds": 0.002661,
+            "wall_seconds": 0.006983208
+          }
+        },
+        {
+          "order": [
+            "full",
+            "reference",
+            "compact"
+          ],
+          "full": {
+            "stages": [
+              {
+                "steps": 30262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002697,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 30262,
+            "vm_seconds": 0.002697,
+            "wall_seconds": 0.007219958
+          },
+          "reference": {
+            "stages": [
+              {
+                "steps": 30147881,
+                "public_bytes": 142,
+                "vm_seconds": 0.19081,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 65810128,
+                "public_bytes": 110,
+                "vm_seconds": 0.6175,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 32905625,
+                "public_bytes": 94,
+                "vm_seconds": 0.596478,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 128863634,
+            "vm_seconds": 1.404788,
+            "wall_seconds": 1.470608458
+          },
+          "compact": {
+            "stages": [
+              {
+                "steps": 32594,
+                "public_bytes": 346,
+                "vm_seconds": 0.00251,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 32594,
+            "vm_seconds": 0.00251,
+            "wall_seconds": 0.014652542
+          }
+        },
+        {
+          "order": [
+            "full",
+            "compact",
+            "reference"
+          ],
+          "full": {
+            "stages": [
+              {
+                "steps": 30262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002907,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 30262,
+            "vm_seconds": 0.002907,
+            "wall_seconds": 0.010195041
+          },
+          "compact": {
+            "stages": [
+              {
+                "steps": 32594,
+                "public_bytes": 346,
+                "vm_seconds": 0.003307,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 32594,
+            "vm_seconds": 0.003307,
+            "wall_seconds": 0.014841458
+          },
+          "reference": {
+            "stages": [
+              {
+                "steps": 30147881,
+                "public_bytes": 142,
+                "vm_seconds": 0.239137,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 65810128,
+                "public_bytes": 110,
+                "vm_seconds": 0.561584,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 32905625,
+                "public_bytes": 94,
+                "vm_seconds": 0.409946,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 128863634,
+            "vm_seconds": 1.210667,
+            "wall_seconds": 1.272796
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "reference",
+            "full"
+          ],
+          "compact": {
+            "stages": [
+              {
+                "steps": 32594,
+                "public_bytes": 346,
+                "vm_seconds": 0.002381,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 32594,
+            "vm_seconds": 0.002381,
+            "wall_seconds": 0.00781025
+          },
+          "reference": {
+            "stages": [
+              {
+                "steps": 30147881,
+                "public_bytes": 142,
+                "vm_seconds": 0.200893,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 65810128,
+                "public_bytes": 110,
+                "vm_seconds": 0.548302,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 32905625,
+                "public_bytes": 94,
+                "vm_seconds": 0.411216,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 128863634,
+            "vm_seconds": 1.1604109999999999,
+            "wall_seconds": 1.216102459
+          },
+          "full": {
+            "stages": [
+              {
+                "steps": 30262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002784,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 30262,
+            "vm_seconds": 0.002784,
+            "wall_seconds": 0.008223333
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "full",
+            "reference"
+          ],
+          "compact": {
+            "stages": [
+              {
+                "steps": 32594,
+                "public_bytes": 346,
+                "vm_seconds": 0.002386,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 32594,
+            "vm_seconds": 0.002386,
+            "wall_seconds": 0.007757791
+          },
+          "full": {
+            "stages": [
+              {
+                "steps": 30262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002924,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 30262,
+            "vm_seconds": 0.002924,
+            "wall_seconds": 0.008389542
+          },
+          "reference": {
+            "stages": [
+              {
+                "steps": 30147881,
+                "public_bytes": 142,
+                "vm_seconds": 0.199993,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 65810128,
+                "public_bytes": 110,
+                "vm_seconds": 0.703825,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 32905625,
+                "public_bytes": 94,
+                "vm_seconds": 0.567046,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 128863634,
+            "vm_seconds": 1.4708640000000002,
+            "wall_seconds": 1.540139458
+          }
+        }
+      ],
+      "median_totals": {
+        "reference": {
+          "steps": 128863634.0,
+          "vm_seconds": 1.124472,
+          "wall_seconds": 1.1735819585
+        },
+        "full": {
+          "steps": 30262.0,
+          "vm_seconds": 0.0027205,
+          "wall_seconds": 0.0076925835
+        },
+        "compact": {
+          "steps": 32594.0,
+          "vm_seconds": 0.0023655,
+          "wall_seconds": 0.0075744375
+        }
+      },
+      "median_paired_speedups": {
+        "full": {
+          "steps": 4258.26561364087,
+          "vm_seconds": 416.6402061240407,
+          "wall_seconds": 154.13691083848047
+        },
+        "compact": {
+          "steps": 3953.599865005829,
+          "vm_seconds": 483.3565549622203,
+          "wall_seconds": 160.57290193585652
+        }
+      },
+      "compact_paired_distribution": {
+        "vm_seconds": {
+          "q1": 471.5508556257035,
+          "median": 483.3565549622203,
+          "q3": 487.5716530305242,
+          "above_100": 24,
+          "pairs": 24
+        },
+        "wall_seconds": {
+          "q1": 150.03228489530136,
+          "median": 160.57290193585652,
+          "q3": 165.44043161886202,
+          "above_100": 23,
+          "pairs": 24
+        }
+      }
+    },
+    "blake2s": {
+      "stages": {
+        "reference": [
+          {
+            "program": {
+              "name": "old-tx.packed",
+              "bytes": 123489,
+              "sha256": "af412058bd53edd6b1d4ff6483fc9290a336216214fd0d9a289530cf02413e3c"
+            },
+            "witness": {
+              "name": "2-payload",
+              "bytes": 185911,
+              "sha256": "f74b0ca710f2e5fb2f964ea0a247418f31ebd89bd0d9294cb99494a2900272dd"
+            },
+            "public": {
+              "name": "2-tx-checked.out",
+              "bytes": 142,
+              "sha256": "01ed21e25477b302eeccda431d7bf9419e215b79faa3a382383a1b143f88e98f"
+            }
+          },
+          {
+            "program": {
+              "name": "old-state.packed",
+              "bytes": 363212,
+              "sha256": "44d216c39f876dd75430f2800e3c016b3cce836cc7ea5a06f2a4f1a0fef791d0"
+            },
+            "witness": {
+              "name": "2-state",
+              "bytes": 423640,
+              "sha256": "aa7f3d0795f456fce2f576b468edd80311f6befecd8a32d891e1122be4667b51"
+            },
+            "public": {
+              "name": "2-state-checked.out",
+              "bytes": 110,
+              "sha256": "070a9b81168442c6adcc2e0b5effb5a233007bbe9259bfece54880a6031612e3"
+            }
+          },
+          {
+            "program": {
+              "name": "product-standard-join.packed",
+              "bytes": 241633,
+              "sha256": "c863aacc99bc6c70b26780675be919cdfa32694288cf0b9360dd1173a4b54e05"
+            },
+            "witness": {
+              "name": "2-input",
+              "bytes": 606828,
+              "sha256": "e5b93143900bbc9a5618ab44ac39e3aceda80c79d7b1762d9d54b8da23a26398"
+            },
+            "public": {
+              "name": "2-output",
+              "bytes": 94,
+              "sha256": "763df0d15a758730e2c5feafff42c3928489f87dff7436f5e9a54ba9925ccc23"
+            }
+          }
+        ],
+        "full": [
+          {
+            "program": {
+              "name": "blake2s-signed.packed",
+              "bytes": 193880,
+              "sha256": "9f2428479b34b113c8c99687cc707038370eff3e47b27f9fb6b1c7a9ce49535f"
+            },
+            "witness": {
+              "name": "blake2s-signed.input",
+              "bytes": 610246,
+              "sha256": "390e4f4f3be427e713862236d259bef99ff98c2684014c552a75f8ecaaf73780"
+            },
+            "public": {
+              "name": "blake2s-signed.expected",
+              "bytes": 346,
+              "sha256": "7a5e8d4f0c1bcc6307d0cd13dc831ad60219221c2030b4387b4df410297ed565"
+            }
+          }
+        ],
+        "compact": [
+          {
+            "program": {
+              "name": "blake2s-compact.packed",
+              "bytes": 191846,
+              "sha256": "915b6acca1e66585392c8eb07c0a151cc22ce9556b731a2acae9e33adfadef5e"
+            },
+            "witness": {
+              "name": "blake2s-compact.input",
+              "bytes": 424792,
+              "sha256": "efcfe3848175e4ea4777a7f9d75f0ad6a1566287b02b484adbec412e423927bd"
+            },
+            "public": {
+              "name": "blake2s-signed.expected",
+              "bytes": 346,
+              "sha256": "7a5e8d4f0c1bcc6307d0cd13dc831ad60219221c2030b4387b4df410297ed565"
+            }
+          }
+        ]
+      },
+      "trials": [
+        {
+          "order": [
+            "reference",
+            "full",
+            "compact"
+          ],
+          "reference": {
+            "stages": [
+              {
+                "steps": 19802501,
+                "public_bytes": 142,
+                "vm_seconds": 0.100985,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 18638816,
+                "public_bytes": 110,
+                "vm_seconds": 0.124613,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 13117841,
+                "public_bytes": 94,
+                "vm_seconds": 0.083222,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 51559158,
+            "vm_seconds": 0.30882000000000004,
+            "wall_seconds": 0.332542292
+          },
+          "full": {
+            "stages": [
+              {
+                "steps": 32930,
+                "public_bytes": 346,
+                "vm_seconds": 0.002882,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 32930,
+            "vm_seconds": 0.002882,
+            "wall_seconds": 0.008340041
+          },
+          "compact": {
+            "stages": [
+              {
+                "steps": 35262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002763,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 35262,
+            "vm_seconds": 0.002763,
+            "wall_seconds": 0.007695875
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "compact",
+            "full"
+          ],
+          "reference": {
+            "stages": [
+              {
+                "steps": 19802501,
+                "public_bytes": 142,
+                "vm_seconds": 0.101263,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 18638816,
+                "public_bytes": 110,
+                "vm_seconds": 0.120653,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 13117841,
+                "public_bytes": 94,
+                "vm_seconds": 0.084238,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 51559158,
+            "vm_seconds": 0.306154,
+            "wall_seconds": 0.330176625
+          },
+          "compact": {
+            "stages": [
+              {
+                "steps": 35262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002727,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 35262,
+            "vm_seconds": 0.002727,
+            "wall_seconds": 0.007879125
+          },
+          "full": {
+            "stages": [
+              {
+                "steps": 32930,
+                "public_bytes": 346,
+                "vm_seconds": 0.002876,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 32930,
+            "vm_seconds": 0.002876,
+            "wall_seconds": 0.007443709
+          }
+        },
+        {
+          "order": [
+            "full",
+            "reference",
+            "compact"
+          ],
+          "full": {
+            "stages": [
+              {
+                "steps": 32930,
+                "public_bytes": 346,
+                "vm_seconds": 0.002961,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 32930,
+            "vm_seconds": 0.002961,
+            "wall_seconds": 0.007960083
+          },
+          "reference": {
+            "stages": [
+              {
+                "steps": 19802501,
+                "public_bytes": 142,
+                "vm_seconds": 0.101234,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 18638816,
+                "public_bytes": 110,
+                "vm_seconds": 0.122248,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 13117841,
+                "public_bytes": 94,
+                "vm_seconds": 0.084648,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 51559158,
+            "vm_seconds": 0.30813,
+            "wall_seconds": 0.333474125
+          },
+          "compact": {
+            "stages": [
+              {
+                "steps": 35262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002758,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 35262,
+            "vm_seconds": 0.002758,
+            "wall_seconds": 0.007924291
+          }
+        },
+        {
+          "order": [
+            "full",
+            "compact",
+            "reference"
+          ],
+          "full": {
+            "stages": [
+              {
+                "steps": 32930,
+                "public_bytes": 346,
+                "vm_seconds": 0.002902,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 32930,
+            "vm_seconds": 0.002902,
+            "wall_seconds": 0.007715
+          },
+          "compact": {
+            "stages": [
+              {
+                "steps": 35262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002742,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 35262,
+            "vm_seconds": 0.002742,
+            "wall_seconds": 0.00733275
+          },
+          "reference": {
+            "stages": [
+              {
+                "steps": 19802501,
+                "public_bytes": 142,
+                "vm_seconds": 0.102259,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 18638816,
+                "public_bytes": 110,
+                "vm_seconds": 0.123879,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 13117841,
+                "public_bytes": 94,
+                "vm_seconds": 0.084416,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 51559158,
+            "vm_seconds": 0.310554,
+            "wall_seconds": 0.334355292
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "reference",
+            "full"
+          ],
+          "compact": {
+            "stages": [
+              {
+                "steps": 35262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002687,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 35262,
+            "vm_seconds": 0.002687,
+            "wall_seconds": 0.007554334
+          },
+          "reference": {
+            "stages": [
+              {
+                "steps": 19802501,
+                "public_bytes": 142,
+                "vm_seconds": 0.100535,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 18638816,
+                "public_bytes": 110,
+                "vm_seconds": 0.125236,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 13117841,
+                "public_bytes": 94,
+                "vm_seconds": 0.083815,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 51559158,
+            "vm_seconds": 0.30958600000000003,
+            "wall_seconds": 0.3333305
+          },
+          "full": {
+            "stages": [
+              {
+                "steps": 32930,
+                "public_bytes": 346,
+                "vm_seconds": 0.002905,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 32930,
+            "vm_seconds": 0.002905,
+            "wall_seconds": 0.008612125
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "full",
+            "reference"
+          ],
+          "compact": {
+            "stages": [
+              {
+                "steps": 35262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002772,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 35262,
+            "vm_seconds": 0.002772,
+            "wall_seconds": 0.007657583
+          },
+          "full": {
+            "stages": [
+              {
+                "steps": 32930,
+                "public_bytes": 346,
+                "vm_seconds": 0.002773,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 32930,
+            "vm_seconds": 0.002773,
+            "wall_seconds": 0.007578625
+          },
+          "reference": {
+            "stages": [
+              {
+                "steps": 19802501,
+                "public_bytes": 142,
+                "vm_seconds": 0.103693,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 18638816,
+                "public_bytes": 110,
+                "vm_seconds": 0.117985,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 13117841,
+                "public_bytes": 94,
+                "vm_seconds": 0.084745,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 51559158,
+            "vm_seconds": 0.306423,
+            "wall_seconds": 0.332004833
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "full",
+            "compact"
+          ],
+          "reference": {
+            "stages": [
+              {
+                "steps": 19802501,
+                "public_bytes": 142,
+                "vm_seconds": 0.100348,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 18638816,
+                "public_bytes": 110,
+                "vm_seconds": 0.120739,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 13117841,
+                "public_bytes": 94,
+                "vm_seconds": 0.08358,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 51559158,
+            "vm_seconds": 0.304667,
+            "wall_seconds": 0.327539083
+          },
+          "full": {
+            "stages": [
+              {
+                "steps": 32930,
+                "public_bytes": 346,
+                "vm_seconds": 0.002835,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 32930,
+            "vm_seconds": 0.002835,
+            "wall_seconds": 0.007812916
+          },
+          "compact": {
+            "stages": [
+              {
+                "steps": 35262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002674,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 35262,
+            "vm_seconds": 0.002674,
+            "wall_seconds": 0.007032083
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "compact",
+            "full"
+          ],
+          "reference": {
+            "stages": [
+              {
+                "steps": 19802501,
+                "public_bytes": 142,
+                "vm_seconds": 0.099939,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 18638816,
+                "public_bytes": 110,
+                "vm_seconds": 0.119134,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 13117841,
+                "public_bytes": 94,
+                "vm_seconds": 0.081078,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 51559158,
+            "vm_seconds": 0.300151,
+            "wall_seconds": 0.322293417
+          },
+          "compact": {
+            "stages": [
+              {
+                "steps": 35262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002723,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 35262,
+            "vm_seconds": 0.002723,
+            "wall_seconds": 0.007615291
+          },
+          "full": {
+            "stages": [
+              {
+                "steps": 32930,
+                "public_bytes": 346,
+                "vm_seconds": 0.002838,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 32930,
+            "vm_seconds": 0.002838,
+            "wall_seconds": 0.007822125
+          }
+        },
+        {
+          "order": [
+            "full",
+            "reference",
+            "compact"
+          ],
+          "full": {
+            "stages": [
+              {
+                "steps": 32930,
+                "public_bytes": 346,
+                "vm_seconds": 0.003242,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 32930,
+            "vm_seconds": 0.003242,
+            "wall_seconds": 0.008130417
+          },
+          "reference": {
+            "stages": [
+              {
+                "steps": 19802501,
+                "public_bytes": 142,
+                "vm_seconds": 0.099637,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 18638816,
+                "public_bytes": 110,
+                "vm_seconds": 0.119837,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 13117841,
+                "public_bytes": 94,
+                "vm_seconds": 0.082085,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 51559158,
+            "vm_seconds": 0.301559,
+            "wall_seconds": 0.324275
+          },
+          "compact": {
+            "stages": [
+              {
+                "steps": 35262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002855,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 35262,
+            "vm_seconds": 0.002855,
+            "wall_seconds": 0.007818291
+          }
+        },
+        {
+          "order": [
+            "full",
+            "compact",
+            "reference"
+          ],
+          "full": {
+            "stages": [
+              {
+                "steps": 32930,
+                "public_bytes": 346,
+                "vm_seconds": 0.002892,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 32930,
+            "vm_seconds": 0.002892,
+            "wall_seconds": 0.007797917
+          },
+          "compact": {
+            "stages": [
+              {
+                "steps": 35262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002628,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 35262,
+            "vm_seconds": 0.002628,
+            "wall_seconds": 0.007035458
+          },
+          "reference": {
+            "stages": [
+              {
+                "steps": 19802501,
+                "public_bytes": 142,
+                "vm_seconds": 0.098692,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 18638816,
+                "public_bytes": 110,
+                "vm_seconds": 0.11902,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 13117841,
+                "public_bytes": 94,
+                "vm_seconds": 0.081771,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 51559158,
+            "vm_seconds": 0.299483,
+            "wall_seconds": 0.321995792
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "reference",
+            "full"
+          ],
+          "compact": {
+            "stages": [
+              {
+                "steps": 35262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002703,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 35262,
+            "vm_seconds": 0.002703,
+            "wall_seconds": 0.007203166
+          },
+          "reference": {
+            "stages": [
+              {
+                "steps": 19802501,
+                "public_bytes": 142,
+                "vm_seconds": 0.100824,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 18638816,
+                "public_bytes": 110,
+                "vm_seconds": 0.120777,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 13117841,
+                "public_bytes": 94,
+                "vm_seconds": 0.082687,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 51559158,
+            "vm_seconds": 0.304288,
+            "wall_seconds": 0.327615584
+          },
+          "full": {
+            "stages": [
+              {
+                "steps": 32930,
+                "public_bytes": 346,
+                "vm_seconds": 0.00279,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 32930,
+            "vm_seconds": 0.00279,
+            "wall_seconds": 0.007624959
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "full",
+            "reference"
+          ],
+          "compact": {
+            "stages": [
+              {
+                "steps": 35262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002599,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 35262,
+            "vm_seconds": 0.002599,
+            "wall_seconds": 0.006768125
+          },
+          "full": {
+            "stages": [
+              {
+                "steps": 32930,
+                "public_bytes": 346,
+                "vm_seconds": 0.002805,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 32930,
+            "vm_seconds": 0.002805,
+            "wall_seconds": 0.007540459
+          },
+          "reference": {
+            "stages": [
+              {
+                "steps": 19802501,
+                "public_bytes": 142,
+                "vm_seconds": 0.099513,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 18638816,
+                "public_bytes": 110,
+                "vm_seconds": 0.118442,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 13117841,
+                "public_bytes": 94,
+                "vm_seconds": 0.081783,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 51559158,
+            "vm_seconds": 0.299738,
+            "wall_seconds": 0.322584
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "full",
+            "compact"
+          ],
+          "reference": {
+            "stages": [
+              {
+                "steps": 19802501,
+                "public_bytes": 142,
+                "vm_seconds": 0.10199,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 18638816,
+                "public_bytes": 110,
+                "vm_seconds": 0.121807,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 13117841,
+                "public_bytes": 94,
+                "vm_seconds": 0.082051,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 51559158,
+            "vm_seconds": 0.305848,
+            "wall_seconds": 0.328075875
+          },
+          "full": {
+            "stages": [
+              {
+                "steps": 32930,
+                "public_bytes": 346,
+                "vm_seconds": 0.002947,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 32930,
+            "vm_seconds": 0.002947,
+            "wall_seconds": 0.008008375
+          },
+          "compact": {
+            "stages": [
+              {
+                "steps": 35262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002726,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 35262,
+            "vm_seconds": 0.002726,
+            "wall_seconds": 0.007369791
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "compact",
+            "full"
+          ],
+          "reference": {
+            "stages": [
+              {
+                "steps": 19802501,
+                "public_bytes": 142,
+                "vm_seconds": 0.101968,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 18638816,
+                "public_bytes": 110,
+                "vm_seconds": 0.122523,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 13117841,
+                "public_bytes": 94,
+                "vm_seconds": 0.080864,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 51559158,
+            "vm_seconds": 0.305355,
+            "wall_seconds": 0.328377959
+          },
+          "compact": {
+            "stages": [
+              {
+                "steps": 35262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002837,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 35262,
+            "vm_seconds": 0.002837,
+            "wall_seconds": 0.008390084
+          },
+          "full": {
+            "stages": [
+              {
+                "steps": 32930,
+                "public_bytes": 346,
+                "vm_seconds": 0.002915,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 32930,
+            "vm_seconds": 0.002915,
+            "wall_seconds": 0.007988666
+          }
+        },
+        {
+          "order": [
+            "full",
+            "reference",
+            "compact"
+          ],
+          "full": {
+            "stages": [
+              {
+                "steps": 32930,
+                "public_bytes": 346,
+                "vm_seconds": 0.002831,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 32930,
+            "vm_seconds": 0.002831,
+            "wall_seconds": 0.007194208
+          },
+          "reference": {
+            "stages": [
+              {
+                "steps": 19802501,
+                "public_bytes": 142,
+                "vm_seconds": 0.099808,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 18638816,
+                "public_bytes": 110,
+                "vm_seconds": 0.117497,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 13117841,
+                "public_bytes": 94,
+                "vm_seconds": 0.084154,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 51559158,
+            "vm_seconds": 0.30145900000000003,
+            "wall_seconds": 0.323747
+          },
+          "compact": {
+            "stages": [
+              {
+                "steps": 35262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002585,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 35262,
+            "vm_seconds": 0.002585,
+            "wall_seconds": 0.007392625
+          }
+        },
+        {
+          "order": [
+            "full",
+            "compact",
+            "reference"
+          ],
+          "full": {
+            "stages": [
+              {
+                "steps": 32930,
+                "public_bytes": 346,
+                "vm_seconds": 0.00276,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 32930,
+            "vm_seconds": 0.00276,
+            "wall_seconds": 0.007068792
+          },
+          "compact": {
+            "stages": [
+              {
+                "steps": 35262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002599,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 35262,
+            "vm_seconds": 0.002599,
+            "wall_seconds": 0.006846375
+          },
+          "reference": {
+            "stages": [
+              {
+                "steps": 19802501,
+                "public_bytes": 142,
+                "vm_seconds": 0.098552,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 18638816,
+                "public_bytes": 110,
+                "vm_seconds": 0.117652,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 13117841,
+                "public_bytes": 94,
+                "vm_seconds": 0.080819,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 51559158,
+            "vm_seconds": 0.29702300000000004,
+            "wall_seconds": 0.319592625
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "reference",
+            "full"
+          ],
+          "compact": {
+            "stages": [
+              {
+                "steps": 35262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002666,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 35262,
+            "vm_seconds": 0.002666,
+            "wall_seconds": 0.007256208
+          },
+          "reference": {
+            "stages": [
+              {
+                "steps": 19802501,
+                "public_bytes": 142,
+                "vm_seconds": 0.10122,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 18638816,
+                "public_bytes": 110,
+                "vm_seconds": 0.119129,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 13117841,
+                "public_bytes": 94,
+                "vm_seconds": 0.082766,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 51559158,
+            "vm_seconds": 0.303115,
+            "wall_seconds": 0.326595583
+          },
+          "full": {
+            "stages": [
+              {
+                "steps": 32930,
+                "public_bytes": 346,
+                "vm_seconds": 0.002748,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 32930,
+            "vm_seconds": 0.002748,
+            "wall_seconds": 0.007405208
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "full",
+            "reference"
+          ],
+          "compact": {
+            "stages": [
+              {
+                "steps": 35262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002654,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 35262,
+            "vm_seconds": 0.002654,
+            "wall_seconds": 0.006819459
+          },
+          "full": {
+            "stages": [
+              {
+                "steps": 32930,
+                "public_bytes": 346,
+                "vm_seconds": 0.00297,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 32930,
+            "vm_seconds": 0.00297,
+            "wall_seconds": 0.00724375
+          },
+          "reference": {
+            "stages": [
+              {
+                "steps": 19802501,
+                "public_bytes": 142,
+                "vm_seconds": 0.100588,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 18638816,
+                "public_bytes": 110,
+                "vm_seconds": 0.119231,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 13117841,
+                "public_bytes": 94,
+                "vm_seconds": 0.080754,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 51559158,
+            "vm_seconds": 0.300573,
+            "wall_seconds": 0.32405725
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "full",
+            "compact"
+          ],
+          "reference": {
+            "stages": [
+              {
+                "steps": 19802501,
+                "public_bytes": 142,
+                "vm_seconds": 0.102892,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 18638816,
+                "public_bytes": 110,
+                "vm_seconds": 0.123697,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 13117841,
+                "public_bytes": 94,
+                "vm_seconds": 0.082184,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 51559158,
+            "vm_seconds": 0.30877299999999996,
+            "wall_seconds": 0.332129875
+          },
+          "full": {
+            "stages": [
+              {
+                "steps": 32930,
+                "public_bytes": 346,
+                "vm_seconds": 0.002855,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 32930,
+            "vm_seconds": 0.002855,
+            "wall_seconds": 0.008682541
+          },
+          "compact": {
+            "stages": [
+              {
+                "steps": 35262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002686,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 35262,
+            "vm_seconds": 0.002686,
+            "wall_seconds": 0.007345292
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "compact",
+            "full"
+          ],
+          "reference": {
+            "stages": [
+              {
+                "steps": 19802501,
+                "public_bytes": 142,
+                "vm_seconds": 0.100588,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 18638816,
+                "public_bytes": 110,
+                "vm_seconds": 0.11971,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 13117841,
+                "public_bytes": 94,
+                "vm_seconds": 0.081313,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 51559158,
+            "vm_seconds": 0.30161099999999996,
+            "wall_seconds": 0.324836417
+          },
+          "compact": {
+            "stages": [
+              {
+                "steps": 35262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002733,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 35262,
+            "vm_seconds": 0.002733,
+            "wall_seconds": 0.007708375
+          },
+          "full": {
+            "stages": [
+              {
+                "steps": 32930,
+                "public_bytes": 346,
+                "vm_seconds": 0.002861,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 32930,
+            "vm_seconds": 0.002861,
+            "wall_seconds": 0.007369834
+          }
+        },
+        {
+          "order": [
+            "full",
+            "reference",
+            "compact"
+          ],
+          "full": {
+            "stages": [
+              {
+                "steps": 32930,
+                "public_bytes": 346,
+                "vm_seconds": 0.003584,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 32930,
+            "vm_seconds": 0.003584,
+            "wall_seconds": 0.0133505
+          },
+          "reference": {
+            "stages": [
+              {
+                "steps": 19802501,
+                "public_bytes": 142,
+                "vm_seconds": 0.114163,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 18638816,
+                "public_bytes": 110,
+                "vm_seconds": 0.131585,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 13117841,
+                "public_bytes": 94,
+                "vm_seconds": 0.086855,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 51559158,
+            "vm_seconds": 0.33260300000000004,
+            "wall_seconds": 0.362923459
+          },
+          "compact": {
+            "stages": [
+              {
+                "steps": 35262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002775,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 35262,
+            "vm_seconds": 0.002775,
+            "wall_seconds": 0.008322792
+          }
+        },
+        {
+          "order": [
+            "full",
+            "compact",
+            "reference"
+          ],
+          "full": {
+            "stages": [
+              {
+                "steps": 32930,
+                "public_bytes": 346,
+                "vm_seconds": 0.002983,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 32930,
+            "vm_seconds": 0.002983,
+            "wall_seconds": 0.008549583
+          },
+          "compact": {
+            "stages": [
+              {
+                "steps": 35262,
+                "public_bytes": 346,
+                "vm_seconds": 0.00277,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 35262,
+            "vm_seconds": 0.00277,
+            "wall_seconds": 0.00824675
+          },
+          "reference": {
+            "stages": [
+              {
+                "steps": 19802501,
+                "public_bytes": 142,
+                "vm_seconds": 0.104565,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 18638816,
+                "public_bytes": 110,
+                "vm_seconds": 0.133885,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 13117841,
+                "public_bytes": 94,
+                "vm_seconds": 0.095275,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 51559158,
+            "vm_seconds": 0.333725,
+            "wall_seconds": 0.370960625
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "reference",
+            "full"
+          ],
+          "compact": {
+            "stages": [
+              {
+                "steps": 35262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002785,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 35262,
+            "vm_seconds": 0.002785,
+            "wall_seconds": 0.007992584
+          },
+          "reference": {
+            "stages": [
+              {
+                "steps": 19802501,
+                "public_bytes": 142,
+                "vm_seconds": 0.100878,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 18638816,
+                "public_bytes": 110,
+                "vm_seconds": 0.127639,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 13117841,
+                "public_bytes": 94,
+                "vm_seconds": 0.086761,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 51559158,
+            "vm_seconds": 0.315278,
+            "wall_seconds": 0.341027792
+          },
+          "full": {
+            "stages": [
+              {
+                "steps": 32930,
+                "public_bytes": 346,
+                "vm_seconds": 0.002821,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 32930,
+            "vm_seconds": 0.002821,
+            "wall_seconds": 0.00818575
+          }
+        },
+        {
+          "order": [
+            "compact",
+            "full",
+            "reference"
+          ],
+          "compact": {
+            "stages": [
+              {
+                "steps": 35262,
+                "public_bytes": 346,
+                "vm_seconds": 0.002796,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 35262,
+            "vm_seconds": 0.002796,
+            "wall_seconds": 0.008299041
+          },
+          "full": {
+            "stages": [
+              {
+                "steps": 32930,
+                "public_bytes": 346,
+                "vm_seconds": 0.002882,
+                "blake2s_batches": 1
+              }
+            ],
+            "steps": 32930,
+            "vm_seconds": 0.002882,
+            "wall_seconds": 0.008284208
+          },
+          "reference": {
+            "stages": [
+              {
+                "steps": 19802501,
+                "public_bytes": 142,
+                "vm_seconds": 0.10301,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 18638816,
+                "public_bytes": 110,
+                "vm_seconds": 0.127797,
+                "blake2s_batches": 0
+              },
+              {
+                "steps": 13117841,
+                "public_bytes": 94,
+                "vm_seconds": 0.085511,
+                "blake2s_batches": 0
+              }
+            ],
+            "steps": 51559158,
+            "vm_seconds": 0.316318,
+            "wall_seconds": 0.342322209
+          }
+        }
+      ],
+      "median_totals": {
+        "reference": {
+          "steps": 51559158.0,
+          "vm_seconds": 0.30560149999999997,
+          "wall_seconds": 0.328226917
+        },
+        "full": {
+          "steps": 32930.0,
+          "vm_seconds": 0.002879,
+          "wall_seconds": 0.0078175205
+        },
+        "compact": {
+          "steps": 35262.0,
+          "vm_seconds": 0.0027264999999999998,
+          "wall_seconds": 0.0075848124999999995
+        }
+      },
+      "median_paired_speedups": {
+        "full": {
+          "steps": 1565.7199514120862,
+          "vm_seconds": 106.7142593291424,
+          "wall_seconds": 41.90803389485583
+        },
+        "compact": {
+          "steps": 1462.1733877828824,
+          "vm_seconds": 113.22928549298575,
+          "wall_seconds": 43.958822910693215
+        }
+      },
+      "compact_paired_distribution": {
+        "vm_seconds": {
+          "q1": 111.75792719078407,
+          "median": 113.22928549298575,
+          "q3": 114.45178815410131,
+          "above_100": 24,
+          "pairs": 24
+        },
+        "wall_seconds": {
+          "q1": 42.27658673483665,
+          "median": 43.958822910693215,
+          "q3": 45.51100632706826,
+          "above_100": 0,
+          "pairs": 24
+        }
+      }
+    }
+  }
+}

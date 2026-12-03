@@ -21,7 +21,7 @@ def fingerprint(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def sample(vm, stages):
+def sample(vm, stages, public_bytes=346):
     start = time.perf_counter_ns()
     parts = []
     for program, witness, public in stages:
@@ -30,8 +30,10 @@ def sample(vm, stages):
         fields = dict(item.split("=", 1) for item in run.stdout.split())
         parts.append({key: int(fields[key]) for key in ("steps", "public_bytes")})
         parts[-1]["vm_seconds"] = float(fields["elapsed_s"])
+        if "blake2s_batches" in fields:
+            parts[-1]["blake2s_batches"] = int(fields["blake2s_batches"])
     wall = (time.perf_counter_ns()-start) / 1e9
-    if sum(s["public_bytes"] for s in parts) != 346:
+    if sum(s["public_bytes"] for s in parts) != public_bytes:
         raise ValueError("wrong length of verified public output")
     return {"stages": parts, "steps": sum(s["steps"] for s in parts),
             "vm_seconds": sum(s["vm_seconds"] for s in parts), "wall_seconds": wall}
@@ -69,6 +71,8 @@ def main(a):
     if any(os.environ.get(x) for x in ("OXCAIRO_AUDIT_SHA3_SPANS","OXCAIRO_AUDIT_ARTIFACTS","OXCAIRO_AUDIT_SCALAR_INPUT")):
         raise ValueError("run without audit exports or scalar input override")
 
+    if a.require_batch and os.environ.get("OXC_PQ_AUDIT_SCALAR") == "1":
+        raise ValueError("scalar execution overrides required batch")
     cases = {s:workload(a,s,n) for s,n in (("blake3",1),("blake2s",2))}
     orders = list(itertools.permutations(("reference","full","compact")))
     report = {"boundary":"Historical packed transaction and state programs followed by the separately qualified product Cairo declaration join; one fixed-suite candidate checks the same ordered 142+110+94 public bytes.",
@@ -84,6 +88,11 @@ def main(a):
         for suite in (list(cases) if i%2 == 0 else list(reversed(cases))):
             order = orders[i%len(orders)]
             tests = {name:sample(a.vm,cases[suite][name]) for name in order}
+            if a.require_batch:
+                for name, observed in tests.items():
+                    count = sum(stage["blake2s_batches"] for stage in observed["stages"])
+                    if count != int(suite == "blake2s" and name != "reference"):
+                        raise ValueError(f"incorrect batch count on {suite} {name}")
             report["suites"][suite]["trials"].append({"order":order, **tests})
     for result in report["suites"].values():
         trials = result["trials"]
@@ -92,6 +101,13 @@ def main(a):
                                    for v in ("reference","full","compact")}
         result["median_paired_speedups"] = {v:{k:statistics.median(t["reference"][k]/t[v][k] for t in trials)
                                                for k in keys} for v in ("full","compact")}
+        if len(trials) > 1:
+            result["compact_paired_distribution"] = {}
+            for k in ("vm_seconds", "wall_seconds"):
+                ratios = [t["reference"][k]/t["compact"][k] for t in trials]
+                q1,med,q3 = statistics.quantiles(ratios, n=4, method="inclusive")
+                result["compact_paired_distribution"][k] = {
+                    "q1":q1,"median":med,"q3":q3,"above_100":sum(r>100 for r in ratios),"pairs":len(ratios)}
     if fingerprint(a.vm) != report["vm_sha256"]:
         raise ValueError("runner changed during benchmark")
     for suite, variants in cases.items():
@@ -108,6 +124,7 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     for key in ("vm","packer","join-source","join-packed","historical","inputs","joins","candidates","output"):
         cli.add_argument("--"+key,type=Path,required=True)
+    cli.add_argument("--require-batch", action="store_true", help="require one native batch only on each fused BLAKE2s run")
     cli.add_argument("--trials",type=int,default=21)
     args = cli.parse_args()
     if args.trials <= 0:

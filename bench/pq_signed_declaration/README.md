@@ -69,3 +69,46 @@ statement. In 21 interleaved trials the compact BLAKE2s program measured
 (459.44× paired). Complete three-process versus one-process speedups
 were 40.41× and 149.82×. [paired.json](paired.json) records the standard
 join identity, both witness formats, stage-level timings and sample order.
+
+## Final fused SIMD comparison
+
+The final experiment on 4677d13 used one single-threaded VM process at a
+time on the Apple M4 Max and warm filesystem caches. Each suite ran 24
+paired trials. The historical transaction, state and declaration-join
+outputs (142, 110 and 94 bytes) concatenate to the independently supplied
+346-byte compact statement. The reference repacks the separately pinned
+standard join, and the candidate uses the final checked-envelope compiler
+and packed program. BLAKE2s used one SIMD group in each fused execution.
+BLAKE3 used its scalar byte-span provider.
+
+| Historical → final compact, same 346 public bytes | BLAKE2s | BLAKE3 |
+| --- | ---: | ---: |
+| Historical transaction / state / join steps | 19,802,501 / 18,638,816 / 13,117,841 | 30,147,881 / 65,810,128 / 32,905,625 |
+| Historical total → compact steps | 51,559,158 → 35,262 | 128,863,634 → 32,594 |
+| Median reference → compact VM time | 305.60 → 2.727 ms | 1,124.47 → 2.366 ms |
+| Paired VM speedup, median [Q1, Q3] | 113.23× [111.76, 114.45] | 483.36× [471.55, 487.57] |
+| VM pairs over 100× | 24/24 | 24/24 |
+| Complete process speedup, median [Q1, Q3] | 43.96× [42.28, 45.51] | 160.57× [150.03, 165.44] |
+| Complete process pairs over 100× | 0/24 | 23/24 |
+
+The separate BLAKE2s two-stage experiments clarify the choice of reference:
+
+| Historical reference and candidate | Paired VM speedup, median [Q1, Q3] | VM pairs over 100× | Paired process median |
+| --- | ---: | ---: | ---: |
+| Independent transaction + state → independent transaction + state, 252 bytes for each | 73.21× [72.13, 73.77] | 0/24 | 20.52× |
+| Independent transaction + state, 252 bytes → compact with the additional 94-byte join | 83.09× [81.16, 84.39] | 0/24 | 33.00× |
+
+The two independent candidate programs use 9,483 and 23,023 steps. Compared
+directly with the newer four-word reference (4,034,582 and 5,415,582
+steps), they gave a 25.21× median VM speedup and 7.62× process speedup.
+Every reported ratio was calculated from corresponding fresh trials of
+the named stages. The IQR uses inclusive quartiles of the paired ratios.
+VM time includes secure finalization; complete process time includes launch,
+loading, and public output checks. Signing, witness construction, proof
+generation, network transfer and consensus time are outside these runs.
+
+The per-stage measurements and exact artifact pins are in
+[simd-paired.json](simd-paired.json), [simd-two-stage.json](simd-two-stage.json)
+and [simd-partial-reference.json](simd-partial-reference.json). Repeat the
+three-stage experiment with compare.py and `--trials 24 --require-batch`.
+The two independent comparisons use two_stage_simd.py and partial_reference.py.
