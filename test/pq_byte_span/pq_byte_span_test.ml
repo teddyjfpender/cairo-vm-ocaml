@@ -92,6 +92,15 @@ let run_suite kind =
     let error = Printf.sprintf "assigned u8 at %d:511" seg in
     rejected error (fun () -> at first 0);
     rejected error (fun () -> at (first + 1) 0)) invalid_codes;
+  for lane = 0 to 7 do
+    let seg = Vm.add_segment vm in
+    for j = 0 to 23 do
+      if j <> 8 + lane then Vm.write vm seg j (Felt.of_int (j * 7))
+    done;
+    record (Felt.reloc seg 0) 24 suffix 0 (40 + lane);
+    rejected (Printf.sprintf "assigned u8 at %d:%d" seg (8 + lane))
+      (fun () -> at (40 + lane) 0)
+  done;
   let current_charge = vm.pq_byte_work in
   record (Felt.reloc sparse 0) 3 suffix 0 14;
   vm.pq_byte_work <- Pq_byte_span.max_work;

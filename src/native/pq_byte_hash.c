@@ -162,7 +162,17 @@ CAMLprim value cvm_pq_copy_span(value seg, value offset, value size, value dest,
   if (off < 0 || dst < 0 || len < 0 || len > capacity - off || len > output_len - dst)
     return Val_long(-2);
   const uintnat *cells = Caml_ba_data_val(seg);
-  for (intnat i = 0; i < len; ++i) {
+  intnat i = 0;
+  /* Validate eight encodings before copying them. A failing group resumes
+     the exact scalar check so diagnostics still name the first bad cell. */
+  for (; len - i >= 8; i += 8) {
+    uintnat invalid = 0;
+    for (unsigned j = 0; j < 8; ++j) invalid |= cells[off + i + j] ^ 1;
+    if (invalid & ~(uintnat)0x3fc) break;
+    for (unsigned j = 0; j < 8; ++j)
+      Bytes_val(dest)[dst + i + j] = (uint8_t)(cells[off + i + j] >> 2);
+  }
+  for (; i < len; ++i) {
     uintnat cell = cells[off + i];
     if ((cell & ~(uintnat)0x3fc) != 1) return Val_long(i);
     Bytes_val(dest)[dst + i] = (uint8_t)(cell >> 2);
