@@ -61,6 +61,58 @@ static void chunk(const uint8_t *data, size_t len, uint64_t index, uint32_t root
   memcpy(out, compressed, 32);
 }
 
+#if defined(__aarch64__) && defined(__GNUC__) && !defined(CVM_DISABLE_FOUR_CHUNKS) && defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+#define CVM_FOUR_CHUNKS 1
+#include "pq_blake3_schedule.h"
+
+/* Lanes are four independent chunk indices. Parent CVs and ROOT stay in
+   the ordinary tree evaluator; this path consumes exactly four full chunks. */
+typedef uint32_t four_words __attribute__((vector_size(16)));
+
+static inline four_words rotate_lanes(four_words x, unsigned amount) {
+  return (x >> amount) | (x << (32 - amount));
+}
+static inline void mix_lanes(four_words *a, four_words *b, four_words *c, four_words *d,
+                             four_words x, four_words y) {
+  *a += *b + x; *d = rotate_lanes(*d ^ *a, 16);
+  *c += *d;     *b = rotate_lanes(*b ^ *c, 12);
+  *a += *b + y; *d = rotate_lanes(*d ^ *a, 8);
+  *c += *d;     *b = rotate_lanes(*b ^ *c, 7);
+}
+static void chunk_cvs4(const uint8_t *bytes, uint64_t first, uint32_t out[32]) {
+  four_words cv[8], lo, hi;
+  for (unsigned j = 0; j < 8; ++j) cv[j] = (four_words){iv[j], iv[j], iv[j], iv[j]};
+  for (unsigned lane = 0; lane < 4; ++lane) {
+    lo[lane] = (uint32_t)(first + lane);
+    hi[lane] = (uint32_t)((first + lane) >> 32);
+  }
+  for (unsigned block = 0; block < 16; ++block) {
+    four_words v[16], m[16];
+    uint32_t raw[4][16];
+    for (unsigned lane = 0; lane < 4; ++lane)
+      memcpy(raw[lane], bytes + lane * 1024 + block * 64, 64);
+    for (unsigned j = 0; j < 16; ++j)
+      m[j] = (four_words){raw[0][j],raw[1][j],raw[2][j],raw[3][j]};
+    memcpy(v, cv, sizeof(cv));
+    for (unsigned j = 0; j < 4; ++j)
+      v[8+j] = (four_words){iv[j],iv[j],iv[j],iv[j]};
+    v[12] = lo; v[13] = hi; v[14] = (four_words){64,64,64,64};
+    uint32_t flags = block == 0 ? CHUNK_START : (block == 15 ? CHUNK_END : 0);
+    v[15] = (four_words){flags,flags,flags,flags};
+    for (unsigned round = 0; round < 7; ++round) {
+      const unsigned *p = blake3_schedule[round];
+#define FOUR(a,b,c,d,j) mix_lanes(&v[a],&v[b],&v[c],&v[d],m[p[j]],m[p[(j)+1]])
+      FOUR(0,4,8,12,0); FOUR(1,5,9,13,2); FOUR(2,6,10,14,4); FOUR(3,7,11,15,6);
+      FOUR(0,5,10,15,8); FOUR(1,6,11,12,10); FOUR(2,7,8,13,12); FOUR(3,4,9,14,14);
+#undef FOUR
+    }
+    for (unsigned j = 0; j < 8; ++j) cv[j] = v[j] ^ v[8+j];
+  }
+  for (unsigned lane = 0; lane < 4; ++lane)
+    for (unsigned j = 0; j < 8; ++j) out[lane*8+j] = cv[j][lane];
+}
+#endif
+
 /* Split at the largest power of two in chunks strictly below the chunk
    count. Recursion depth is bounded by the number of bits in size_t. */
 static void blake3(const uint8_t *data, size_t len, uint64_t index, uint32_t root, uint32_t out[8]) {
@@ -71,8 +123,21 @@ static void blake3(const uint8_t *data, size_t len, uint64_t index, uint32_t roo
   size_t split = 1024;
   while (split <= (len - 1) / 2) split *= 2;
   uint32_t children[16], compressed[16], ctl[] = {0, 0, 64, PARENT | root};
-  blake3(data, split, index, 0, children);
-  blake3(data + split, len - split, index + split / 1024, 0, children + 8);
+#ifdef CVM_FOUR_CHUNKS
+  if (len == 4096) {
+    uint32_t cvs[32], child[16];
+    const uint32_t parent[] = {0, 0, 64, PARENT};
+    chunk_cvs4(data, index, cvs);
+    for (unsigned side = 0; side < 2; ++side) {
+      cvm_blake3_compress_words(iv, cvs + 16*side, parent, child);
+      memcpy(children + 8*side, child, 32);
+    }
+  } else
+#endif
+  {
+    blake3(data, split, index, 0, children);
+    blake3(data + split, len - split, index + split / 1024, 0, children + 8);
+  }
   cvm_blake3_compress_words(iv, children, ctl, compressed);
   memcpy(out, compressed, 32);
 }
