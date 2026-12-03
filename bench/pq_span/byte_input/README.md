@@ -20,3 +20,5 @@ python3 bench/pq_span/byte_input/check_artifacts.py _build/default/bench/pq_stat
 ```
 
 For each timed pair, use the comparison command in the parent benchmark guide and `--pairs 21`. To isolate the loader, pass the same span program on both sides, the c1e8ea0 executable for software, and the new executable with `--experimental-vm`. To compare whole stacks, use the new executable for both programs.
+
+Little-endian hosts can load each BLAKE message block with a bounded unaligned-safe memcpy and zero padding of the final short block. The portable shift-and-combine implementation handles other byte orders. With this additional change, 21 alternating comparisons against software on the same loader measured 205.06× BLAKE3 and 27.18× BLAKE2s VM speedups on source identity. Declaration-state VM speedups were 99.78× and 10.75×. Relative to the preceding byte-span implementation, word loading alone improved the large source run by 1.54× and 1.50×, and declaration state by 1.28× and 1.24×. All Cairo step counts remained unchanged. [Paired observations](word-load-paired.json)

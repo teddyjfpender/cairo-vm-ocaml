@@ -12,9 +12,15 @@ static const uint32_t iv[8] = {
 };
 
 static void block_words(const uint8_t *bytes, size_t n, uint32_t words[16]) {
+#if defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+  /* memcpy accepts unaligned input and has no strict-aliasing requirements. */
+  if (n < 64) memset(words, 0, 64);
+  memcpy(words, bytes, n);
+#else
   memset(words, 0, 64);
   for (size_t i = 0; i < n; ++i)
     words[i / 4] |= (uint32_t)bytes[i] << (8 * (i % 4));
+#endif
 }
 
 static void blake2s(const uint8_t *data, size_t len, uint32_t out[8]) {
