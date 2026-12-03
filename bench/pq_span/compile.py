@@ -5,12 +5,13 @@ import shutil
 import subprocess
 import transactions
 import envelope
+import declarations
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("suite", choices=["blake2s", "blake3"])
-    parser.add_argument("case", choices=["source", "state", "transactions"])
+    parser.add_argument("case", choices=["source", "state", "transactions", "declarations"])
     parser.add_argument("repo", type=Path)
     parser.add_argument("bindings", type=Path)
     parser.add_argument("out", type=Path)
@@ -81,6 +82,8 @@ func main{{output_ptr: felt*, range_check_ptr, keccak_ptr: KeccakBuiltin*, {name
             sha3 = (product / "cairo/pq_os/envelope_sha3.cairo").read_text()
             (out / "pq_os/envelope_sha3.cairo").write_text(envelope.sha3(sha3))
         entry.write_text(body)
+    if args.case == "declarations":
+        entry.write_text(declarations.prepare(product, out, name))
     roots = [out, here, args.bindings.resolve(), product / "cairo",
              repo / "protocol/cairo/starknet-os-program/src/cairo", repo / "protocol/cairo/commitments/cairo"]
     subprocess.run([args.compiler, str(entry), "--cairo_path", ":".join(map(str, roots)),
