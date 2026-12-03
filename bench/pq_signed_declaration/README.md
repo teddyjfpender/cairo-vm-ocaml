@@ -112,3 +112,15 @@ The per-stage measurements and exact artifact pins are in
 and [simd-partial-reference.json](simd-partial-reference.json). Repeat the
 three-stage experiment with compare.py and `--trials 24 --require-batch`.
 The two independent comparisons use two_stage_simd.py and partial_reference.py.
+
+## One envelope, three hash functions
+
+The [isolated hash benchmark](envelope_comparison.py) passes the same 16-byte
+domain and the same 185,911 original signed bytes to each OxCairo builtin,
+returns its native output width, checks that digest against hashlib or the
+Python blake3 package and times execution through secure finalization.
+Thirty-six runs per function on this Apple Silicon host measured medians of
+0.453 ms for SHA3-384, 0.367 ms for BLAKE2s-256 and 0.274 ms for BLAKE3-256.
+Startup, program loading and proving are outside this measurement. Changing
+algorithms changes the envelope identifier. The experiment publishes no new
+wire format. [Raw samples](envelope-comparison.json)
