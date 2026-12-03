@@ -50,6 +50,24 @@ let run kind layout =
   reject "source bytes differ" (fun () -> at 15 0);
   record 16 0 (ptr s 0) (ptr t 0) 104;
   reject "Invalid Keccak" (fun () -> at 16 0);
+  (* A malformed late byte must not publish an earlier packed field element. *)
+  for i = 0 to 103 do
+    let damaged = Vm.add_segment vm in
+    for j = 0 to 103 do
+      if i <> j then Vm.write vm damaged j (Felt.of_int 255)
+      else if i mod 3 = 1 then Vm.write vm damaged j (Felt.of_int 256)
+      else if i mod 3 = 2 then Vm.write vm damaged j (ptr s 0)
+    done;
+    record (30 + i) 0 (ptr damaged 0) Felt.zero 104;
+    let slots = !Felt.pool_n in
+    reject (Printf.sprintf "assigned u8 at %d:%d" damaged i) (fun () -> at (30 + i) 0);
+    assert (!Felt.pool_n = slots)
+  done;
+  let zeros = seg (Bytes.make 104 '\000') in
+  record 135 0 (ptr zeros 0) Felt.zero 104;
+  let slots = !Felt.pool_n in
+  for j = 0 to 4 do assert (at 135 j = Felt.zero) done;
+  assert (!Felt.pool_n = slots);
   record 17 0 (ptr s 0) Felt.zero 103;
   reject "Invalid Keccak" (fun () -> at 17 0);
   record 18 0 (ptr s 13) Felt.zero 104;

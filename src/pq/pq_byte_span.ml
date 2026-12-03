@@ -5,6 +5,9 @@ open Vm
 external copy_span : Segment.seg -> int -> int -> bytes -> int -> int =
   "cvm_pq_copy_span" [@@noalloc]
 
+external pack_rate : Segment.seg -> int -> Felt.pool -> int -> Felt.t array -> int =
+  "cvm_pq_pack_rate" [@@noalloc]
+
 let max_instances = 65536
 let max_message = 16 * 1024 * 1024
 let max_work = 256 * 1024 * 1024
@@ -72,12 +75,19 @@ let ops vm (b : Builtin.builtin) inst =
     if mode = zero then begin
       if right <> zero || length <> 104 then fail "Invalid Keccak rate record";
       charge vm length;
-      let data = Bytes.create length in
-      copy vm seg off length data 0;
+      let words = Array.make 5 zero in
+      (match pack_rate vm.segs.(seg) off Felt.pool !Felt.pool_n words with
+       | -1 -> Array.iter Felt.commit words
+       | -2 ->
+           (* Use incremental allocation when fewer than five pool slots remain. *)
+           let data = Bytes.create length in
+           copy vm seg off length data 0;
+           Array.iteri (fun i _ ->
+             let size = if i = 4 then 4 else 25 in
+             words.(i) <- of_z (Z.of_bits (Bytes.sub_string data (25*i) size))) words
+       | index -> fail "Byte hash requires an assigned u8 at %d:%d" seg (off + index));
       mark vm seg off length;
-      Some (Array.init 5 (fun i ->
-        let size = if i = 4 then 4 else 25 in
-        of_z (Z.of_bits (Bytes.sub_string data (25 * i) size))))
+      Some words
     end else if mode = of_int 1 then begin
       if length > 1024 * 1024 then fail "Byte equality length exceeds declaration limit";
       let other_seg, other_off, _ = span vm right n in

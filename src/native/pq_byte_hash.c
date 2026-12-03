@@ -1,6 +1,7 @@
 /* Unkeyed 32-byte digests over the supplied bytes. The Cairo profile owns
    validation of the source span and recording the input/output relation. */
 #include "pq_hash_kernels.h"
+#include "field.h"
 #include <caml/mlvalues.h>
 #include <caml/bigarray.h>
 #include <stddef.h>
@@ -176,6 +177,36 @@ CAMLprim value cvm_pq_copy_span(value seg, value offset, value size, value dest,
     uintnat cell = cells[off + i];
     if ((cell & ~(uintnat)0x3fc) != 1) return Val_long(i);
     Bytes_val(dest)[dst + i] = (uint8_t)(cell >> 2);
+  }
+  return Val_long(-1);
+}
+
+/* Decode one 104-byte SHA3-384 rate into four u200s and a u32. All byte
+   encodings are checked before writing a field slot or publishing a result. */
+CAMLprim value cvm_pq_pack_rate(value segment, value offset, value pool, value first, value outputs) {
+  intnat off = Long_val(offset), slot = Long_val(first);
+  intnat capacity = Caml_ba_array_val(segment)->dim[0];
+  intnat pool_slots = Caml_ba_array_val(pool)->dim[0] / 32;
+  if (off < 0 || off > capacity - 104 || slot < 0 || slot > pool_slots - 5 || Wosize_val(outputs) != 5)
+    return Val_long(-2);
+  const uintnat *cells = (const uintnat *)Caml_ba_data_val(segment) + off;
+  uint8_t bytes[104];
+  for (int i = 0; i < 104; ++i) {
+    if ((cells[i] & ~(uintnat)0x3fc) != 1) return Val_long(i);
+    bytes[i] = (uint8_t)(cells[i] >> 2);
+  }
+  for (int i = 0; i < 5; ++i) {
+    uint64_t limbs[4] = {0};
+    int n = i == 4 ? 4 : 25;
+#if defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+    memcpy(limbs, bytes + i*25, n);
+#else
+    for (int j = 0; j < n; ++j)
+      limbs[j/8] |= (uint64_t)bytes[i*25+j] << (8*(j%8));
+#endif
+    intnat code = store(pool, limbs, slot);
+    if ((code & 3) == 3) ++slot;
+    Field(outputs, i) = Val_long(code);
   }
   return Val_long(-1);
 }
