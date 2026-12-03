@@ -1,0 +1,390 @@
+{
+  "blake2s": [
+    {
+      "sequential": {
+        "steps": 203675,
+        "vm_ms": 7.826,
+        "process_ms": 34.337292,
+        "spans": 67,
+        "hashed_bytes": 849119
+      },
+      "forest": {
+        "steps": 23009,
+        "vm_ms": 6.52,
+        "process_ms": 14.19225,
+        "spans": 55,
+        "hashed_bytes": 1268282
+      }
+    },
+    {
+      "forest": {
+        "steps": 23009,
+        "vm_ms": 7.074000000000001,
+        "process_ms": 14.776083,
+        "spans": 55,
+        "hashed_bytes": 1268282
+      },
+      "sequential": {
+        "steps": 203675,
+        "vm_ms": 7.273,
+        "process_ms": 21.735083,
+        "spans": 67,
+        "hashed_bytes": 849119
+      }
+    },
+    {
+      "sequential": {
+        "steps": 203675,
+        "vm_ms": 7.460999999999999,
+        "process_ms": 21.479958,
+        "spans": 67,
+        "hashed_bytes": 849119
+      },
+      "forest": {
+        "steps": 23009,
+        "vm_ms": 6.769,
+        "process_ms": 13.885041,
+        "spans": 55,
+        "hashed_bytes": 1268282
+      }
+    },
+    {
+      "forest": {
+        "steps": 23009,
+        "vm_ms": 6.7860000000000005,
+        "process_ms": 13.560417,
+        "spans": 55,
+        "hashed_bytes": 1268282
+      },
+      "sequential": {
+        "steps": 203675,
+        "vm_ms": 7.258,
+        "process_ms": 21.296542,
+        "spans": 67,
+        "hashed_bytes": 849119
+      }
+    },
+    {
+      "sequential": {
+        "steps": 203675,
+        "vm_ms": 7.3020000000000005,
+        "process_ms": 21.229208,
+        "spans": 67,
+        "hashed_bytes": 849119
+      },
+      "forest": {
+        "steps": 23009,
+        "vm_ms": 6.7780000000000005,
+        "process_ms": 13.697958,
+        "spans": 55,
+        "hashed_bytes": 1268282
+      }
+    },
+    {
+      "forest": {
+        "steps": 23009,
+        "vm_ms": 6.592,
+        "process_ms": 13.629334,
+        "spans": 55,
+        "hashed_bytes": 1268282
+      },
+      "sequential": {
+        "steps": 203675,
+        "vm_ms": 7.401,
+        "process_ms": 21.371791,
+        "spans": 67,
+        "hashed_bytes": 849119
+      }
+    },
+    {
+      "sequential": {
+        "steps": 203675,
+        "vm_ms": 7.2700000000000005,
+        "process_ms": 21.25,
+        "spans": 67,
+        "hashed_bytes": 849119
+      },
+      "forest": {
+        "steps": 23009,
+        "vm_ms": 6.765000000000001,
+        "process_ms": 13.699833,
+        "spans": 55,
+        "hashed_bytes": 1268282
+      }
+    },
+    {
+      "forest": {
+        "steps": 23009,
+        "vm_ms": 6.7780000000000005,
+        "process_ms": 13.501958,
+        "spans": 55,
+        "hashed_bytes": 1268282
+      },
+      "sequential": {
+        "steps": 203675,
+        "vm_ms": 7.397,
+        "process_ms": 21.753667,
+        "spans": 67,
+        "hashed_bytes": 849119
+      }
+    },
+    {
+      "sequential": {
+        "steps": 203675,
+        "vm_ms": 7.427,
+        "process_ms": 22.007708,
+        "spans": 67,
+        "hashed_bytes": 849119
+      },
+      "forest": {
+        "steps": 23009,
+        "vm_ms": 6.9750000000000005,
+        "process_ms": 14.039667,
+        "spans": 55,
+        "hashed_bytes": 1268282
+      }
+    },
+    {
+      "forest": {
+        "steps": 23009,
+        "vm_ms": 6.724,
+        "process_ms": 13.504583,
+        "spans": 55,
+        "hashed_bytes": 1268282
+      },
+      "sequential": {
+        "steps": 203675,
+        "vm_ms": 7.791,
+        "process_ms": 22.062666,
+        "spans": 67,
+        "hashed_bytes": 849119
+      }
+    },
+    {
+      "sequential": {
+        "steps": 203675,
+        "vm_ms": 7.357,
+        "process_ms": 21.531583,
+        "spans": 67,
+        "hashed_bytes": 849119
+      },
+      "forest": {
+        "steps": 23009,
+        "vm_ms": 6.724,
+        "process_ms": 13.835083,
+        "spans": 55,
+        "hashed_bytes": 1268282
+      }
+    },
+    {
+      "forest": {
+        "steps": 23009,
+        "vm_ms": 6.684,
+        "process_ms": 13.135375,
+        "spans": 55,
+        "hashed_bytes": 1268282
+      },
+      "sequential": {
+        "steps": 203675,
+        "vm_ms": 7.2620000000000005,
+        "process_ms": 21.620584,
+        "spans": 67,
+        "hashed_bytes": 849119
+      }
+    }
+  ],
+  "blake3": [
+    {
+      "sequential": {
+        "steps": 183099,
+        "vm_ms": 7.032,
+        "process_ms": 33.301166,
+        "spans": 63,
+        "hashed_bytes": 848355
+      },
+      "forest": {
+        "steps": 20343,
+        "vm_ms": 6.5360000000000005,
+        "process_ms": 13.2825,
+        "spans": 47,
+        "hashed_bytes": 1267252
+      }
+    },
+    {
+      "forest": {
+        "steps": 20343,
+        "vm_ms": 6.47,
+        "process_ms": 13.161084,
+        "spans": 47,
+        "hashed_bytes": 1267252
+      },
+      "sequential": {
+        "steps": 183099,
+        "vm_ms": 6.848,
+        "process_ms": 20.496834,
+        "spans": 63,
+        "hashed_bytes": 848355
+      }
+    },
+    {
+      "sequential": {
+        "steps": 183099,
+        "vm_ms": 6.826,
+        "process_ms": 21.431875,
+        "spans": 63,
+        "hashed_bytes": 848355
+      },
+      "forest": {
+        "steps": 20343,
+        "vm_ms": 6.445,
+        "process_ms": 13.188042,
+        "spans": 47,
+        "hashed_bytes": 1267252
+      }
+    },
+    {
+      "forest": {
+        "steps": 20343,
+        "vm_ms": 6.4510000000000005,
+        "process_ms": 13.263833,
+        "spans": 47,
+        "hashed_bytes": 1267252
+      },
+      "sequential": {
+        "steps": 183099,
+        "vm_ms": 6.816,
+        "process_ms": 20.716083,
+        "spans": 63,
+        "hashed_bytes": 848355
+      }
+    },
+    {
+      "sequential": {
+        "steps": 183099,
+        "vm_ms": 7.122,
+        "process_ms": 21.107625,
+        "spans": 63,
+        "hashed_bytes": 848355
+      },
+      "forest": {
+        "steps": 20343,
+        "vm_ms": 6.555,
+        "process_ms": 13.072125,
+        "spans": 47,
+        "hashed_bytes": 1267252
+      }
+    },
+    {
+      "forest": {
+        "steps": 20343,
+        "vm_ms": 6.559,
+        "process_ms": 13.661875,
+        "spans": 47,
+        "hashed_bytes": 1267252
+      },
+      "sequential": {
+        "steps": 183099,
+        "vm_ms": 7.05,
+        "process_ms": 20.932,
+        "spans": 63,
+        "hashed_bytes": 848355
+      }
+    },
+    {
+      "sequential": {
+        "steps": 183099,
+        "vm_ms": 6.896,
+        "process_ms": 20.874375,
+        "spans": 63,
+        "hashed_bytes": 848355
+      },
+      "forest": {
+        "steps": 20343,
+        "vm_ms": 6.3740000000000006,
+        "process_ms": 13.185375,
+        "spans": 47,
+        "hashed_bytes": 1267252
+      }
+    },
+    {
+      "forest": {
+        "steps": 20343,
+        "vm_ms": 6.548,
+        "process_ms": 13.194583,
+        "spans": 47,
+        "hashed_bytes": 1267252
+      },
+      "sequential": {
+        "steps": 183099,
+        "vm_ms": 6.774,
+        "process_ms": 20.837708,
+        "spans": 63,
+        "hashed_bytes": 848355
+      }
+    },
+    {
+      "sequential": {
+        "steps": 183099,
+        "vm_ms": 7.169,
+        "process_ms": 21.253875,
+        "spans": 63,
+        "hashed_bytes": 848355
+      },
+      "forest": {
+        "steps": 20343,
+        "vm_ms": 6.395,
+        "process_ms": 13.008041,
+        "spans": 47,
+        "hashed_bytes": 1267252
+      }
+    },
+    {
+      "forest": {
+        "steps": 20343,
+        "vm_ms": 6.441,
+        "process_ms": 13.055125,
+        "spans": 47,
+        "hashed_bytes": 1267252
+      },
+      "sequential": {
+        "steps": 183099,
+        "vm_ms": 6.848,
+        "process_ms": 20.720084,
+        "spans": 63,
+        "hashed_bytes": 848355
+      }
+    },
+    {
+      "sequential": {
+        "steps": 183099,
+        "vm_ms": 7.054,
+        "process_ms": 21.098125,
+        "spans": 63,
+        "hashed_bytes": 848355
+      },
+      "forest": {
+        "steps": 20343,
+        "vm_ms": 6.418,
+        "process_ms": 13.213083,
+        "spans": 47,
+        "hashed_bytes": 1267252
+      }
+    },
+    {
+      "forest": {
+        "steps": 20343,
+        "vm_ms": 6.537,
+        "process_ms": 13.436833,
+        "spans": 47,
+        "hashed_bytes": 1267252
+      },
+      "sequential": {
+        "steps": 183099,
+        "vm_ms": 6.88,
+        "process_ms": 20.786084,
+        "spans": 63,
+        "hashed_bytes": 848355
+      }
+    }
+  ]
+}
