@@ -30,10 +30,23 @@ def main():
     end = frame.index("func empty{", start)
     short = frame.index("    // All native node frames")
     context = frame.index("    assert_nn_le(kind - 1, 3);", short)
-    imports = ("from span import span_digest\nfrom pq_base.frame import descriptor\n"
-               "from pstc.byte_ops import unpack\nfrom starkware.cairo.common.memcpy import memcpy\n")
+    imports = "from span import span_digest\nfrom pstc.byte_ops import unpack\n"
     (out / "pq_os/frame.cairo").write_text(imports + frame[:short] + frame[context:start]
                                           + (here / "frame_digest.cairo").read_text() + "\n" + frame[end:])
+    # Materialize fixed-width node bytes with the same 32 Cairo equalities.
+    # Keep the general copy for all other sizes.
+    node_paths = (args.bindings.resolve(), product / "cairo",
+                  repo / "protocol/cairo/starknet-os-program/src/cairo",
+                  repo / "protocol/cairo/commitments/cairo")
+    node = next(root / "pstc/node_hash.cairo" for root in node_paths
+                if (root / "pstc/node_hash.cairo").is_file()).read_text()
+    signature = "func copy(source: felt*, destination: felt*, size: felt) {"
+    if node.count(signature) != 1:
+        raise ValueError("node copy ABI changed")
+    direct = "\n".join(f"        assert destination[{i}] = source[{i}];" for i in range(32))
+    (out / "pstc").mkdir()
+    (out / "pstc/node_hash.cairo").write_text(node.replace(
+        signature, signature + "\n    if (size == 32) {\n" + direct + "\n        return ();\n    }"))
     source = product / "main.cairo" if args.case == "state" else here.parent / "pq_state/source_identity.cairo"
     declaration, body = source.read_text().split("\n", 1)
     if declaration != "%builtins output range_check bitwise keccak":
