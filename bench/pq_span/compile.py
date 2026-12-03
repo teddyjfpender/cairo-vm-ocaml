@@ -4,6 +4,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import transactions
+import envelope
 
 
 def main():
@@ -14,7 +15,10 @@ def main():
     parser.add_argument("bindings", type=Path)
     parser.add_argument("out", type=Path)
     parser.add_argument("--compiler", default="cairo-compile")
+    parser.add_argument("--checked-envelope", action="store_true")
     args = parser.parse_args()
+    if args.checked_envelope and args.case != "transactions":
+        parser.error("--checked-envelope requires the transactions program")
     here = Path(__file__).resolve().parent
     out = args.out.resolve()
     (out / "pq_os").mkdir(parents=True, exist_ok=False)
@@ -58,7 +62,12 @@ func main{{output_ptr: felt*, range_check_ptr, keccak_ptr: KeccakBuiltin*, {name
 }}
 """)
     if args.case == "transactions":
-        entry.write_text(transactions.entry((product / "transactions.cairo").read_text(), name))
+        body = transactions.entry((product / "transactions.cairo").read_text(), name)
+        if args.checked_envelope:
+            body = envelope.entry(body)
+            sha3 = (product / "cairo/pq_os/envelope_sha3.cairo").read_text()
+            (out / "pq_os/envelope_sha3.cairo").write_text(envelope.sha3(sha3))
+        entry.write_text(body)
     roots = [out, here, args.bindings.resolve(), product / "cairo",
              repo / "protocol/cairo/starknet-os-program/src/cairo", repo / "protocol/cairo/commitments/cairo"]
     subprocess.run([args.compiler, str(entry), "--cairo_path", ":".join(map(str, roots)),
