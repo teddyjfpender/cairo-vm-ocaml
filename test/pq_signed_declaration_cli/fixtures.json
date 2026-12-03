@@ -1,0 +1,36 @@
+{
+  "blake2s": {
+    "state_sha256": "aa7f3d0795f456fce2f576b468edd80311f6befecd8a32d891e1122be4667b51",
+    "compact_sha256": "efcfe3848175e4ea4777a7f9d75f0ad6a1566287b02b484adbec412e423927bd",
+    "program_sha256": "11b3dbd060e6b608b87c718ce3cad6b6f8a82e96df912de865e11f531533343d",
+    "spans": [
+      [
+        583,
+        930,
+        185450
+      ],
+      [
+        186037,
+        186384,
+        234990
+      ]
+    ]
+  },
+  "blake3": {
+    "state_sha256": "39b2083f2dba6235e7cec0131c32140427fa58416bdff2b38b99ae9d7be2675d",
+    "compact_sha256": "905bab1da18c238b6f6431ed6d1bfe1373cf9c12c9da24bac4393b7efb1aa944",
+    "program_sha256": "45802dc089c8ac0e38520b248905538ca03b096c8972b833ab4ebfac1a65439e",
+    "spans": [
+      [
+        466,
+        813,
+        185450
+      ],
+      [
+        185920,
+        186267,
+        234990
+      ]
+    ]
+  }
+}

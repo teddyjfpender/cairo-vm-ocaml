@@ -45,7 +45,7 @@ independent digest tests.
 
 ## Check an authenticated state witness
 
-The separate executables `oxcairo-pq-state-blake2s` and `oxcairo-pq-state-blake3` accept only their respective checked state layout. Each takes a local compiled program, its independently provisioned SHA-256 pin, a binary state witness, a binary expected statement, and a positive step limit. The 110-byte statement contains the descriptor, parent root, ordered-write digest and post-state root. A trusted certificate verifier can supply it from a validated decision package. The operator separately selects and pins the experimental program. This is a secure VM execution check. The fast program is outside the node's genesis-pinned standard Cairo proof identity.
+The separate executables `oxcairo-pq-state-blake2s` and `oxcairo-pq-state-blake3` select the checked layouts for their respective suite. Each takes a local compiled program, its independently provisioned SHA-256 pin, a binary state witness, a binary expected statement, and a positive step limit. The 110-byte statement contains the descriptor, parent root, ordered-write digest and post-state root. A trusted certificate verifier can supply it from a validated decision package. The operator separately selects and pins the experimental program. This is a secure VM execution check. The fast program is outside the node's genesis-pinned standard Cairo proof identity.
 
 ```sh
 cairo-vm-ocaml "$compiled_state" --pack_program state.packed
@@ -59,3 +59,15 @@ For the separate two-forest state program, pass `--forest` before the five exist
 The opt-in `perseverance_blake2s_envelope` and `perseverance_blake3_envelope` layouts add a distinct `sha3_384_bytes` segment. An instance takes two ordinary memory ranges (pointer, byte length for each) followed by 48 standard-order FIPS 202 digest bytes. The checker uses the same checked segment extents, per-cell validation, work budget, watched-memory accounting, secure finalization and write-once deduction as the BLAKE spans. A 104-byte rate uses the ordinary VM's Keccak-f[1600] permutation, standard suffix 0x06 and final 0x80. The transaction caller supplies the full 16-byte payload domain separately from the signed payload. The default Cairo and previous experimental layouts retain their existing builtin lists.
 
 The optional overlay flag is `--sha3-span` on signed transactions and declaration joins. The VM tests match an independent hashlib aggregate across five full ranges of rate remainders with variable two-span splits and check invalid inputs and mismatched output cells in both layouts. The native execution layout rejects stock proof mode and Cairo PIE export.
+
+### Check a compact signed declaration
+
+Use the fixed-suite verifier with an independently authenticated expected output and the operator's trusted SHA-256 pin for the complete compiled compact program.
+
+```sh
+oxcairo-pq-state-blake2s --signed-declaration compact.packed "$trusted_program_sha256" compact.input expected-346.bin 50000000
+```
+
+The compact tape is bounded to 461 header bytes plus at most 1 MiB of class-forest data. The public file contains the 142-byte transaction statement, 110-byte state statement and 94-byte declaration join in that order, with no length prefixes. The checker requires three copies of the binary's descriptor, matching copies of the SHA3-384 envelope ID, and matching copies of the ordered-write digest. It initializes the fixed-suite envelope layout, installs the witness once, securely finalizes execution, and compares every output byte before writing one JSON object to stdout. A failure exits nonzero.
+
+The receipt contains `witness_format` set to `signed-declaration`, `layout`, `program_sha256`, `steps`, `public_bytes` set to 346, `public_hex` and `statement_sha256`. The wallet supplies or authenticates the expected statement independently of the witness sender. Program selection and qualification belong to the caller's independently provisioned pin. This receipt covers local execution of that program. Signature verification, Sierra compilation, finality and cryptographic proof verification have separate evidence. [Compact statement and measured programs](../../bench/pq_signed_declaration/README.md)
