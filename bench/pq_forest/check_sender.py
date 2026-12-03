@@ -16,7 +16,7 @@ def check(suite, receipt, args, directory):
     other = "blake2s" if suite == "blake3" else "blake3"
     fields = {"parent": 14, "updates": 46, "new": 78}
     cases = ["suite", *fields, "inventory", "expected_length", "pin", "budget"]
-    for case in cases:
+    for case in ["valid", *cases]:
         inventory = bytearray((source / "audit-input").read_bytes())
         expected = bytearray((source / "expected").read_bytes())
         if case == "inventory":
@@ -36,6 +36,12 @@ def check(suite, receipt, args, directory):
             "--max-steps", "1" if case == "budget" else "1000000",
         ]
         result = subprocess.run(command, capture_output=True)
+        if case == "valid":
+            result.check_returncode()
+            if len(output.read_bytes()) != receipt["private_bytes"]:
+                raise RuntimeError(f"unexpected {suite} witness size")
+            output.write_bytes(b"preserve")
+            continue
         if result.returncode == 0 or output.read_bytes() != b"preserve":
             raise RuntimeError(f"sender accepted or published {suite} {case}")
     print(f"{suite}: {len(cases)} sender negatives passed; previous output preserved")
