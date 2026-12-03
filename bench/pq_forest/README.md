@@ -64,3 +64,54 @@ source database reads, transaction execution and capture of the projection.
 Run compile.py per suite, encode.py per statement, and check.py on the output
 directory to repeat the positive and malformed-witness gates. benchmark.py
 interleaves all six possible orders of the three programs.
+
+### Producing a witness from a real node
+
+The Perseverance example `pstc-forest-capture` replays the native planner using
+the node's original serialized inventory and ordered writes. It checks the
+input descriptor and parent root, hashes the original ordered body, derives
+the resulting root and checks all three fields against the supplied statement.
+It emits canonical hash preimages, including intermediate ones which the
+private tape encoder discards. There is no dependency on a fixture projection.
+
+For a historical block, take `audit-input` from the node's `export-replay HEIGHT
+--decided VALUE audit-input` command. Obtain the fixed 110-byte statement
+independently from the verified block, for example by decoding the hex
+`state_statement` returned by `native-verify … certificate` with the trusted
+consensus genesis and decided value. The following command runs the native
+recorder, builds the private tape, verifies it with the caller's pinned Cairo
+program and original statement, then publishes the checked private file:
+
+```sh
+python3 bench/pq_forest/from_replay.py SUITE CAPTURE CHECKER PROGRAM AUDIT_INPUT EXPECTED_110 OUTPUT PROGRAM_PIN
+```
+
+The two suite-specific installed checkers use `--forest`. On any failure the
+output file is left intact. The forest attests the state relation; the
+independent transaction replay and finality checks still bind that statement
+to a particular executed and decided block.
+
+A fresh run of the product's `pvid_transfer_and_legacy_rejection` process test
+prepared the same signed transaction independently on producer and replica,
+replayed it from authenticated reads, committed it, and recovered its exact
+audit input from replica storage. Those native wallet transfers generated four
+writes apiece. The state check used 15,048 steps versus 220,588 on the original
+product checker for BLAKE2s, and 15,180 versus 370,881 for BLAKE3. The private
+forest tapes were 2,739 and 2,741 bytes. These are different transactions from
+the frozen ten-write workload above. They used the candidate value identified
+by the test. This process test does not create a voting quorum certificate.
+
+funded-transfers.json contains each 110-byte statement, candidate value,
+genesis and checker pins. funded-transfers.zip contains the corresponding
+signed payload, package, historical audit bytes, authenticated reads, genesis,
+configuration, block data and expected statement. Each suite subdirectory is
+independently replayable with the native node executable:
+
+```sh
+NODE native-verify --genesis-dir pvid-chain --genesis-id GENESIS --height 1 --decided VALUE --package pvid-package replay chain.yaml block payload parent-reads audit-input --max-steps 50000000
+NODE native-verify --genesis-dir pvid-chain --genesis-id GENESIS --height 1 --decided VALUE --package pvid-package audit audit-input --max-steps 50000000
+```
+
+Both commands require the genesis and value pins from the receipt. The first
+replays execution, and the second emits the independently anchored public
+output used by from_replay.py.
