@@ -53,3 +53,5 @@ for suite in ("blake2s", "blake3"):
 ```
 
 The source-class-only comparison took 21,672 steps and 1,951 Poseidon instances on ordinary Starknet, 2,255,664 Cairo steps on software BLAKE2s, and 6,617,668 on software BLAKE3. These cases cover different identities defined on the exact same file. Starknet hashes 3,885 parsed Sierra felts plus component values. PVID hashes 185,479 bytes including framing.
+
+The [PC report](../pq_state/pc_costs.py) maps the runner’s optional PC counts to the enclosing compiled function. It reports exclusive instruction counts. On the 9,399,487-step declaration state audit, `pack_groups` used 2,536,053 instructions, `four` used 2,351,998, and `checked_groups` used 2,117,164. Together those byte checks and packing loops occupied 74.5% of the remaining instructions.
