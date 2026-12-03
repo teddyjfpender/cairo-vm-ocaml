@@ -1,0 +1,40 @@
+{
+  "blake2s": {
+    "suite": "blake2s",
+    "height": 1,
+    "genesis": "e6ad79fa4394b6c4dadfdd3e355b025db3f45e94dec9f2dcbb98a39b5b9357d37fa314bd6861cdb220b03fc40e0014d9",
+    "decided": "a862a3036ebdae2ac0943d461c7b044e5bef66f717ab601869d3cc484fd58dd57265d7a537a2ecdcd6daabb7edbbc70b",
+    "ordered_writes": 4,
+    "inventory_and_body_bytes": 2123,
+    "private_bytes": 2739,
+    "statement": "5053544300010002002001000001e71cf415c53dd781c98af62e2f7c8809fb08fd45e62e968540f1f06fcc81b9b558007aa7b0ee8c4ed96d94fc7bfc397330a234f65dfa10e70e0fe772d3e03c41e13ad2d460435882e7979099f3a8dd461f15641f8fe6e7f2887a11423882c822",
+    "reference_state_vm_steps": 220588,
+    "checked_export_process_ms": 155.071958,
+    "forest": {
+      "witness_format": "forest",
+      "layout": "perseverance_blake2s_bytes",
+      "program_sha256": "d43a9940d0ddc29781fdc1562d96745d31c0a76f60c04d298e32b1a9c6757102",
+      "steps": 15048,
+      "public_bytes": 110
+    }
+  },
+  "blake3": {
+    "suite": "blake3",
+    "height": 1,
+    "genesis": "93559aca389fa9889db7979c6284ed2966db72b10503d5cec1621d37023d913f534761f918670f40648a69df7d377f9b",
+    "decided": "eace46bed0e821d2e4c0c0d02856fe7e997655d932ac928cc59f22c58fd0643d1ac30fba943886a3ceed04886d6ac670",
+    "ordered_writes": 4,
+    "inventory_and_body_bytes": 2124,
+    "private_bytes": 2741,
+    "statement": "505354430001000100200100000126e4c06f0c2708438877b9e68be4937b7c67838034e124ab06479816b7a32a568f66b1f1469f1c429a6b7ec534926deb7218d2a0fa4ce8c6ce6493503387261ed4657246a90c4182a5212d303770a32a7db4dbab42e133c7069fe673b8994bee",
+    "reference_state_vm_steps": 370881,
+    "checked_export_process_ms": 77.36425,
+    "forest": {
+      "witness_format": "forest",
+      "layout": "perseverance_blake3_bytes",
+      "program_sha256": "70d4c6da0fd845b45eab00996831c67df1077936807c51a9b221e5be102d457c",
+      "steps": 15180,
+      "public_bytes": 110
+    }
+  }
+}

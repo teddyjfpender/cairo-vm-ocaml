@@ -5,6 +5,8 @@ import shutil
 import subprocess
 import transactions
 import envelope
+import empty_rom
+import lookup
 
 
 def main():
@@ -16,7 +18,13 @@ def main():
     parser.add_argument("out", type=Path)
     parser.add_argument("--compiler", default="cairo-compile")
     parser.add_argument("--checked-envelope", action="store_true")
+    parser.add_argument("--empty-byte-rom", choices=["full", "partial"])
+    parser.add_argument("--lookup-key", action="store_true")
     args = parser.parse_args()
+    if args.lookup_key and args.case != "state":
+        parser.error("--lookup-key requires the state program")
+    if args.empty_byte_rom and args.case != "state":
+        parser.error("--empty-byte-rom requires the state program")
     if args.checked_envelope and args.case != "transactions":
         parser.error("--checked-envelope requires the transactions program")
     here = Path(__file__).resolve().parent
@@ -35,8 +43,13 @@ def main():
     short = frame.index("    // All native node frames")
     context = frame.index("    assert_nn_le(kind - 1, 3);", short)
     imports = "from span import span_digest\nfrom pstc.byte_ops import unpack\n"
-    (out / "pq_os/frame.cairo").write_text(imports + frame[:short] + frame[context:start]
-                                          + (here / "frame_digest.cairo").read_text() + "\n" + frame[end:])
+    frame = (imports + frame[:short] + frame[context:start]
+             + (here / "frame_digest.cairo").read_text() + "\n" + frame[end:])
+    if args.empty_byte_rom:
+        frame = empty_rom.adapt(frame, args.bindings / "pq_base/empty_table.cairo", out, suite, args.empty_byte_rom == "partial")
+        frame = frame.replace("from pq_base.empty_table import entries",
+                              "from empty_bytes import entries as byte_entries\nfrom suite import SUITE")
+    (out / "pq_os/frame.cairo").write_text(frame)
     # Materialize fixed-width node bytes with the same 32 Cairo equalities.
     # Keep the general copy for all other sizes.
     node_paths = (args.bindings.resolve(), product / "cairo",
@@ -51,6 +64,8 @@ def main():
     (out / "pstc").mkdir()
     (out / "pstc/node_hash.cairo").write_text(node.replace(
         signature, signature + "\n    if (size == 32) {\n" + direct + "\n        return ();\n    }"))
+    if args.lookup_key:
+        lookup.adapt(out, args.bindings.resolve(), product, repo / "protocol/cairo/starknet-os-program/src/cairo")
     source = product / "main.cairo" if args.case == "state" else here.parent / "pq_state/source_identity.cairo"
     declaration, body = source.read_text().split("\n", 1)
     if declaration != "%builtins output range_check bitwise keccak":
