@@ -1,0 +1,626 @@
+[
+  {
+    "sequential": {
+      "vm_ms": 7.069,
+      "process_ms": 21.028417,
+      "steps": 203675,
+      "batches": 0
+    },
+    "original_forest": {
+      "vm_ms": 7.161,
+      "process_ms": 15.526417,
+      "steps": 23009,
+      "batches": 0
+    },
+    "batch_program_scalar": {
+      "vm_ms": 7.0,
+      "process_ms": 15.605917,
+      "steps": 23023,
+      "batches": 0
+    },
+    "batch_program_simd": {
+      "vm_ms": 5.617,
+      "process_ms": 14.131875,
+      "steps": 23023,
+      "batches": 1
+    }
+  },
+  {
+    "sequential": {
+      "vm_ms": 7.2909999999999995,
+      "process_ms": 20.874083,
+      "steps": 203675,
+      "batches": 0
+    },
+    "original_forest": {
+      "vm_ms": 7.119000000000001,
+      "process_ms": 14.343625,
+      "steps": 23009,
+      "batches": 0
+    },
+    "batch_program_simd": {
+      "vm_ms": 5.590999999999999,
+      "process_ms": 12.75525,
+      "steps": 23023,
+      "batches": 1
+    },
+    "batch_program_scalar": {
+      "vm_ms": 6.941,
+      "process_ms": 13.92725,
+      "steps": 23023,
+      "batches": 0
+    }
+  },
+  {
+    "sequential": {
+      "vm_ms": 7.375,
+      "process_ms": 20.718,
+      "steps": 203675,
+      "batches": 0
+    },
+    "batch_program_scalar": {
+      "vm_ms": 6.9030000000000005,
+      "process_ms": 14.105,
+      "steps": 23023,
+      "batches": 0
+    },
+    "original_forest": {
+      "vm_ms": 6.848,
+      "process_ms": 14.017375,
+      "steps": 23009,
+      "batches": 0
+    },
+    "batch_program_simd": {
+      "vm_ms": 5.425,
+      "process_ms": 12.502041,
+      "steps": 23023,
+      "batches": 1
+    }
+  },
+  {
+    "sequential": {
+      "vm_ms": 7.364,
+      "process_ms": 20.266583,
+      "steps": 203675,
+      "batches": 0
+    },
+    "batch_program_scalar": {
+      "vm_ms": 6.995,
+      "process_ms": 14.0625,
+      "steps": 23023,
+      "batches": 0
+    },
+    "batch_program_simd": {
+      "vm_ms": 5.647,
+      "process_ms": 12.697417,
+      "steps": 23023,
+      "batches": 1
+    },
+    "original_forest": {
+      "vm_ms": 7.029999999999999,
+      "process_ms": 14.236458,
+      "steps": 23009,
+      "batches": 0
+    }
+  },
+  {
+    "sequential": {
+      "vm_ms": 7.43,
+      "process_ms": 20.829917,
+      "steps": 203675,
+      "batches": 0
+    },
+    "batch_program_simd": {
+      "vm_ms": 5.617999999999999,
+      "process_ms": 12.938583,
+      "steps": 23023,
+      "batches": 1
+    },
+    "original_forest": {
+      "vm_ms": 7.046,
+      "process_ms": 13.981458,
+      "steps": 23009,
+      "batches": 0
+    },
+    "batch_program_scalar": {
+      "vm_ms": 7.037,
+      "process_ms": 14.041583,
+      "steps": 23023,
+      "batches": 0
+    }
+  },
+  {
+    "sequential": {
+      "vm_ms": 7.319,
+      "process_ms": 20.127542,
+      "steps": 203675,
+      "batches": 0
+    },
+    "batch_program_simd": {
+      "vm_ms": 5.492999999999999,
+      "process_ms": 12.674709,
+      "steps": 23023,
+      "batches": 1
+    },
+    "batch_program_scalar": {
+      "vm_ms": 7.066,
+      "process_ms": 13.972875,
+      "steps": 23023,
+      "batches": 0
+    },
+    "original_forest": {
+      "vm_ms": 7.098,
+      "process_ms": 14.658916,
+      "steps": 23009,
+      "batches": 0
+    }
+  },
+  {
+    "original_forest": {
+      "vm_ms": 6.882,
+      "process_ms": 14.00175,
+      "steps": 23009,
+      "batches": 0
+    },
+    "sequential": {
+      "vm_ms": 7.2589999999999995,
+      "process_ms": 20.581125,
+      "steps": 203675,
+      "batches": 0
+    },
+    "batch_program_scalar": {
+      "vm_ms": 7.029,
+      "process_ms": 14.162916,
+      "steps": 23023,
+      "batches": 0
+    },
+    "batch_program_simd": {
+      "vm_ms": 5.555,
+      "process_ms": 12.641917,
+      "steps": 23023,
+      "batches": 1
+    }
+  },
+  {
+    "original_forest": {
+      "vm_ms": 6.983,
+      "process_ms": 13.980833,
+      "steps": 23009,
+      "batches": 0
+    },
+    "sequential": {
+      "vm_ms": 7.19,
+      "process_ms": 20.318417,
+      "steps": 203675,
+      "batches": 0
+    },
+    "batch_program_simd": {
+      "vm_ms": 5.691,
+      "process_ms": 13.069917,
+      "steps": 23023,
+      "batches": 1
+    },
+    "batch_program_scalar": {
+      "vm_ms": 7.07,
+      "process_ms": 14.113833,
+      "steps": 23023,
+      "batches": 0
+    }
+  },
+  {
+    "original_forest": {
+      "vm_ms": 6.62,
+      "process_ms": 13.495833,
+      "steps": 23009,
+      "batches": 0
+    },
+    "batch_program_scalar": {
+      "vm_ms": 6.794,
+      "process_ms": 14.0125,
+      "steps": 23023,
+      "batches": 0
+    },
+    "sequential": {
+      "vm_ms": 7.354,
+      "process_ms": 20.070166,
+      "steps": 203675,
+      "batches": 0
+    },
+    "batch_program_simd": {
+      "vm_ms": 5.6930000000000005,
+      "process_ms": 13.086834,
+      "steps": 23023,
+      "batches": 1
+    }
+  },
+  {
+    "original_forest": {
+      "vm_ms": 6.979,
+      "process_ms": 14.114958,
+      "steps": 23009,
+      "batches": 0
+    },
+    "batch_program_scalar": {
+      "vm_ms": 6.9350000000000005,
+      "process_ms": 14.131875,
+      "steps": 23023,
+      "batches": 0
+    },
+    "batch_program_simd": {
+      "vm_ms": 5.561,
+      "process_ms": 12.374334,
+      "steps": 23023,
+      "batches": 1
+    },
+    "sequential": {
+      "vm_ms": 7.388999999999999,
+      "process_ms": 20.472625,
+      "steps": 203675,
+      "batches": 0
+    }
+  },
+  {
+    "original_forest": {
+      "vm_ms": 6.929,
+      "process_ms": 14.070125,
+      "steps": 23009,
+      "batches": 0
+    },
+    "batch_program_simd": {
+      "vm_ms": 5.736,
+      "process_ms": 12.711,
+      "steps": 23023,
+      "batches": 1
+    },
+    "sequential": {
+      "vm_ms": 7.33,
+      "process_ms": 20.46775,
+      "steps": 203675,
+      "batches": 0
+    },
+    "batch_program_scalar": {
+      "vm_ms": 7.018,
+      "process_ms": 14.248542,
+      "steps": 23023,
+      "batches": 0
+    }
+  },
+  {
+    "original_forest": {
+      "vm_ms": 6.959,
+      "process_ms": 14.02275,
+      "steps": 23009,
+      "batches": 0
+    },
+    "batch_program_simd": {
+      "vm_ms": 5.666,
+      "process_ms": 12.481166,
+      "steps": 23023,
+      "batches": 1
+    },
+    "batch_program_scalar": {
+      "vm_ms": 6.939,
+      "process_ms": 13.986,
+      "steps": 23023,
+      "batches": 0
+    },
+    "sequential": {
+      "vm_ms": 7.161,
+      "process_ms": 20.153708,
+      "steps": 203675,
+      "batches": 0
+    }
+  },
+  {
+    "batch_program_scalar": {
+      "vm_ms": 6.909,
+      "process_ms": 14.109375,
+      "steps": 23023,
+      "batches": 0
+    },
+    "sequential": {
+      "vm_ms": 7.22,
+      "process_ms": 20.556625,
+      "steps": 203675,
+      "batches": 0
+    },
+    "original_forest": {
+      "vm_ms": 7.041,
+      "process_ms": 14.344209,
+      "steps": 23009,
+      "batches": 0
+    },
+    "batch_program_simd": {
+      "vm_ms": 5.528,
+      "process_ms": 12.351959,
+      "steps": 23023,
+      "batches": 1
+    }
+  },
+  {
+    "batch_program_scalar": {
+      "vm_ms": 6.687,
+      "process_ms": 13.742833,
+      "steps": 23023,
+      "batches": 0
+    },
+    "sequential": {
+      "vm_ms": 7.487,
+      "process_ms": 20.460666,
+      "steps": 203675,
+      "batches": 0
+    },
+    "batch_program_simd": {
+      "vm_ms": 5.581,
+      "process_ms": 12.546375,
+      "steps": 23023,
+      "batches": 1
+    },
+    "original_forest": {
+      "vm_ms": 6.92,
+      "process_ms": 13.8045,
+      "steps": 23009,
+      "batches": 0
+    }
+  },
+  {
+    "batch_program_scalar": {
+      "vm_ms": 7.033,
+      "process_ms": 13.906875,
+      "steps": 23023,
+      "batches": 0
+    },
+    "original_forest": {
+      "vm_ms": 6.936999999999999,
+      "process_ms": 14.091916,
+      "steps": 23009,
+      "batches": 0
+    },
+    "sequential": {
+      "vm_ms": 7.149,
+      "process_ms": 19.614791,
+      "steps": 203675,
+      "batches": 0
+    },
+    "batch_program_simd": {
+      "vm_ms": 5.528,
+      "process_ms": 12.507125,
+      "steps": 23023,
+      "batches": 1
+    }
+  },
+  {
+    "batch_program_scalar": {
+      "vm_ms": 6.988,
+      "process_ms": 14.071166,
+      "steps": 23023,
+      "batches": 0
+    },
+    "original_forest": {
+      "vm_ms": 6.9670000000000005,
+      "process_ms": 13.863167,
+      "steps": 23009,
+      "batches": 0
+    },
+    "batch_program_simd": {
+      "vm_ms": 5.657,
+      "process_ms": 12.987166,
+      "steps": 23023,
+      "batches": 1
+    },
+    "sequential": {
+      "vm_ms": 7.2540000000000004,
+      "process_ms": 20.4635,
+      "steps": 203675,
+      "batches": 0
+    }
+  },
+  {
+    "batch_program_scalar": {
+      "vm_ms": 6.749,
+      "process_ms": 14.094125,
+      "steps": 23023,
+      "batches": 0
+    },
+    "batch_program_simd": {
+      "vm_ms": 5.715999999999999,
+      "process_ms": 12.516042,
+      "steps": 23023,
+      "batches": 1
+    },
+    "sequential": {
+      "vm_ms": 7.261,
+      "process_ms": 20.069208,
+      "steps": 203675,
+      "batches": 0
+    },
+    "original_forest": {
+      "vm_ms": 7.082,
+      "process_ms": 14.022209,
+      "steps": 23009,
+      "batches": 0
+    }
+  },
+  {
+    "batch_program_scalar": {
+      "vm_ms": 7.143,
+      "process_ms": 14.042167,
+      "steps": 23023,
+      "batches": 0
+    },
+    "batch_program_simd": {
+      "vm_ms": 5.702999999999999,
+      "process_ms": 12.783417,
+      "steps": 23023,
+      "batches": 1
+    },
+    "original_forest": {
+      "vm_ms": 6.956,
+      "process_ms": 14.223416,
+      "steps": 23009,
+      "batches": 0
+    },
+    "sequential": {
+      "vm_ms": 7.247,
+      "process_ms": 20.225042,
+      "steps": 203675,
+      "batches": 0
+    }
+  },
+  {
+    "batch_program_simd": {
+      "vm_ms": 5.679,
+      "process_ms": 12.724834,
+      "steps": 23023,
+      "batches": 1
+    },
+    "sequential": {
+      "vm_ms": 7.3309999999999995,
+      "process_ms": 20.5685,
+      "steps": 203675,
+      "batches": 0
+    },
+    "original_forest": {
+      "vm_ms": 7.148,
+      "process_ms": 14.533,
+      "steps": 23009,
+      "batches": 0
+    },
+    "batch_program_scalar": {
+      "vm_ms": 6.976000000000001,
+      "process_ms": 13.892917,
+      "steps": 23023,
+      "batches": 0
+    }
+  },
+  {
+    "batch_program_simd": {
+      "vm_ms": 5.66,
+      "process_ms": 12.500416,
+      "steps": 23023,
+      "batches": 1
+    },
+    "sequential": {
+      "vm_ms": 7.267,
+      "process_ms": 20.463583,
+      "steps": 203675,
+      "batches": 0
+    },
+    "batch_program_scalar": {
+      "vm_ms": 7.019,
+      "process_ms": 13.624292,
+      "steps": 23023,
+      "batches": 0
+    },
+    "original_forest": {
+      "vm_ms": 6.875,
+      "process_ms": 14.008292,
+      "steps": 23009,
+      "batches": 0
+    }
+  },
+  {
+    "batch_program_simd": {
+      "vm_ms": 5.679,
+      "process_ms": 12.5895,
+      "steps": 23023,
+      "batches": 1
+    },
+    "original_forest": {
+      "vm_ms": 6.831,
+      "process_ms": 14.141458,
+      "steps": 23009,
+      "batches": 0
+    },
+    "sequential": {
+      "vm_ms": 7.283,
+      "process_ms": 20.3935,
+      "steps": 203675,
+      "batches": 0
+    },
+    "batch_program_scalar": {
+      "vm_ms": 6.921,
+      "process_ms": 14.186167,
+      "steps": 23023,
+      "batches": 0
+    }
+  },
+  {
+    "batch_program_simd": {
+      "vm_ms": 5.692,
+      "process_ms": 13.132917,
+      "steps": 23023,
+      "batches": 1
+    },
+    "original_forest": {
+      "vm_ms": 6.991,
+      "process_ms": 14.063583,
+      "steps": 23009,
+      "batches": 0
+    },
+    "batch_program_scalar": {
+      "vm_ms": 6.736,
+      "process_ms": 14.736209,
+      "steps": 23023,
+      "batches": 0
+    },
+    "sequential": {
+      "vm_ms": 7.29,
+      "process_ms": 20.251542,
+      "steps": 203675,
+      "batches": 0
+    }
+  },
+  {
+    "batch_program_simd": {
+      "vm_ms": 5.518000000000001,
+      "process_ms": 12.933375,
+      "steps": 23023,
+      "batches": 1
+    },
+    "batch_program_scalar": {
+      "vm_ms": 7.051,
+      "process_ms": 14.264042,
+      "steps": 23023,
+      "batches": 0
+    },
+    "sequential": {
+      "vm_ms": 7.312,
+      "process_ms": 20.308417,
+      "steps": 203675,
+      "batches": 0
+    },
+    "original_forest": {
+      "vm_ms": 6.928,
+      "process_ms": 14.132875,
+      "steps": 23009,
+      "batches": 0
+    }
+  },
+  {
+    "batch_program_simd": {
+      "vm_ms": 5.646,
+      "process_ms": 12.716375,
+      "steps": 23023,
+      "batches": 1
+    },
+    "batch_program_scalar": {
+      "vm_ms": 6.846,
+      "process_ms": 14.085542,
+      "steps": 23023,
+      "batches": 0
+    },
+    "original_forest": {
+      "vm_ms": 7.011,
+      "process_ms": 14.032459,
+      "steps": 23009,
+      "batches": 0
+    },
+    "sequential": {
+      "vm_ms": 7.36,
+      "process_ms": 20.396583,
+      "steps": 203675,
+      "batches": 0
+    }
+  }
+]

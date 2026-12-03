@@ -36,14 +36,9 @@ func parse{range_check_ptr,bitwise_ptr: BitwiseBuiltin*}(body: felt*,end: felt*,
         assert_nn_le(1,exn);
         assert_nn_le(exn,524288);
         assert_nn_le(41+srcn+exn,end-body);
-        let (local heads) = get_label_location(label_value=class_rows);
-        let (local src) = span_digest(SUITE,heads+7*58,58,body+33,4+srcn);
-        let (local exe) = span_digest(SUITE,heads+8*58,58,exec_len,4+exn);
         let (local data) = alloc();
-        memcpy(data+33,src,32);
-        memcpy(data+65,exe,32);
         let (k) = key(body+1);
-        assert records[2-classes] = Declared(key=body+1,source=body+37,source_size=srcn,executable=exec_len+4,executable_size=exn);
+        assert records[2-classes] = Declared(key=body+1,source=body+37,source_size=srcn,executable=exec_len+4,executable_size=exn,commitments=data);
         assert w[0] = Write(tag=3,owner=Key(residue=0,low=0),key=k,data=data);
         return parse(exec_len+4+exn,end,remaining-1,w+Write.SIZE,classes-1,records);
     }

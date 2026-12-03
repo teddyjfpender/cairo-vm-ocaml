@@ -81,6 +81,12 @@ let deduce_builtin vm (b : builtin) seg off =
             Array.iteri (fun i v -> cache_set b (inst + nin + i) v) words;
             cache_get b off
       end else if is_byte_hash b.kind then begin
+        match Pq_byte_batch.try_digest vm b inst with
+        | Some digests ->
+            Array.iteri (fun lane digest -> Bytes.iteri (fun i c ->
+              cache_set b (inst + lane * cpi + nin + i) (Felt.of_int (Char.code c))) digest) digests;
+            cache_get b off
+        | None ->
         match Pq_byte_span.digest vm b inst with
         | None -> Felt.empty
         | Some digest ->

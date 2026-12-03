@@ -46,6 +46,8 @@ type vm = {
   mutable relocating : bool;
       (** reads translate temporary relocatables when a rule exists *)
   mutable pq_byte_work : int;
+  mutable pq_blake2s_batches : int;
+  mutable allow_pq_blake2s_batch : bool;
   mutable had_temp : bool;
 }
 

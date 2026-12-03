@@ -91,6 +91,7 @@ let () =
     else "all_cairo" in
   let config = { Cairo_run.default_config with layout; trace = Option.is_some profile || Option.is_some artifacts } in
   let r = Runner.initialize ~compile_hint config program in
+  r.vm.allow_pq_blake2s_batch <- Sys.getenv_opt "OXC_PQ_AUDIT_SCALAR" <> Some "1";
   let start = Unix.gettimeofday () in
   Cpu.run ~stop:(r.end_seg, 0) ~steps r.vm r.hints;
   if r.vm.pc_seg <> r.end_seg || r.vm.pc <> 0 then failwith "PSTC step limit exhausted";
@@ -122,5 +123,5 @@ let () =
     done;
     Out_channel.with_open_text path (fun oc ->
       Array.iteri (fun pc n -> if n <> 0 then Printf.fprintf oc "%d %d\n" pc n) counts)) profile;
-  Printf.printf "layout=%s steps=%d elapsed_s=%.6f public_bytes=%d blake3_instances=%d span_instances=%d span_input_bytes=%d\n"
-    layout r.vm.steps elapsed (String.length expected) instances spans input_bytes
+  Printf.printf "layout=%s steps=%d elapsed_s=%.6f public_bytes=%d blake3_instances=%d span_instances=%d span_input_bytes=%d blake2s_batches=%d\n"
+    layout r.vm.steps elapsed (String.length expected) instances spans input_bytes r.vm.pq_blake2s_batches
