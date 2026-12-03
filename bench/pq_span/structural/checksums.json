@@ -1,0 +1,22 @@
+{
+  "blake2s-transfer": {
+    "input": "381efee0fbaec6680597f37774ef7ac579ad9ef52bf6606831d365f0e69d6029",
+    "public_output": "33437fe359ce998e99370f26ffe70feea60d7ea30d53d18b326037b56a60e22d",
+    "span_trace": "642fc0ac1d05c6148f5b74582aecb7193ab07d87d818267dfc6b34ac7d382cb9"
+  },
+  "blake2s-declare": {
+    "input": "aa7f3d0795f456fce2f576b468edd80311f6befecd8a32d891e1122be4667b51",
+    "public_output": "070a9b81168442c6adcc2e0b5effb5a233007bbe9259bfece54880a6031612e3",
+    "span_trace": "801761297aa64a8120db640775cdb5d6546ecea2210271fc681194bda7ec0982"
+  },
+  "blake3-transfer": {
+    "input": "d87e3c95e37d044601514feef836e8058cc359577d9b9ef38e2ca3b8a4b11e44",
+    "public_output": "8d8a9c3715ce8e2ebce7d73cf32b4a46abd1423bf2cf600284bfeed2f33e7c33",
+    "span_trace": "d757f6ec976f15f82d245fb5de9758b2af737c5dc503183d488b852870c69268"
+  },
+  "blake3-declare": {
+    "input": "39b2083f2dba6235e7cec0131c32140427fa58416bdff2b38b99ae9d7be2675d",
+    "public_output": "882a26e92d0c5fe084f0c7964eaefb9944abc4603b44b12447272c71741ecac9",
+    "span_trace": "86c05fb3ffbe4496a4ab794f6b366b5247ae685d8b3858cf7def25dbc9ca338b"
+  }
+}

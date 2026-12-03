@@ -2,6 +2,8 @@
 
 Two fixed execution layouts hash a domain prefix and payload in place. The VM validates each input byte and charges each message against a work budget before returning its full 32-byte digest. See [the ABI and bounds](../../src/pq/BYTE_SPAN.md).
 
+The results below describe the initial byte-span checkpoint `40aedd4`. The [fixed-width copy experiment](structural/README.md) measures the further changes on this branch.
+
 The workloads use the same signed declaration of a 185,450-byte Sierra class or the frozen transfer for each suite. The software comparison uses the four-word checked Cairo program. Both executions must emit the independently supplied public statement. The transaction check covers signed fields, class identity and the SHA3-384 envelope. Signature verification is outside this timing. The state check covers the authenticated writes and trie update.
 
 | Check | BLAKE2s software steps | BLAKE2s span steps | BLAKE3 software steps | BLAKE3 span steps |
