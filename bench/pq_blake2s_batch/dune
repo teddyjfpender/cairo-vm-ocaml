@@ -1,0 +1,3 @@
+(executable
+ (name compare)
+ (libraries cairovm unix))
