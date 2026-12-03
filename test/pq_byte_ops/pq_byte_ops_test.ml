@@ -68,6 +68,13 @@ let run kind layout =
   let slots = !Felt.pool_n in
   for j = 0 to 4 do assert (at 135 j = Felt.zero) done;
   assert (!Felt.pool_n = slots);
+  (* Near the pool limit, five small words still require no field slots. *)
+  record 136 0 (ptr zeros 0) Felt.zero 104;
+  let capacity = Bigarray.Array1.dim Felt.pool / 32 in
+  Fun.protect ~finally:(fun () -> Felt.pool_n := slots) (fun () ->
+    Felt.pool_n := capacity;
+    for j = 0 to 4 do assert (at 136 j = Felt.zero) done;
+    assert (!Felt.pool_n = capacity));
   record 17 0 (ptr s 0) Felt.zero 103;
   reject "Invalid Keccak" (fun () -> at 17 0);
   record 18 0 (ptr s 13) Felt.zero 104;
