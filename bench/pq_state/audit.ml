@@ -7,10 +7,6 @@ let read_bounded path maximum = In_channel.with_open_bin path (fun ic ->
   if size > maximum then invalid_arg "file exceeds input bound";
   really_input_string ic size)
 
-let input_hint =
-  "ids.input_size = len(program_input[\"profiled_state_v1\"])\n" ^
-  "ids.input = segments.gen_arg(program_input[\"profiled_state_v1\"])"
-
 let verify_instances run export =
   match List.find_opt (fun b -> b.Builtin.kind = Blake3) run.Runner.vm.builtins with
   | None -> 0
@@ -75,16 +71,14 @@ let () =
   let artifacts = Sys.getenv_opt "OXCAIRO_AUDIT_ARTIFACTS" in
   let scalar_input = Sys.getenv_opt "OXCAIRO_AUDIT_SCALAR_INPUT" = Some "1" in
   let loaded = ref false in
-  reg input_hint (fun ctx vm ->
+  reg Pq_input.hint (fun ctx vm ->
     if !loaded then Errors.fail "PSTC input hint executed twice";
     loaded := true;
-    let seg = if scalar_input then begin
+    if scalar_input then begin
       let seg = Vm.add_segment vm in
       String.iteri (fun i c -> Vm.write vm seg i (Felt.of_int (Char.code c))) data;
-      seg
-    end else Vm.add_byte_segment vm data in
-    Hintrt.set_val vm ctx "input" (Felt.reloc seg 0);
-    Hintrt.set_val vm ctx "input_size" (Felt.of_int (String.length data)));
+      Pq_input.bind vm ctx seg (String.length data)
+    end else Pq_input.assign vm ctx data);
   let layout =
     if List.mem "blake3_bytes" program.builtins then "perseverance_blake3_bytes"
     else if List.mem "blake2s_bytes" program.builtins then "perseverance_blake2s_bytes"

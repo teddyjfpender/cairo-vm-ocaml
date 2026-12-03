@@ -1,0 +1,10 @@
+(library
+ (name pq_state_cli)
+ (modules pq_state_cli)
+ (libraries cairovm yojson))
+
+(executables
+ (names check_blake2s check_blake3)
+ (public_names oxcairo-pq-state-blake2s oxcairo-pq-state-blake3)
+ (modules check_blake2s check_blake3)
+ (libraries pq_state_cli))

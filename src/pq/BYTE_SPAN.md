@@ -42,3 +42,14 @@ Cairo instruction counter. The profile has no AIR or PIE encoding.
 
 Run `dune runtest test/pq_byte_span test/pq_byte_hash` for VM boundary and
 independent digest tests.
+
+## Check an authenticated state witness
+
+The separate executables `oxcairo-pq-state-blake2s` and `oxcairo-pq-state-blake3` accept only their respective checked state layout. Each takes a local compiled program, its independently provisioned SHA-256 pin, a binary state witness, a binary expected statement, and a positive step limit. The 110-byte statement contains the descriptor, parent root, ordered-write digest and post-state root. A trusted certificate verifier can supply it from a validated decision package. The operator separately selects and pins the experimental program. This is a secure VM execution check. The fast program is outside the node's genesis-pinned standard Cairo proof identity.
+
+```sh
+cairo-vm-ocaml "$compiled_state" --pack_program state.packed
+oxcairo-pq-state-blake3 state.packed "$trusted_program_sha256" state.input state.output 50000000
+```
+
+The checker hashes and parses the same immutable program snapshot, loads the witness into fresh Cairo memory, enforces the step and builtin work limits and matches every public output byte after secure finalization. Packed programs contain their executable hints and metadata. Obtain the pin through trusted configuration when distributing a packed artifact. The existing Starknet runner keeps its own command and layout. The [installed checker gate](../../bench/pq_span/byte_input/check_cli.py) checks real outputs for both suites and rejection of changed program, wrong suite, changed statement and exhausted budget.

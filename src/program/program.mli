@@ -8,6 +8,9 @@ val load_json : Yojson.Safe.t -> t
 (** Read a compiled program.
     @raise Parse_error on a malformed or foreign field prime, or a malformed data word. *)
 
+val load_bytes : string -> t
+(** Parse an immutable snapshot of compiler JSON or native packed metadata. *)
+
 val load_file : string -> t
 (** Read compiler JSON or native packed metadata. The JSON reader validates
     the top-level [debug_info] and discards it.
