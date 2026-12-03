@@ -20,6 +20,13 @@ let span vm ptr len =
   if off > used_size vm seg - length then fail "Byte hash span exceeds assigned segment extent";
   seg, off, length
 
+let mark vm (seg, off, length) =
+  if seg < Array.length vm.watched then begin
+    let map = vm.watched.(seg) in
+    if off < Bytes.length map then
+      Bytes.fill map off (min length (Bytes.length map - off)) '\001'
+  end
+
 let digest vm (b : Builtin.builtin) inst =
   if inst / 36 >= max_instances then fail "Byte hash instance limit exceeded";
   let p0 = read vm b.base inst and n0 = read vm b.base (inst + 1) in
@@ -41,13 +48,7 @@ let digest vm (b : Builtin.builtin) inst =
       | index -> fail "Byte hash requires an assigned u8 at %d:%d" seg (off + index) in
     copy s0 o0 l0 0;
     copy s1 o1 l1 l0;
-    let mark seg off length =
-      if seg < Array.length vm.watched then begin
-        let map = vm.watched.(seg) in
-        if off < Bytes.length map then
-          Bytes.fill map off (min length (Bytes.length map - off)) '\001'
-      end in
-    mark s0 o0 l0;
-    mark s1 o1 l1;
+    mark vm (s0,o0,l0);
+    mark vm (s1,o1,l1);
     Some (Pq_byte_hash.digest ~blake3:(b.kind = Blake3_bytes) data)
   end

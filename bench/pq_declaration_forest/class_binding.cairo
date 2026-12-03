@@ -2,6 +2,8 @@ from starkware.cairo.common.alloc import alloc
 from starkware.cairo.common.cairo_builtins import BitwiseBuiltin
 from starkware.cairo.common.math import unsigned_div_rem
 from starkware.cairo.common.memcpy import memcpy
+from starkware.cairo.common.registers import get_label_location
+from prefixes import class_rows
 from pq_base.byte_ops import read_be
 from pstc.bounds import assert_nn_le
 from span import span_digest
@@ -14,6 +16,7 @@ struct Declared {
     source_size: felt,
     executable: felt*,
     executable_size: felt,
+    commitments: felt*,
 }
 
 func prefix(role: felt) -> (frame: felt*) {
@@ -31,8 +34,18 @@ func primary{range_check_ptr,bitwise_ptr: BitwiseBuiltin*}(full: Declared*, alia
     let (local c) = prefix(2);
     // The checked four-byte PSTC length in front of each source is the low half
     // of the uint64 PVID artifact length. The preceding four bytes are constant zero.
+    let (local heads) = get_label_location(label_value=class_rows);
+    // Fill four ordinary 36-cell descriptors before demanding any output.
+    let (local pstc_src) = span_digest(SUITE,heads+7*58,58,full.source-4,4+full.source_size);
+    let (local pstc_exe) = span_digest(SUITE,heads+8*58,58,full.executable-4,4+full.executable_size);
     let (local source) = span_digest(SUITE,s,25,full.source-4,full.source_size+4);
     let (local executable) = span_digest(SUITE,c,25,full.executable-4,full.executable_size+4);
+    memcpy(full.commitments+33,pstc_src,32);
+    memcpy(full.commitments+65,pstc_exe,32);
+    let (local asrc) = span_digest(SUITE,heads+7*58,58,alias.source-4,4+alias.source_size);
+    let (local aexe) = span_digest(SUITE,heads+8*58,58,alias.executable-4,4+alias.executable_size);
+    memcpy(alias.commitments+33,asrc,32);
+    memcpy(alias.commitments+65,aexe,32);
     eq32(full.key,source);
     let (sm) = read_be(alias.source,6,0);
     assert sm = 0x505653490001;

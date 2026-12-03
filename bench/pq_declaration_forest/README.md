@@ -74,3 +74,55 @@ of the primary must each exceed 38 bytes; alias payloads have exactly 38.
 Class deletes, replacements and blocks with multiple declarations remain
 outside this variant. The original bounded transfer checker and product
 forest RPC retain their 64 KiB limit.
+
+## Independent BLAKE2s class messages in one VM batch
+
+The reordered Cairo program writes four consecutive ordinary 36-cell span
+records before consuming their outputs. The first two hash the canonical
+PSTC class source and executable. The next two derive their PVID identities.
+Each pair of records referencing the same artifact has an identical Cairo
+memory pointer and length. The VM can validate and collect that body once
+and hash it independently under both prefixes. On ARM64 the provider uses
+four-lane NEON for common interior blocks. It handles each lane's own length,
+tail, counter and finalization. The existing scalar VM runs the same Cairo
+instructions and produces the same four 32-byte results.
+
+The optimization requires assigned ordinary non-builtin source segments,
+exact prefix lengths 58, 58, 25, 25, physically identical shared spans and
+lengths between 4,096 and 524,292 bytes including each four-byte length.
+All four inputs must fit the remaining scalar work budget at their full
+logical sizes. A miss, incomplete later descriptor, unreadable later byte,
+partly cached group or insufficient remaining group budget leaves the
+scalar deduction order intact. The successful group charges four messages,
+marks the checked ranges, and caches each digest in its own scalar record.
+Finalization still checks every supplied output. The original profile and
+the BLAKE3 path keep their existing wire layouts.
+
+| BLAKE2s signed Declare | Cairo steps | VM median ms | Complete process median ms |
+| --- | ---: | ---: | ---: |
+| Sequential state verifier | 203,675 | 7.291 | 20.429 |
+| Original class-linking forest with scalar hashes | 23,009 | 6.973 | 14.067 |
+| Reordered class-linking forest with scalar hashes | 23,023 | 6.982 | 14.078 |
+| Same reordered program with shared reads and SIMD | 23,023 | 5.647 | 12.704 |
+
+batch-paired.json retains all 24 permutations of these four fresh-process
+runs. Scalar and batched execution of the reordered program yielded 1.241×
+median paired VM speedup and 1.106× median paired process speedup, with wins
+in all 24 pairs on this M4 Max. The SIMD stage covers both gathering each
+large artifact once and parallel compression. Host time includes full
+secure execution; it excludes witness construction, compilation, proving
+and signing. The benchmark's scalar switch is confined to the audit harness.
+
+To reproduce, compile the reordered program using this branch and retain a
+separate original forest program from 999c34d. Use check_batch.py with the
+audit runner, reordered program/data directory and original program/data
+directory. It rehashes all 55 scalar claims with Python hashlib, compares
+their multiset with the original, and checks exact ordered claims and PC
+counts against scalar execution of the reordered program. check.py retains
+the 72 malformed statement/witness cases for both suites. Run
+`dune runtest test/pq_byte_batch test/pq_byte_span test/pq_byte_hash` for VM
+boundary tests, including an output substitution at each of the four lanes,
+a future hole, a later-filled byte, insufficient budget, a nonshared pointer,
+repeat deductions and BLAKE3 isolation. The format of proof claims remains
+one per ordinary scalar span. A proof for the specific reordered Cairo
+artifact requires its own program identity.

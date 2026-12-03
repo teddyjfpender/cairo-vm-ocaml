@@ -3,3 +3,7 @@ val max_instances : int
 val max_message : int
 val max_work : int
 val digest : Vm.vm -> Builtin.builtin -> int -> bytes option
+
+val span : Vm.vm -> Felt.t -> Felt.t -> int * int * int
+val mark : Vm.vm -> int * int * int -> unit
+val copy_span : Segment.seg -> int -> int -> bytes -> int -> int
