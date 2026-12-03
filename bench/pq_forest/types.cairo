@@ -1,4 +1,5 @@
 from pstc.bounds import assert_nn_le
+from starkware.cairo.common.registers import get_label_location
 from pstc.proof_packet import increasing
 from starkware.cairo.common.math import unsigned_div_rem
 
@@ -26,6 +27,7 @@ struct Env {
     kind: felt,
     owner: felt*,
     owner_key: Key,
+    heads: felt*,
 }
 struct Pos {
     depth: felt,
@@ -63,8 +65,7 @@ func nonzero32(a: felt*) {
     return ();
 }
 func felt32{range_check_ptr}(a: felt*) {
-    tempvar prime: felt* = new (8, 0, 0, 0, 0, 0, 0, 17, 0, 0, 0, 0, 0, 0, 0, 0,
-                               0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1);
+    let (prime) = get_label_location(label_value=field_prime);
     return increasing(a, prime, 32);
 }
 func eq_key(a: Key,b: Key) -> (yes: felt) {
@@ -108,4 +109,40 @@ func append{range_check_ptr}(path: Pos, bytes: felt*, full: felt, rem: felt) -> 
     tempvar v = bytes[0] / powers[8-rem];
     assert_nn_le(v, base-1);
     return digit(path,base,v,rem);
+}
+
+func field_prime() {
+    dw 8;
+    dw 0;
+    dw 0;
+    dw 0;
+    dw 0;
+    dw 0;
+    dw 0;
+    dw 17;
+    dw 0;
+    dw 0;
+    dw 0;
+    dw 0;
+    dw 0;
+    dw 0;
+    dw 0;
+    dw 0;
+    dw 0;
+    dw 0;
+    dw 0;
+    dw 0;
+    dw 0;
+    dw 0;
+    dw 0;
+    dw 0;
+    dw 0;
+    dw 0;
+    dw 0;
+    dw 0;
+    dw 0;
+    dw 0;
+    dw 0;
+    dw 1;
+    ret;
 }

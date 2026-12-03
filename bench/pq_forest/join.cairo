@@ -47,7 +47,8 @@ func leaf_at{range_check_ptr}(base: Leaf*,size: felt,idx: felt,used: felt*,seria
     if (idx == 255) {
         return (row=base,amount=0);
     }
-    assert_nn_le(idx+1,size);
+    // For size zero the two range checks cannot sum to -1 in the field.
+    assert_nn_le(idx,size-1);
     assert used[idx] = serial;
     return (row=base+idx*Leaf.SIZE,amount=1);
 }
@@ -56,8 +57,8 @@ func writes{range_check_ptr}(t: Tables,id: ID,p: felt*,n: felt,serial: felt,min_
         return (last=previous);
     }
     let idx = p[0];
+    assert_nn_le(idx,t.nw-1);
     assert_nn_le(min_index,idx);
-    assert_nn_le(idx+1,t.nw);
     assert t.used_w[idx] = serial;
     let item = t.w+idx*Write.SIZE;
     assert item.tag = id.kind;

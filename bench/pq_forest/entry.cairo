@@ -15,9 +15,13 @@ func execute{output_ptr: felt*,range_check_ptr,bitwise_ptr: BitwiseBuiltin*}(inp
     alloc_locals;
     assert_nn_le(4,size);
     assert_nn_le(size,65536);
-    let (local n) = read_be(input,4,0);
+    assert input[0] = 0;
+    assert input[1] = 0;
+    assert_nn_le(input[2],255);
+    assert_nn_le(input[3],255);
+    local n = 256*input[2]+input[3];
     assert_nn_le(20,n);
-    assert_nn_le(n+4+64,size);
+    assert_nn_le(n+4+68,size);
     local body: felt* = input+4;
     let (local h) = span_digest(SUITE,body,n,body,0);
     tempvar magic: felt* = new (80,83,84,67,47,85,80,68,65,84,69,83,47,118,49,0);
@@ -37,7 +41,7 @@ func execute{output_ptr: felt*,range_check_ptr,bitwise_ptr: BitwiseBuiltin*}(inp
     let (p) = alloc();
     local b: Frontier* = cast(p,Frontier*);
     let tape = body+n;
-    local classes: felt* = tape+32;
+    local classes: felt* = tape+36;
     let leaf = old;
     let front = a;
     local old_end: Leaf*;

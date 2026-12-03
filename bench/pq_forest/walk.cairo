@@ -3,7 +3,9 @@ from starkware.cairo.common.math import unsigned_div_rem
 from pq_base.byte_ops import read_be
 from pstc.bounds import assert_nn_le
 from pstc.node_hash import zeros
-from framed import hash_frame_words
+from span import span_digest
+from prefixes import global_rows, storage_rows
+from starkware.cairo.common.registers import get_label_location
 from suite import SUITE
 from types import Key, Pos, Env, Leaf, Frontier, key, eq32, nonzero32, felt32, eq_key, digit, append, zero_pos
 
@@ -13,7 +15,9 @@ func walk{range_check_ptr, bitwise_ptr: BitwiseBuiltin*, tape: felt*, leaf: Leaf
     env: Env, pos: Pos, parent: felt, digest: felt*, end: felt*
 ) -> (domain: felt) {
     alloc_locals;
-    assert_nn_le(1, end-tape);
+    // All tape cursors are in the same bounded input segment.
+    assert [range_check_ptr] = end-tape-1;
+    let range_check_ptr = range_check_ptr+1;
     local op = tape[0];
     let tape = tape + 1;
     if (op == 255) {
@@ -22,13 +26,24 @@ func walk{range_check_ptr, bitwise_ptr: BitwiseBuiltin*, tape: felt*, leaf: Leaf
         let front = front + Frontier.SIZE;
         return (domain=op);
     }
-    assert_nn_le(2, end-tape);
-    local n = tape[0]*256 + tape[1];
-    local p: felt* = tape + 2;
-    assert_nn_le(n, 144);
-    assert_nn_le(n, end-p);
+    assert [range_check_ptr] = end-tape-4;
+    let range_check_ptr = range_check_ptr+1;
+    assert tape[0] = 0;
+    assert tape[1] = 0;
+    assert tape[2] = 0;
+    local n = tape[3];
+    local p: felt* = tape + 4;
+    // Both n bounds share their nonnegative witness.
+    assert [range_check_ptr] = n;
+    assert [range_check_ptr+1] = 144-n;
+    assert [range_check_ptr+2] = end-p-n;
+    assert [range_check_ptr+3] = op;
+    assert [range_check_ptr+4] = env.kind+2-op;
+    let range_check_ptr = range_check_ptr+5;
     let tape = p + n;
-    let (actual) = hash_frame_words(SUITE,env.kind,op,env.owner,p,n);
+    // Each valid domain uses an immutable, previously constructed 58-byte prefix.
+    // Invalid domains fail in the dispatch below; bound before reading program data.
+    let (actual) = span_digest(SUITE,env.heads + 58*op,58,p-4,n+4);
     eq32(actual,digest);
     if (op == 0) {
         assert n = 2;
@@ -39,7 +54,10 @@ func walk{range_check_ptr, bitwise_ptr: BitwiseBuiltin*, tape: felt*, leaf: Leaf
     if (op == 1) {
         assert n = 66;
         assert p[0]*256 + p[1] = 256 - pos.depth;
-        assert_nn_le(pos.depth,255);
+        // Every incoming path is already constrained to depth 0..256.
+        if (pos.depth == 256) {
+            assert 1 = 0;
+        }
         let (local left) = digit(pos,2,0,1);
         let (local right) = digit(pos,2,1,1);
         walk(env,left,1,p+2,end);
@@ -52,8 +70,9 @@ func walk{range_check_ptr, bitwise_ptr: BitwiseBuiltin*, tape: felt*, leaf: Leaf
         }
         assert p[0]*256 + p[1] = 256 - pos.depth;
         local bits = p[2]*256 + p[3];
-        assert_nn_le(1,bits);
-        assert_nn_le(bits,256-pos.depth);
+        assert [range_check_ptr] = bits-1;
+        assert [range_check_ptr+1] = 256-pos.depth-bits;
+        let range_check_ptr = range_check_ptr+2;
         let (local full,local rem) = unsigned_div_rem(bits,8);
         if (rem == 0) {
             assert n = 36 + full;
@@ -83,7 +102,8 @@ func walk{range_check_ptr, bitwise_ptr: BitwiseBuiltin*, tape: felt*, leaf: Leaf
     assert leaf[0] = Leaf(kind=env.kind,owner=env.owner_key,key=k,data=p);
     let leaf = leaf + Leaf.SIZE;
     let (z) = zero_pos();
-    let (child) = walk(Env(kind=1, owner=p, owner_key=k), z,6,p+96,end);
+    let (heads) = storage_rows(p);
+    let (child) = walk(Env(kind=1, owner=p, owner_key=k, heads=heads), z,6,p+96,end);
     // When a storage root is opaque and unchanged, an old authenticated
     // contract's empty/nonempty status may be preserved only with its metadata.
     // Require explicit opening to check zero metadata canonically.
@@ -114,13 +134,18 @@ func forest{range_check_ptr,bitwise_ptr: BitwiseBuiltin*,tape: felt*, leaf: Leaf
     end: felt*, other_classes: felt*
 ) -> (root: felt*) {
     alloc_locals;
-    assert_nn_le(64,end-tape);
-    local payload: felt* = tape;
-    let tape = tape + 64;
+    assert_nn_le(68,end-tape);
+    assert tape[0] = 0;
+    assert tape[1] = 0;
+    assert tape[2] = 0;
+    assert tape[3] = 64;
+    local payload: felt* = tape+4;
+    let tape = tape+68;
     let (local zero) = zeros();
     eq32(payload+32, other_classes);
-    let (local root) = hash_frame_words(SUITE,4,6,zero,payload,64);
+    let (local heads) = get_label_location(label_value=global_rows);
+    let (local root) = span_digest(SUITE,heads+6*58,58,payload-4,68);
     let (z) = zero_pos();
-    walk(Env(kind=2,owner=zero,owner_key=Key(residue=0,low=0)),z,6,payload,end);
+    walk(Env(kind=2,owner=zero,owner_key=Key(residue=0,low=0),heads=heads),z,6,payload,end);
     return (root=root);
 }

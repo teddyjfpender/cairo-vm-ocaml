@@ -43,3 +43,24 @@ The first retained joined variant took 45,132 steps on each transfer, 8,550 on
 each storage deletion. The transfer uses 82 span calls over 11,416 bytes; the
 deletion uses 14 over 2,002 bytes. They matched all 110 expected bytes for
 each suite. Numbers compare state transition execution only.
+
+The final native verifier uses 34,912 steps, 78 hash calls and 10,784 hashed
+bytes for the transfer with either suite. The deletion uses 6,596 steps, 12
+calls and 1,750 bytes. Relative to the frozen sequential BLAKE2s and BLAKE3
+transfer programs this reduces steps 111.0× and 230.2×. Against the optimized
+sequential checker the factor is 10.55× for both. The software hash variant
+uses 224,647 and 494,978 steps respectively for transfer, and 37,201 and
+83,398 for deletion. The native limits are 64 KiB per witness, 128 writes,
+and 128 disclosed leaves per side. Metadata operations with both a zero class
+and zero nonce are unsupported.
+
+See paired.json for all 18 interleaved process samples per suite and case.
+On this M4 Max the frozen / optimized sequential / forest transfer medians
+were 24.80 / 3.43 / 0.79 ms of VM execution for BLAKE2s and 66.68 / 3.54 /
+0.79 ms for BLAKE3. Whole-process medians were 33.88 / 16.06 / 6.97 ms
+and 76.50 / 16.30 / 6.95 ms respectively. Witness encoding from an existing
+projection added a separately timed 0.26–0.27 ms. The measurements exclude
+source database reads, transaction execution and capture of the projection.
+Run compile.py per suite, encode.py per statement, and check.py on the output
+directory to repeat the positive and malformed-witness gates. benchmark.py
+interleaves all six possible orders of the three programs.

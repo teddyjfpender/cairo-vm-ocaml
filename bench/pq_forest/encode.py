@@ -23,30 +23,66 @@ def encode(table, statement):
     side = 0
     leaf_count = 0
 
-    def walk(kind, owner, expected):
+    writes = [body[i:i+97] for i in range(20,len(body),97)]
+    def inspect(kind,owner,digest,depth,path,parent,tree):
+        position=(kind,owner,depth,path)
+        tree[position]=(digest,parent)
+        msg=nodes.get((bytes([kind])+owner,digest))
+        if msg is None: return
+        op=msg[24]; p=msg[62:]
+        if op==1:
+            for branch in range(2):
+                inspect(kind,owner,p[2+32*branch:34+32*branch],depth+1,2*path+branch,1,tree)
+        elif op==2:
+            bits=int.from_bytes(p[2:4],"big")
+            value=int.from_bytes(p[4:-32],"big") >> ((-bits)%8)
+            inspect(kind,owner,p[-32:],depth+bits,(path<<bits)+value,2,tree)
+        elif op==4:
+            inspect(1,p[:32],p[96:128],0,0,6,tree)
+    forests=[]
+    for root in (statement[14:46],statement[78:110]):
+        tree={}
+        inspect(2,bytes(32),nodes[b"\x04"+bytes(32),root][62:94],0,0,6,tree)
+        forests.append(tree)
+    close=set()
+    for (kind,owner,depth,path),(digest,parent) in forests[0].items():
+        pos=(kind,owner,depth,path)
+        if pos not in forests[1]: continue
+        other,later=forests[1][pos]
+        if digest != other or (later==2 and parent!=2) or (later==1 and parent not in (1,2)): continue
+        # Keep storage roots open when the surrounding contract needs its nonempty check.
+        if kind==1 and depth==0: continue
+        touched=(r[1:33] if kind==2 else r[33:65] for r in writes
+                 if kind==2 or (r[0]==1 and r[1:33]==owner))
+        if not any(int.from_bytes(k,"big")>>(256-depth)==path for k in touched):
+            close.add(pos)
+
+    def walk(kind, owner, expected, depth=0, path=0):
         nonlocal leaf_count
         m = nodes.get((bytes([kind])+owner, expected))
-        if m is None:
+        if m is None or (kind,owner,depth,path) in close:
             buf.append(255)
             return
         op = m[24]
         p = m[62:]
-        buf.extend(bytes([op]) + len(p).to_bytes(2, "big") + p)
+        buf.extend(bytes([op]) + len(p).to_bytes(4, "big") + p)
         if op in (3,4):
             row = rows.setdefault((kind, owner, p[:32]), [255,255,[]])
             row[side] = leaf_count
             leaf_count += 1
         if op == 1:
-            walk(kind, owner, p[2:34])
-            walk(kind, owner, p[34:66])
+            walk(kind, owner, p[2:34],depth+1,2*path)
+            walk(kind, owner, p[34:66],depth+1,2*path+1)
         elif op == 2:
-            walk(kind, owner, p[-32:])
+            bits=int.from_bytes(p[2:4],"big")
+            val=int.from_bytes(p[4:-32],"big") >> ((-bits)%8)
+            walk(kind, owner, p[-32:],depth+bits,(path<<bits)+val)
         elif op == 4:
             walk(1, p[:32], p[96:128])
     for side,root in enumerate([statement[14:46], statement[78:110]]):
         leaf_count = 0
         m = nodes[b"\x04"+bytes(32), root]
-        buf.extend(m[62:])
+        buf.extend((64).to_bytes(4,"big") + m[62:])
         walk(2, bytes(32), m[62:94])
     for i in range((len(body)-20)//97):
         r = body[20+i*97:117+i*97]
