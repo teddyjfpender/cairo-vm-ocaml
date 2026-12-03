@@ -1,0 +1,2420 @@
+{
+  "blake3": {
+    "sha256": {
+      "old-state.packed": "44d216c39f876dd75430f2800e3c016b3cce836cc7ea5a06f2a4f1a0fef791d0",
+      "old-tx.packed": "af412058bd53edd6b1d4ff6483fc9290a336216214fd0d9a289530cf02413e3c",
+      "current-state.packed": "b6bf38dff69f5c3a1c234d6091450f543333d90ff62ff44824bece1cfe0cb5ea",
+      "current-transactions.packed": "f6b5119225027afaf08236ff4d1d3928036931f341f3e2eb795108a22635f230",
+      "blake3-transactions.packed": "e4d46dd51a6d5899a6ab8a0d264e97e8d494e2b30b4a6b3c13e5380c919ffdbe",
+      "blake3-forest.packed": "08ac45ae8842cffdf21a304fd96702af1a89c63c2d312cd4d41c2aefee895126",
+      "1-payload": "4ee373214b8ed5cf5b01075bc511f55902c1530c3f3cde3eaf3989e1dcae9b1d",
+      "1-state": "39b2083f2dba6235e7cec0131c32140427fa58416bdff2b38b99ae9d7be2675d",
+      "1-state-checked.out": "882a26e92d0c5fe084f0c7964eaefb9944abc4603b44b12447272c71741ecac9",
+      "1-tx-checked.out": "189f68d4ce7720cb1cbf49104d34c432ecb8c6cd6810d0ef409d1696bc1778e9",
+      "blake3.forest": "457049e626017a4098ba4ea22877cbb1d76e5022a9f67d731f61a815e5eee06d"
+    },
+    "old": {
+      "median_paired_ratios": {
+        "steps": 3217.476160139485,
+        "vm_seconds": 274.87200628190027,
+        "wall_seconds": 65.23895223324386
+      },
+      "pairs": [
+        {
+          "standard": {
+            "transactions": {
+              "steps": 30147881,
+              "vm_seconds": 0.173394
+            },
+            "state": {
+              "steps": 65810128,
+              "vm_seconds": 0.473898
+            },
+            "wall_seconds": 0.6799485000083223,
+            "vm_seconds": 0.647292,
+            "steps": 95958009
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.000676
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.001524
+            },
+            "wall_seconds": 0.009926208993420005,
+            "vm_seconds": 0.0021999999999999997,
+            "steps": 29824
+          }
+        },
+        {
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.000732
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.001667
+            },
+            "wall_seconds": 0.009741624933667481,
+            "vm_seconds": 0.002399,
+            "steps": 29824
+          },
+          "standard": {
+            "transactions": {
+              "steps": 30147881,
+              "vm_seconds": 0.173061
+            },
+            "state": {
+              "steps": 65810128,
+              "vm_seconds": 0.480007
+            },
+            "wall_seconds": 0.6850020829588175,
+            "vm_seconds": 0.653068,
+            "steps": 95958009
+          }
+        },
+        {
+          "standard": {
+            "transactions": {
+              "steps": 30147881,
+              "vm_seconds": 0.175363
+            },
+            "state": {
+              "steps": 65810128,
+              "vm_seconds": 0.486635
+            },
+            "wall_seconds": 0.6958959579933435,
+            "vm_seconds": 0.661998,
+            "steps": 95958009
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.000749
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.0017
+            },
+            "wall_seconds": 0.0104750000173226,
+            "vm_seconds": 0.002449,
+            "steps": 29824
+          }
+        },
+        {
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.000744
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.001786
+            },
+            "wall_seconds": 0.010045917006209493,
+            "vm_seconds": 0.00253,
+            "steps": 29824
+          },
+          "standard": {
+            "transactions": {
+              "steps": 30147881,
+              "vm_seconds": 0.176567
+            },
+            "state": {
+              "steps": 65810128,
+              "vm_seconds": 0.502837
+            },
+            "wall_seconds": 0.7085966659942642,
+            "vm_seconds": 0.679404,
+            "steps": 95958009
+          }
+        },
+        {
+          "standard": {
+            "transactions": {
+              "steps": 30147881,
+              "vm_seconds": 0.178352
+            },
+            "state": {
+              "steps": 65810128,
+              "vm_seconds": 0.49651
+            },
+            "wall_seconds": 0.7077335410285741,
+            "vm_seconds": 0.6748620000000001,
+            "steps": 95958009
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.000761
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.001656
+            },
+            "wall_seconds": 0.011001582955941558,
+            "vm_seconds": 0.002417,
+            "steps": 29824
+          }
+        },
+        {
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.000726
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.001704
+            },
+            "wall_seconds": 0.009959124960005283,
+            "vm_seconds": 0.00243,
+            "steps": 29824
+          },
+          "standard": {
+            "transactions": {
+              "steps": 30147881,
+              "vm_seconds": 0.176767
+            },
+            "state": {
+              "steps": 65810128,
+              "vm_seconds": 0.510269
+            },
+            "wall_seconds": 0.7188128749839962,
+            "vm_seconds": 0.687036,
+            "steps": 95958009
+          }
+        },
+        {
+          "standard": {
+            "transactions": {
+              "steps": 30147881,
+              "vm_seconds": 0.178586
+            },
+            "state": {
+              "steps": 65810128,
+              "vm_seconds": 0.502519
+            },
+            "wall_seconds": 0.7128302910132334,
+            "vm_seconds": 0.6811050000000001,
+            "steps": 95958009
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.000772
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.00163
+            },
+            "wall_seconds": 0.010180457960814238,
+            "vm_seconds": 0.002402,
+            "steps": 29824
+          }
+        },
+        {
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.000756
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.001737
+            },
+            "wall_seconds": 0.010511375032365322,
+            "vm_seconds": 0.002493,
+            "steps": 29824
+          },
+          "standard": {
+            "transactions": {
+              "steps": 30147881,
+              "vm_seconds": 0.180129
+            },
+            "state": {
+              "steps": 65810128,
+              "vm_seconds": 0.510685
+            },
+            "wall_seconds": 0.7220748330000788,
+            "vm_seconds": 0.6908139999999999,
+            "steps": 95958009
+          }
+        },
+        {
+          "standard": {
+            "transactions": {
+              "steps": 30147881,
+              "vm_seconds": 0.183648
+            },
+            "state": {
+              "steps": 65810128,
+              "vm_seconds": 0.510081
+            },
+            "wall_seconds": 0.730080041103065,
+            "vm_seconds": 0.693729,
+            "steps": 95958009
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.000783
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.001818
+            },
+            "wall_seconds": 0.013530500000342727,
+            "vm_seconds": 0.002601,
+            "steps": 29824
+          }
+        },
+        {
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.00128
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.00183
+            },
+            "wall_seconds": 0.0168313339818269,
+            "vm_seconds": 0.00311,
+            "steps": 29824
+          },
+          "standard": {
+            "transactions": {
+              "steps": 30147881,
+              "vm_seconds": 0.226944
+            },
+            "state": {
+              "steps": 65810128,
+              "vm_seconds": 0.537005
+            },
+            "wall_seconds": 0.8020710840355605,
+            "vm_seconds": 0.763949,
+            "steps": 95958009
+          }
+        },
+        {
+          "standard": {
+            "transactions": {
+              "steps": 30147881,
+              "vm_seconds": 0.184756
+            },
+            "state": {
+              "steps": 65810128,
+              "vm_seconds": 0.516232
+            },
+            "wall_seconds": 0.7352216669823974,
+            "vm_seconds": 0.700988,
+            "steps": 95958009
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.000746
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.001706
+            },
+            "wall_seconds": 0.011046792031265795,
+            "vm_seconds": 0.002452,
+            "steps": 29824
+          }
+        },
+        {
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.000736
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.001721
+            },
+            "wall_seconds": 0.01108266704250127,
+            "vm_seconds": 0.002457,
+            "steps": 29824
+          },
+          "standard": {
+            "transactions": {
+              "steps": 30147881,
+              "vm_seconds": 0.181111
+            },
+            "state": {
+              "steps": 65810128,
+              "vm_seconds": 0.520579
+            },
+            "wall_seconds": 0.7392024580622092,
+            "vm_seconds": 0.70169,
+            "steps": 95958009
+          }
+        },
+        {
+          "standard": {
+            "transactions": {
+              "steps": 30147881,
+              "vm_seconds": 0.232523
+            },
+            "state": {
+              "steps": 65810128,
+              "vm_seconds": 0.548575
+            },
+            "wall_seconds": 0.8290337919024751,
+            "vm_seconds": 0.7810980000000001,
+            "steps": 95958009
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.000784
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.001868
+            },
+            "wall_seconds": 0.012896958040073514,
+            "vm_seconds": 0.002652,
+            "steps": 29824
+          }
+        },
+        {
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.000773
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.001779
+            },
+            "wall_seconds": 0.011786750052124262,
+            "vm_seconds": 0.002552,
+            "steps": 29824
+          },
+          "standard": {
+            "transactions": {
+              "steps": 30147881,
+              "vm_seconds": 0.184864
+            },
+            "state": {
+              "steps": 65810128,
+              "vm_seconds": 0.51466
+            },
+            "wall_seconds": 0.7332995419856161,
+            "vm_seconds": 0.699524,
+            "steps": 95958009
+          }
+        },
+        {
+          "standard": {
+            "transactions": {
+              "steps": 30147881,
+              "vm_seconds": 0.182228
+            },
+            "state": {
+              "steps": 65810128,
+              "vm_seconds": 0.506782
+            },
+            "wall_seconds": 0.7228547910926864,
+            "vm_seconds": 0.6890099999999999,
+            "steps": 95958009
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.000849
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.001719
+            },
+            "wall_seconds": 0.011433374951593578,
+            "vm_seconds": 0.002568,
+            "steps": 29824
+          }
+        },
+        {
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.000769
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.001764
+            },
+            "wall_seconds": 0.011034041992388666,
+            "vm_seconds": 0.002533,
+            "steps": 29824
+          },
+          "standard": {
+            "transactions": {
+              "steps": 30147881,
+              "vm_seconds": 0.179278
+            },
+            "state": {
+              "steps": 65810128,
+              "vm_seconds": 0.504462
+            },
+            "wall_seconds": 0.7168721250491217,
+            "vm_seconds": 0.68374,
+            "steps": 95958009
+          }
+        },
+        {
+          "standard": {
+            "transactions": {
+              "steps": 30147881,
+              "vm_seconds": 0.180159
+            },
+            "state": {
+              "steps": 65810128,
+              "vm_seconds": 0.505103
+            },
+            "wall_seconds": 0.7191996249603108,
+            "vm_seconds": 0.685262,
+            "steps": 95958009
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.000771
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.001722
+            },
+            "wall_seconds": 0.011024083010852337,
+            "vm_seconds": 0.002493,
+            "steps": 29824
+          }
+        },
+        {
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.000741
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.001735
+            },
+            "wall_seconds": 0.01031591696664691,
+            "vm_seconds": 0.002476,
+            "steps": 29824
+          },
+          "standard": {
+            "transactions": {
+              "steps": 30147881,
+              "vm_seconds": 0.179886
+            },
+            "state": {
+              "steps": 65810128,
+              "vm_seconds": 0.512131
+            },
+            "wall_seconds": 0.7263899999670684,
+            "vm_seconds": 0.692017,
+            "steps": 95958009
+          }
+        },
+        {
+          "standard": {
+            "transactions": {
+              "steps": 30147881,
+              "vm_seconds": 0.183677
+            },
+            "state": {
+              "steps": 65810128,
+              "vm_seconds": 0.501331
+            },
+            "wall_seconds": 0.7261257920181379,
+            "vm_seconds": 0.685008,
+            "steps": 95958009
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.000755
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.001779
+            },
+            "wall_seconds": 0.011737291002646089,
+            "vm_seconds": 0.002534,
+            "steps": 29824
+          }
+        },
+        {
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.000711
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.001938
+            },
+            "wall_seconds": 0.011979499948211014,
+            "vm_seconds": 0.0026490000000000003,
+            "steps": 29824
+          },
+          "standard": {
+            "transactions": {
+              "steps": 30147881,
+              "vm_seconds": 0.184871
+            },
+            "state": {
+              "steps": 65810128,
+              "vm_seconds": 0.513157
+            },
+            "wall_seconds": 0.733531208941713,
+            "vm_seconds": 0.698028,
+            "steps": 95958009
+          }
+        },
+        {
+          "standard": {
+            "transactions": {
+              "steps": 30147881,
+              "vm_seconds": 0.183629
+            },
+            "state": {
+              "steps": 65810128,
+              "vm_seconds": 0.51647
+            },
+            "wall_seconds": 0.7348134589847177,
+            "vm_seconds": 0.700099,
+            "steps": 95958009
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.000821
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.001726
+            },
+            "wall_seconds": 0.01196341693866998,
+            "vm_seconds": 0.0025470000000000002,
+            "steps": 29824
+          }
+        }
+      ]
+    },
+    "current": {
+      "median_paired_ratios": {
+        "steps": 1131.664464860515,
+        "vm_seconds": 160.5126083530339,
+        "wall_seconds": 38.653428567866676
+      },
+      "pairs": [
+        {
+          "standard": {
+            "transactions": {
+              "steps": 8407782,
+              "vm_seconds": 0.094419
+            },
+            "state": {
+              "steps": 25342979,
+              "vm_seconds": 0.320901
+            },
+            "wall_seconds": 0.4418120830086991,
+            "vm_seconds": 0.41532,
+            "steps": 33750761
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.000781
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.001781
+            },
+            "wall_seconds": 0.011398834059946239,
+            "vm_seconds": 0.002562,
+            "steps": 29824
+          }
+        },
+        {
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.000777
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.001715
+            },
+            "wall_seconds": 0.010824250057339668,
+            "vm_seconds": 0.002492,
+            "steps": 29824
+          },
+          "standard": {
+            "transactions": {
+              "steps": 8407782,
+              "vm_seconds": 0.095562
+            },
+            "state": {
+              "steps": 25342979,
+              "vm_seconds": 0.310228
+            },
+            "wall_seconds": 0.4316033750073984,
+            "vm_seconds": 0.40579,
+            "steps": 33750761
+          }
+        },
+        {
+          "standard": {
+            "transactions": {
+              "steps": 8407782,
+              "vm_seconds": 0.090862
+            },
+            "state": {
+              "steps": 25342979,
+              "vm_seconds": 0.317077
+            },
+            "wall_seconds": 0.4341191250132397,
+            "vm_seconds": 0.407939,
+            "steps": 33750761
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.000777
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.001778
+            },
+            "wall_seconds": 0.011666957987472415,
+            "vm_seconds": 0.002555,
+            "steps": 29824
+          }
+        },
+        {
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.000811
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.001749
+            },
+            "wall_seconds": 0.01125779200810939,
+            "vm_seconds": 0.0025599999999999998,
+            "steps": 29824
+          },
+          "standard": {
+            "transactions": {
+              "steps": 8407782,
+              "vm_seconds": 0.090477
+            },
+            "state": {
+              "steps": 25342979,
+              "vm_seconds": 0.328028
+            },
+            "wall_seconds": 0.44387954100966454,
+            "vm_seconds": 0.418505,
+            "steps": 33750761
+          }
+        },
+        {
+          "standard": {
+            "transactions": {
+              "steps": 8407782,
+              "vm_seconds": 0.089625
+            },
+            "state": {
+              "steps": 25342979,
+              "vm_seconds": 0.321543
+            },
+            "wall_seconds": 0.4395338330650702,
+            "vm_seconds": 0.41116800000000003,
+            "steps": 33750761
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.000714
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.001696
+            },
+            "wall_seconds": 0.011139292037114501,
+            "vm_seconds": 0.00241,
+            "steps": 29824
+          }
+        },
+        {
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.000772
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.001766
+            },
+            "wall_seconds": 0.010459915967658162,
+            "vm_seconds": 0.002538,
+            "steps": 29824
+          },
+          "standard": {
+            "transactions": {
+              "steps": 8407782,
+              "vm_seconds": 0.09428
+            },
+            "state": {
+              "steps": 25342979,
+              "vm_seconds": 0.313101
+            },
+            "wall_seconds": 0.43368083296809345,
+            "vm_seconds": 0.407381,
+            "steps": 33750761
+          }
+        },
+        {
+          "standard": {
+            "transactions": {
+              "steps": 8407782,
+              "vm_seconds": 0.094148
+            },
+            "state": {
+              "steps": 25342979,
+              "vm_seconds": 0.312787
+            },
+            "wall_seconds": 0.4359801660757512,
+            "vm_seconds": 0.406935,
+            "steps": 33750761
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.000769
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.001803
+            },
+            "wall_seconds": 0.012062084046192467,
+            "vm_seconds": 0.002572,
+            "steps": 29824
+          }
+        },
+        {
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.000779
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.00176
+            },
+            "wall_seconds": 0.010527875041589141,
+            "vm_seconds": 0.002539,
+            "steps": 29824
+          },
+          "standard": {
+            "transactions": {
+              "steps": 8407782,
+              "vm_seconds": 0.095452
+            },
+            "state": {
+              "steps": 25342979,
+              "vm_seconds": 0.312624
+            },
+            "wall_seconds": 0.43311183294281363,
+            "vm_seconds": 0.408076,
+            "steps": 33750761
+          }
+        },
+        {
+          "standard": {
+            "transactions": {
+              "steps": 8407782,
+              "vm_seconds": 0.092948
+            },
+            "state": {
+              "steps": 25342979,
+              "vm_seconds": 0.311207
+            },
+            "wall_seconds": 0.43146029207855463,
+            "vm_seconds": 0.40415500000000004,
+            "steps": 33750761
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.00078
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.001754
+            },
+            "wall_seconds": 0.011396416928619146,
+            "vm_seconds": 0.002534,
+            "steps": 29824
+          }
+        },
+        {
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.000782
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.001804
+            },
+            "wall_seconds": 0.010570749989710748,
+            "vm_seconds": 0.002586,
+            "steps": 29824
+          },
+          "standard": {
+            "transactions": {
+              "steps": 8407782,
+              "vm_seconds": 0.094213
+            },
+            "state": {
+              "steps": 25342979,
+              "vm_seconds": 0.31558
+            },
+            "wall_seconds": 0.43512616702355444,
+            "vm_seconds": 0.409793,
+            "steps": 33750761
+          }
+        },
+        {
+          "standard": {
+            "transactions": {
+              "steps": 8407782,
+              "vm_seconds": 0.094082
+            },
+            "state": {
+              "steps": 25342979,
+              "vm_seconds": 0.310908
+            },
+            "wall_seconds": 0.42962579196318984,
+            "vm_seconds": 0.40499,
+            "steps": 33750761
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.000806
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.00176
+            },
+            "wall_seconds": 0.011616915930062532,
+            "vm_seconds": 0.002566,
+            "steps": 29824
+          }
+        },
+        {
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.000772
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.001894
+            },
+            "wall_seconds": 0.011213292018510401,
+            "vm_seconds": 0.002666,
+            "steps": 29824
+          },
+          "standard": {
+            "transactions": {
+              "steps": 8407782,
+              "vm_seconds": 0.093633
+            },
+            "state": {
+              "steps": 25342979,
+              "vm_seconds": 0.317797
+            },
+            "wall_seconds": 0.43559029197786003,
+            "vm_seconds": 0.41142999999999996,
+            "steps": 33750761
+          }
+        },
+        {
+          "standard": {
+            "transactions": {
+              "steps": 8407782,
+              "vm_seconds": 0.091801
+            },
+            "state": {
+              "steps": 25342979,
+              "vm_seconds": 0.304479
+            },
+            "wall_seconds": 0.4208442090312019,
+            "vm_seconds": 0.39627999999999997,
+            "steps": 33750761
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.000776
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.002067
+            },
+            "wall_seconds": 0.011533292010426521,
+            "vm_seconds": 0.002843,
+            "steps": 29824
+          }
+        },
+        {
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.000758
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.001722
+            },
+            "wall_seconds": 0.010990999988280237,
+            "vm_seconds": 0.00248,
+            "steps": 29824
+          },
+          "standard": {
+            "transactions": {
+              "steps": 8407782,
+              "vm_seconds": 0.091533
+            },
+            "state": {
+              "steps": 25342979,
+              "vm_seconds": 0.30905
+            },
+            "wall_seconds": 0.4248398329364136,
+            "vm_seconds": 0.400583,
+            "steps": 33750761
+          }
+        },
+        {
+          "standard": {
+            "transactions": {
+              "steps": 8407782,
+              "vm_seconds": 0.089394
+            },
+            "state": {
+              "steps": 25342979,
+              "vm_seconds": 0.301911
+            },
+            "wall_seconds": 0.4157845829613507,
+            "vm_seconds": 0.391305,
+            "steps": 33750761
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.000784
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.00177
+            },
+            "wall_seconds": 0.012124125030823052,
+            "vm_seconds": 0.002554,
+            "steps": 29824
+          }
+        },
+        {
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.00076
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.001708
+            },
+            "wall_seconds": 0.010821208008565009,
+            "vm_seconds": 0.002468,
+            "steps": 29824
+          },
+          "standard": {
+            "transactions": {
+              "steps": 8407782,
+              "vm_seconds": 0.088804
+            },
+            "state": {
+              "steps": 25342979,
+              "vm_seconds": 0.300245
+            },
+            "wall_seconds": 0.4121422909665853,
+            "vm_seconds": 0.389049,
+            "steps": 33750761
+          }
+        },
+        {
+          "standard": {
+            "transactions": {
+              "steps": 8407782,
+              "vm_seconds": 0.091605
+            },
+            "state": {
+              "steps": 25342979,
+              "vm_seconds": 0.311552
+            },
+            "wall_seconds": 0.4271399169228971,
+            "vm_seconds": 0.403157,
+            "steps": 33750761
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.000755
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.001735
+            },
+            "wall_seconds": 0.011307833017781377,
+            "vm_seconds": 0.00249,
+            "steps": 29824
+          }
+        },
+        {
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.000749
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.001727
+            },
+            "wall_seconds": 0.010098875034600496,
+            "vm_seconds": 0.002476,
+            "steps": 29824
+          },
+          "standard": {
+            "transactions": {
+              "steps": 8407782,
+              "vm_seconds": 0.090731
+            },
+            "state": {
+              "steps": 25342979,
+              "vm_seconds": 0.307145
+            },
+            "wall_seconds": 0.4213691659970209,
+            "vm_seconds": 0.397876,
+            "steps": 33750761
+          }
+        },
+        {
+          "standard": {
+            "transactions": {
+              "steps": 8407782,
+              "vm_seconds": 0.090717
+            },
+            "state": {
+              "steps": 25342979,
+              "vm_seconds": 0.308641
+            },
+            "wall_seconds": 0.42355499998666346,
+            "vm_seconds": 0.399358,
+            "steps": 33750761
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.000751
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.001733
+            },
+            "wall_seconds": 0.011111584026366472,
+            "vm_seconds": 0.002484,
+            "steps": 29824
+          }
+        },
+        {
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.00075
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.001727
+            },
+            "wall_seconds": 0.010386124951764941,
+            "vm_seconds": 0.002477,
+            "steps": 29824
+          },
+          "standard": {
+            "transactions": {
+              "steps": 8407782,
+              "vm_seconds": 0.091267
+            },
+            "state": {
+              "steps": 25342979,
+              "vm_seconds": 0.307427
+            },
+            "wall_seconds": 0.4241136669879779,
+            "vm_seconds": 0.398694,
+            "steps": 33750761
+          }
+        },
+        {
+          "standard": {
+            "transactions": {
+              "steps": 8407782,
+              "vm_seconds": 0.090306
+            },
+            "state": {
+              "steps": 25342979,
+              "vm_seconds": 0.3065
+            },
+            "wall_seconds": 0.42160175007302314,
+            "vm_seconds": 0.396806,
+            "steps": 33750761
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9481,
+              "vm_seconds": 0.000767
+            },
+            "state": {
+              "steps": 20343,
+              "vm_seconds": 0.001844
+            },
+            "wall_seconds": 0.011063957936130464,
+            "vm_seconds": 0.002611,
+            "steps": 29824
+          }
+        }
+      ]
+    }
+  },
+  "blake2s": {
+    "sha256": {
+      "old-state.packed": "44d216c39f876dd75430f2800e3c016b3cce836cc7ea5a06f2a4f1a0fef791d0",
+      "old-tx.packed": "af412058bd53edd6b1d4ff6483fc9290a336216214fd0d9a289530cf02413e3c",
+      "current-state.packed": "b6bf38dff69f5c3a1c234d6091450f543333d90ff62ff44824bece1cfe0cb5ea",
+      "current-transactions.packed": "f6b5119225027afaf08236ff4d1d3928036931f341f3e2eb795108a22635f230",
+      "blake2s-transactions.packed": "f3fd6529f1023c56b00181a1061332a393c9ef08d2b28a44f9126c21196866bb",
+      "blake2s-forest.packed": "760b3218ff4134804e17654f517bfd42cbca4bc1ce9391125b6d3b199410f79d",
+      "2-payload": "f74b0ca710f2e5fb2f964ea0a247418f31ebd89bd0d9294cb99494a2900272dd",
+      "2-state": "aa7f3d0795f456fce2f576b468edd80311f6befecd8a32d891e1122be4667b51",
+      "2-state-checked.out": "070a9b81168442c6adcc2e0b5effb5a233007bbe9259bfece54880a6031612e3",
+      "2-tx-checked.out": "01ed21e25477b302eeccda431d7bf9419e215b79faa3a382383a1b143f88e98f",
+      "blake2s.forest": "b312203f44d723382eb27900b916100bb3874d50c35031b94e450a42210f41b6"
+    },
+    "old": {
+      "median_paired_ratios": {
+        "steps": 1183.1009787024498,
+        "vm_seconds": 66.45065359477124,
+        "wall_seconds": 20.27843114616178
+      },
+      "pairs": [
+        {
+          "standard": {
+            "transactions": {
+              "steps": 19802501,
+              "vm_seconds": 0.091203
+            },
+            "state": {
+              "steps": 18638816,
+              "vm_seconds": 0.107581
+            },
+            "wall_seconds": 0.21494591597002,
+            "vm_seconds": 0.19878400000000002,
+            "steps": 38441317
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.000759
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002171
+            },
+            "wall_seconds": 0.01068729197140783,
+            "vm_seconds": 0.0029300000000000003,
+            "steps": 32492
+          }
+        },
+        {
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.00081
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002239
+            },
+            "wall_seconds": 0.009863750077784061,
+            "vm_seconds": 0.003049,
+            "steps": 32492
+          },
+          "standard": {
+            "transactions": {
+              "steps": 19802501,
+              "vm_seconds": 0.094186
+            },
+            "state": {
+              "steps": 18638816,
+              "vm_seconds": 0.111815
+            },
+            "wall_seconds": 0.22047570790164173,
+            "vm_seconds": 0.206001,
+            "steps": 38441317
+          }
+        },
+        {
+          "standard": {
+            "transactions": {
+              "steps": 19802501,
+              "vm_seconds": 0.093722
+            },
+            "state": {
+              "steps": 18638816,
+              "vm_seconds": 0.109418
+            },
+            "wall_seconds": 0.21800666698254645,
+            "vm_seconds": 0.20314,
+            "steps": 38441317
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.000838
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002485
+            },
+            "wall_seconds": 0.012983499909751117,
+            "vm_seconds": 0.0033229999999999996,
+            "steps": 32492
+          }
+        },
+        {
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.000862
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002301
+            },
+            "wall_seconds": 0.011902417056262493,
+            "vm_seconds": 0.003163,
+            "steps": 32492
+          },
+          "standard": {
+            "transactions": {
+              "steps": 19802501,
+              "vm_seconds": 0.092737
+            },
+            "state": {
+              "steps": 18638816,
+              "vm_seconds": 0.111698
+            },
+            "wall_seconds": 0.21946654189378023,
+            "vm_seconds": 0.204435,
+            "steps": 38441317
+          }
+        },
+        {
+          "standard": {
+            "transactions": {
+              "steps": 19802501,
+              "vm_seconds": 0.095396
+            },
+            "state": {
+              "steps": 18638816,
+              "vm_seconds": 0.108472
+            },
+            "wall_seconds": 0.21915062493644655,
+            "vm_seconds": 0.203868,
+            "steps": 38441317
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.00083
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002276
+            },
+            "wall_seconds": 0.010625915951095521,
+            "vm_seconds": 0.003106,
+            "steps": 32492
+          }
+        },
+        {
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.000804
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002326
+            },
+            "wall_seconds": 0.010200040997005999,
+            "vm_seconds": 0.00313,
+            "steps": 32492
+          },
+          "standard": {
+            "transactions": {
+              "steps": 19802501,
+              "vm_seconds": 0.092623
+            },
+            "state": {
+              "steps": 18638816,
+              "vm_seconds": 0.109538
+            },
+            "wall_seconds": 0.2164647919125855,
+            "vm_seconds": 0.20216099999999998,
+            "steps": 38441317
+          }
+        },
+        {
+          "standard": {
+            "transactions": {
+              "steps": 19802501,
+              "vm_seconds": 0.09488
+            },
+            "state": {
+              "steps": 18638816,
+              "vm_seconds": 0.108459
+            },
+            "wall_seconds": 0.2189428339479491,
+            "vm_seconds": 0.203339,
+            "steps": 38441317
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.000764
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002296
+            },
+            "wall_seconds": 0.010796832968480885,
+            "vm_seconds": 0.00306,
+            "steps": 32492
+          }
+        },
+        {
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.000792
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002255
+            },
+            "wall_seconds": 0.01099816698115319,
+            "vm_seconds": 0.0030470000000000002,
+            "steps": 32492
+          },
+          "standard": {
+            "transactions": {
+              "steps": 19802501,
+              "vm_seconds": 0.095504
+            },
+            "state": {
+              "steps": 18638816,
+              "vm_seconds": 0.110927
+            },
+            "wall_seconds": 0.22052224993240088,
+            "vm_seconds": 0.206431,
+            "steps": 38441317
+          }
+        },
+        {
+          "standard": {
+            "transactions": {
+              "steps": 19802501,
+              "vm_seconds": 0.092873
+            },
+            "state": {
+              "steps": 18638816,
+              "vm_seconds": 0.107908
+            },
+            "wall_seconds": 0.21521308308001608,
+            "vm_seconds": 0.200781,
+            "steps": 38441317
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.000757
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002312
+            },
+            "wall_seconds": 0.010780000011436641,
+            "vm_seconds": 0.0030689999999999997,
+            "steps": 32492
+          }
+        },
+        {
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.000786
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002175
+            },
+            "wall_seconds": 0.0100506660528481,
+            "vm_seconds": 0.002961,
+            "steps": 32492
+          },
+          "standard": {
+            "transactions": {
+              "steps": 19802501,
+              "vm_seconds": 0.092694
+            },
+            "state": {
+              "steps": 18638816,
+              "vm_seconds": 0.107457
+            },
+            "wall_seconds": 0.21627466601785272,
+            "vm_seconds": 0.200151,
+            "steps": 38441317
+          }
+        },
+        {
+          "standard": {
+            "transactions": {
+              "steps": 19802501,
+              "vm_seconds": 0.091394
+            },
+            "state": {
+              "steps": 18638816,
+              "vm_seconds": 0.109757
+            },
+            "wall_seconds": 0.21666529192589223,
+            "vm_seconds": 0.201151,
+            "steps": 38441317
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.000766
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002255
+            },
+            "wall_seconds": 0.01070362504106015,
+            "vm_seconds": 0.0030210000000000002,
+            "steps": 32492
+          }
+        },
+        {
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.000775
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002262
+            },
+            "wall_seconds": 0.009925249963998795,
+            "vm_seconds": 0.003037,
+            "steps": 32492
+          },
+          "standard": {
+            "transactions": {
+              "steps": 19802501,
+              "vm_seconds": 0.091493
+            },
+            "state": {
+              "steps": 18638816,
+              "vm_seconds": 0.107276
+            },
+            "wall_seconds": 0.21276254195254296,
+            "vm_seconds": 0.198769,
+            "steps": 38441317
+          }
+        },
+        {
+          "standard": {
+            "transactions": {
+              "steps": 19802501,
+              "vm_seconds": 0.091099
+            },
+            "state": {
+              "steps": 18638816,
+              "vm_seconds": 0.10786
+            },
+            "wall_seconds": 0.21357062505558133,
+            "vm_seconds": 0.198959,
+            "steps": 38441317
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.000774
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002235
+            },
+            "wall_seconds": 0.010613749967887998,
+            "vm_seconds": 0.003009,
+            "steps": 32492
+          }
+        },
+        {
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.000753
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002254
+            },
+            "wall_seconds": 0.009739959030412138,
+            "vm_seconds": 0.003007,
+            "steps": 32492
+          },
+          "standard": {
+            "transactions": {
+              "steps": 19802501,
+              "vm_seconds": 0.092099
+            },
+            "state": {
+              "steps": 18638816,
+              "vm_seconds": 0.107238
+            },
+            "wall_seconds": 0.21340287500061095,
+            "vm_seconds": 0.199337,
+            "steps": 38441317
+          }
+        },
+        {
+          "standard": {
+            "transactions": {
+              "steps": 19802501,
+              "vm_seconds": 0.091971
+            },
+            "state": {
+              "steps": 18638816,
+              "vm_seconds": 0.110099
+            },
+            "wall_seconds": 0.21699437499046326,
+            "vm_seconds": 0.20207,
+            "steps": 38441317
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.000799
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002288
+            },
+            "wall_seconds": 0.010603750008158386,
+            "vm_seconds": 0.0030870000000000003,
+            "steps": 32492
+          }
+        },
+        {
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.000819
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002251
+            },
+            "wall_seconds": 0.010249749990180135,
+            "vm_seconds": 0.00307,
+            "steps": 32492
+          },
+          "standard": {
+            "transactions": {
+              "steps": 19802501,
+              "vm_seconds": 0.092202
+            },
+            "state": {
+              "steps": 18638816,
+              "vm_seconds": 0.107571
+            },
+            "wall_seconds": 0.21444445801898837,
+            "vm_seconds": 0.199773,
+            "steps": 38441317
+          }
+        },
+        {
+          "standard": {
+            "transactions": {
+              "steps": 19802501,
+              "vm_seconds": 0.092467
+            },
+            "state": {
+              "steps": 18638816,
+              "vm_seconds": 0.108917
+            },
+            "wall_seconds": 0.21644266706425697,
+            "vm_seconds": 0.201384,
+            "steps": 38441317
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.00078
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002221
+            },
+            "wall_seconds": 0.010740333003923297,
+            "vm_seconds": 0.0030009999999999998,
+            "steps": 32492
+          }
+        },
+        {
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.000778
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002216
+            },
+            "wall_seconds": 0.010943541070446372,
+            "vm_seconds": 0.002994,
+            "steps": 32492
+          },
+          "standard": {
+            "transactions": {
+              "steps": 19802501,
+              "vm_seconds": 0.094258
+            },
+            "state": {
+              "steps": 18638816,
+              "vm_seconds": 0.109678
+            },
+            "wall_seconds": 0.21841149998363107,
+            "vm_seconds": 0.203936,
+            "steps": 38441317
+          }
+        },
+        {
+          "standard": {
+            "transactions": {
+              "steps": 19802501,
+              "vm_seconds": 0.093295
+            },
+            "state": {
+              "steps": 18638816,
+              "vm_seconds": 0.108854
+            },
+            "wall_seconds": 0.21665958291850984,
+            "vm_seconds": 0.20214900000000002,
+            "steps": 38441317
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.000803
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002205
+            },
+            "wall_seconds": 0.010928499978035688,
+            "vm_seconds": 0.003008,
+            "steps": 32492
+          }
+        },
+        {
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.000803
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002191
+            },
+            "wall_seconds": 0.009851166978478432,
+            "vm_seconds": 0.0029939999999999997,
+            "steps": 32492
+          },
+          "standard": {
+            "transactions": {
+              "steps": 19802501,
+              "vm_seconds": 0.093248
+            },
+            "state": {
+              "steps": 18638816,
+              "vm_seconds": 0.110248
+            },
+            "wall_seconds": 0.2174048749729991,
+            "vm_seconds": 0.203496,
+            "steps": 38441317
+          }
+        },
+        {
+          "standard": {
+            "transactions": {
+              "steps": 19802501,
+              "vm_seconds": 0.093122
+            },
+            "state": {
+              "steps": 18638816,
+              "vm_seconds": 0.107095
+            },
+            "wall_seconds": 0.21448124991729856,
+            "vm_seconds": 0.20021699999999998,
+            "steps": 38441317
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.000764
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002179
+            },
+            "wall_seconds": 0.010418958030641079,
+            "vm_seconds": 0.002943,
+            "steps": 32492
+          }
+        }
+      ]
+    },
+    "current": {
+      "median_paired_ratios": {
+        "steps": 290.84586975255445,
+        "vm_seconds": 22.223954877239542,
+        "wall_seconds": 7.488184146476674
+      },
+      "pairs": [
+        {
+          "standard": {
+            "transactions": {
+              "steps": 4034582,
+              "vm_seconds": 0.031355
+            },
+            "state": {
+              "steps": 5415582,
+              "vm_seconds": 0.035956
+            },
+            "wall_seconds": 0.08133858407381922,
+            "vm_seconds": 0.06731100000000001,
+            "steps": 9450164
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.000815
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002398
+            },
+            "wall_seconds": 0.010910875047557056,
+            "vm_seconds": 0.0032129999999999997,
+            "steps": 32492
+          }
+        },
+        {
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.000761
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002249
+            },
+            "wall_seconds": 0.010663833934813738,
+            "vm_seconds": 0.00301,
+            "steps": 32492
+          },
+          "standard": {
+            "transactions": {
+              "steps": 4034582,
+              "vm_seconds": 0.031521
+            },
+            "state": {
+              "steps": 5415582,
+              "vm_seconds": 0.037718
+            },
+            "wall_seconds": 0.08087295794393867,
+            "vm_seconds": 0.069239,
+            "steps": 9450164
+          }
+        },
+        {
+          "standard": {
+            "transactions": {
+              "steps": 4034582,
+              "vm_seconds": 0.032877
+            },
+            "state": {
+              "steps": 5415582,
+              "vm_seconds": 0.035573
+            },
+            "wall_seconds": 0.0802552499808371,
+            "vm_seconds": 0.06845000000000001,
+            "steps": 9450164
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.00078
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002181
+            },
+            "wall_seconds": 0.01070362504106015,
+            "vm_seconds": 0.002961,
+            "steps": 32492
+          }
+        },
+        {
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.000753
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002232
+            },
+            "wall_seconds": 0.009999541915021837,
+            "vm_seconds": 0.002985,
+            "steps": 32492
+          },
+          "standard": {
+            "transactions": {
+              "steps": 4034582,
+              "vm_seconds": 0.032101
+            },
+            "state": {
+              "steps": 5415582,
+              "vm_seconds": 0.035561
+            },
+            "wall_seconds": 0.07858049997594208,
+            "vm_seconds": 0.067662,
+            "steps": 9450164
+          }
+        },
+        {
+          "standard": {
+            "transactions": {
+              "steps": 4034582,
+              "vm_seconds": 0.031128
+            },
+            "state": {
+              "steps": 5415582,
+              "vm_seconds": 0.036318
+            },
+            "wall_seconds": 0.07948991598095745,
+            "vm_seconds": 0.067446,
+            "steps": 9450164
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.000764
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002184
+            },
+            "wall_seconds": 0.010418083053082228,
+            "vm_seconds": 0.002948,
+            "steps": 32492
+          }
+        },
+        {
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.000869
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002206
+            },
+            "wall_seconds": 0.009917167015373707,
+            "vm_seconds": 0.003075,
+            "steps": 32492
+          },
+          "standard": {
+            "transactions": {
+              "steps": 4034582,
+              "vm_seconds": 0.031245
+            },
+            "state": {
+              "steps": 5415582,
+              "vm_seconds": 0.036023
+            },
+            "wall_seconds": 0.07847229100298136,
+            "vm_seconds": 0.067268,
+            "steps": 9450164
+          }
+        },
+        {
+          "standard": {
+            "transactions": {
+              "steps": 4034582,
+              "vm_seconds": 0.031473
+            },
+            "state": {
+              "steps": 5415582,
+              "vm_seconds": 0.035813
+            },
+            "wall_seconds": 0.0789609169587493,
+            "vm_seconds": 0.067286,
+            "steps": 9450164
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.000752
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002247
+            },
+            "wall_seconds": 0.010672125034034252,
+            "vm_seconds": 0.002999,
+            "steps": 32492
+          }
+        },
+        {
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.000847
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002313
+            },
+            "wall_seconds": 0.01150995900388807,
+            "vm_seconds": 0.00316,
+            "steps": 32492
+          },
+          "standard": {
+            "transactions": {
+              "steps": 4034582,
+              "vm_seconds": 0.031638
+            },
+            "state": {
+              "steps": 5415582,
+              "vm_seconds": 0.035842
+            },
+            "wall_seconds": 0.07869512494653463,
+            "vm_seconds": 0.06748,
+            "steps": 9450164
+          }
+        },
+        {
+          "standard": {
+            "transactions": {
+              "steps": 4034582,
+              "vm_seconds": 0.031703
+            },
+            "state": {
+              "steps": 5415582,
+              "vm_seconds": 0.036204
+            },
+            "wall_seconds": 0.07922687497921288,
+            "vm_seconds": 0.067907,
+            "steps": 9450164
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.000797
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002402
+            },
+            "wall_seconds": 0.01089704199694097,
+            "vm_seconds": 0.003199,
+            "steps": 32492
+          }
+        },
+        {
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.000762
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002257
+            },
+            "wall_seconds": 0.010120833059772849,
+            "vm_seconds": 0.003019,
+            "steps": 32492
+          },
+          "standard": {
+            "transactions": {
+              "steps": 4034582,
+              "vm_seconds": 0.031745
+            },
+            "state": {
+              "steps": 5415582,
+              "vm_seconds": 0.036206
+            },
+            "wall_seconds": 0.07870058307889849,
+            "vm_seconds": 0.06795100000000001,
+            "steps": 9450164
+          }
+        },
+        {
+          "standard": {
+            "transactions": {
+              "steps": 4034582,
+              "vm_seconds": 0.031309
+            },
+            "state": {
+              "steps": 5415582,
+              "vm_seconds": 0.035674
+            },
+            "wall_seconds": 0.07814670901279896,
+            "vm_seconds": 0.06698299999999999,
+            "steps": 9450164
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.000759
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002255
+            },
+            "wall_seconds": 0.011202499968931079,
+            "vm_seconds": 0.003014,
+            "steps": 32492
+          }
+        },
+        {
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.000772
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002213
+            },
+            "wall_seconds": 0.010068083996884525,
+            "vm_seconds": 0.0029850000000000002,
+            "steps": 32492
+          },
+          "standard": {
+            "transactions": {
+              "steps": 4034582,
+              "vm_seconds": 0.03144
+            },
+            "state": {
+              "steps": 5415582,
+              "vm_seconds": 0.036398
+            },
+            "wall_seconds": 0.07859516702592373,
+            "vm_seconds": 0.06783800000000001,
+            "steps": 9450164
+          }
+        },
+        {
+          "standard": {
+            "transactions": {
+              "steps": 4034582,
+              "vm_seconds": 0.03126
+            },
+            "state": {
+              "steps": 5415582,
+              "vm_seconds": 0.035894
+            },
+            "wall_seconds": 0.07873666705563664,
+            "vm_seconds": 0.067154,
+            "steps": 9450164
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.000829
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002164
+            },
+            "wall_seconds": 0.010800458956509829,
+            "vm_seconds": 0.002993,
+            "steps": 32492
+          }
+        },
+        {
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.000775
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002238
+            },
+            "wall_seconds": 0.00986004201695323,
+            "vm_seconds": 0.003013,
+            "steps": 32492
+          },
+          "standard": {
+            "transactions": {
+              "steps": 4034582,
+              "vm_seconds": 0.031093
+            },
+            "state": {
+              "steps": 5415582,
+              "vm_seconds": 0.035402
+            },
+            "wall_seconds": 0.07809341605752707,
+            "vm_seconds": 0.066495,
+            "steps": 9450164
+          }
+        },
+        {
+          "standard": {
+            "transactions": {
+              "steps": 4034582,
+              "vm_seconds": 0.031565
+            },
+            "state": {
+              "steps": 5415582,
+              "vm_seconds": 0.035605
+            },
+            "wall_seconds": 0.07847670803312212,
+            "vm_seconds": 0.06717000000000001,
+            "steps": 9450164
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.000756
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002285
+            },
+            "wall_seconds": 0.010602541966363788,
+            "vm_seconds": 0.0030410000000000003,
+            "steps": 32492
+          }
+        },
+        {
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.000811
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002281
+            },
+            "wall_seconds": 0.00989999994635582,
+            "vm_seconds": 0.003092,
+            "steps": 32492
+          },
+          "standard": {
+            "transactions": {
+              "steps": 4034582,
+              "vm_seconds": 0.031604
+            },
+            "state": {
+              "steps": 5415582,
+              "vm_seconds": 0.035369
+            },
+            "wall_seconds": 0.07841495797038078,
+            "vm_seconds": 0.066973,
+            "steps": 9450164
+          }
+        },
+        {
+          "standard": {
+            "transactions": {
+              "steps": 4034582,
+              "vm_seconds": 0.031222
+            },
+            "state": {
+              "steps": 5415582,
+              "vm_seconds": 0.036452
+            },
+            "wall_seconds": 0.08043370896484703,
+            "vm_seconds": 0.067674,
+            "steps": 9450164
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.000779
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002305
+            },
+            "wall_seconds": 0.01074141706340015,
+            "vm_seconds": 0.003084,
+            "steps": 32492
+          }
+        },
+        {
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.000852
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002267
+            },
+            "wall_seconds": 0.011577458935789764,
+            "vm_seconds": 0.003119,
+            "steps": 32492
+          },
+          "standard": {
+            "transactions": {
+              "steps": 4034582,
+              "vm_seconds": 0.031343
+            },
+            "state": {
+              "steps": 5415582,
+              "vm_seconds": 0.036427
+            },
+            "wall_seconds": 0.0787814169889316,
+            "vm_seconds": 0.06777,
+            "steps": 9450164
+          }
+        },
+        {
+          "standard": {
+            "transactions": {
+              "steps": 4034582,
+              "vm_seconds": 0.031577
+            },
+            "state": {
+              "steps": 5415582,
+              "vm_seconds": 0.035714
+            },
+            "wall_seconds": 0.0786961669800803,
+            "vm_seconds": 0.067291,
+            "steps": 9450164
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.000772
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002284
+            },
+            "wall_seconds": 0.011561041930690408,
+            "vm_seconds": 0.003056,
+            "steps": 32492
+          }
+        },
+        {
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.000788
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002234
+            },
+            "wall_seconds": 0.010232666041702032,
+            "vm_seconds": 0.003022,
+            "steps": 32492
+          },
+          "standard": {
+            "transactions": {
+              "steps": 4034582,
+              "vm_seconds": 0.031638
+            },
+            "state": {
+              "steps": 5415582,
+              "vm_seconds": 0.036143
+            },
+            "wall_seconds": 0.07895574998110533,
+            "vm_seconds": 0.06778100000000001,
+            "steps": 9450164
+          }
+        },
+        {
+          "standard": {
+            "transactions": {
+              "steps": 4034582,
+              "vm_seconds": 0.031455
+            },
+            "state": {
+              "steps": 5415582,
+              "vm_seconds": 0.036376
+            },
+            "wall_seconds": 0.07964466605335474,
+            "vm_seconds": 0.067831,
+            "steps": 9450164
+          },
+          "checked": {
+            "transactions": {
+              "steps": 9483,
+              "vm_seconds": 0.000805
+            },
+            "state": {
+              "steps": 23009,
+              "vm_seconds": 0.002191
+            },
+            "wall_seconds": 0.010705374996177852,
+            "vm_seconds": 0.002996,
+            "steps": 32492
+          }
+        }
+      ]
+    }
+  }
+}
