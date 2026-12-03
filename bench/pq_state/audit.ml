@@ -81,7 +81,9 @@ let () =
     input_segment := seg;
     Pq_input.bind vm ctx seg (String.length data));
   let layout =
-    if List.mem "pq_byte_ops" program.builtins then
+    if List.mem "sha3_384_bytes" program.builtins then
+      (if List.mem "blake3_bytes" program.builtins then "perseverance_blake3_envelope" else "perseverance_blake2s_envelope")
+    else if List.mem "pq_byte_ops" program.builtins then
       (if List.mem "blake3_bytes" program.builtins then "perseverance_blake3_byte_ops" else "perseverance_blake2s_byte_ops")
     else if List.mem "blake3_bytes" program.builtins then "perseverance_blake3_bytes"
     else if List.mem "blake2s_bytes" program.builtins then "perseverance_blake2s_bytes"

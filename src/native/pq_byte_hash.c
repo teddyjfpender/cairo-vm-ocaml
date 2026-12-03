@@ -210,3 +210,38 @@ CAMLprim value cvm_pq_pack_rate(value segment, value offset, value pool, value f
   }
   return Val_long(-1);
 }
+
+/* FIPS 202 SHA3-384. Preserve the Keccak-f permutation already used by the
+   ordinary Cairo builtin. At rate boundaries the suffix occupies a new block. */
+extern void keccak_f1600_raw(uint64_t lanes[25]);
+
+static void absorb_sha3_rate(uint64_t state[25], const uint8_t block[104]) {
+  for (unsigned i = 0; i < 13; ++i) {
+    uint64_t lane = 0;
+#if defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+    memcpy(&lane, block + 8*i, 8);
+#else
+    for (unsigned j = 0; j < 8; ++j) lane |= (uint64_t)block[8*i+j] << (8*j);
+#endif
+    state[i] ^= lane;
+  }
+  keccak_f1600_raw(state);
+}
+
+CAMLprim value cvm_pq_sha3_384(value input, value output) {
+  uint64_t state[25] = {0};
+  const uint8_t *data = Bytes_val(input);
+  size_t remaining = caml_string_length(input);
+  while (remaining >= 104) {
+    absorb_sha3_rate(state, data);
+    remaining -= 104;
+    data += 104;
+  }
+  uint8_t last[104] = {0};
+  memcpy(last, data, remaining);
+  last[remaining] = 0x06;
+  last[103] |= 0x80;
+  absorb_sha3_rate(state, last);
+  for (unsigned i = 0; i < 48; ++i) Bytes_val(output)[i] = (uint8_t)(state[i/8] >> (8*(i%8)));
+  return Val_unit;
+}

@@ -20,10 +20,13 @@ def main():
     parser.add_argument("out", type=Path)
     parser.add_argument("--compiler", default="cairo-compile")
     parser.add_argument("--checked-envelope", action="store_true")
+    parser.add_argument("--sha3-span", action="store_true")
     parser.add_argument("--byte-ops", action="store_true")
     parser.add_argument("--empty-byte-rom", choices=["full", "partial"])
     parser.add_argument("--lookup-key", action="store_true")
     args = parser.parse_args()
+    if args.sha3_span and args.case not in ("declarations", "transactions"):
+        parser.error("--sha3-span requires a signed transaction or declaration join")
     if args.lookup_key and args.case != "state":
         parser.error("--lookup-key requires the state program")
     if args.empty_byte_rom and args.case != "state":
@@ -104,6 +107,10 @@ func main{{output_ptr: felt*, range_check_ptr, keccak_ptr: KeccakBuiltin*, {name
     if args.case == "declarations":
         body = declarations.prepare(product, out, name)
         entry.write_text(byte_ops.prepare(out, body, equality=True) if args.byte_ops else body)
+    if args.sha3_span:
+        shutil.copyfile(here / "sha3_span.cairo", out / "pq_os/envelope_sha3.cairo")
+        builtins, body = entry.read_text().split("\n", 1)
+        entry.write_text(builtins + " sha3_384_bytes\n" + byte_ops.add_implicit(body, "main", "sha3_384_bytes_ptr"))
     roots = [out, here, args.bindings.resolve(), product / "cairo",
              repo / "protocol/cairo/starknet-os-program/src/cairo", repo / "protocol/cairo/commitments/cairo"]
     subprocess.run([args.compiler, str(entry), "--cairo_path", ":".join(map(str, roots)),

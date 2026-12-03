@@ -2,10 +2,10 @@
 from envelope import replace_once
 
 
-def add_implicit(text, function):
+def add_implicit(text, function, name="pq_byte_ops_ptr"):
     start = text.index("func " + function + "{")
     end = text.index("}", start)
-    return text[:end] + ", pq_byte_ops_ptr: felt*" + text[end:]
+    return text[:end] + f", {name}: felt*" + text[end:]
 
 
 def prepare(out, entry, *, equality):
