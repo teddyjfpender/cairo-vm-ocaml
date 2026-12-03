@@ -46,7 +46,7 @@ def main():
     with zipfile.ZipFile(here / "forest-fixtures.zip") as archive:
         for suite, program in (("blake2s", args.blake2s_program), ("blake3", args.blake3_program)):
             words = b"".join(int(value, 16).to_bytes(32, "big") for value in load(program)["data"])
-            for case in ("transfer", "deletion"):
+            for case in ("transfer", "deletion", "funded"):
                 name = f"{case}-{suite}"
                 pinned = reference[name]
                 if digest(words) != pinned["software_program_words_sha256"]:
