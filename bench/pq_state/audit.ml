@@ -31,13 +31,15 @@ let verify_instances run export =
       (match export with None -> check None | Some path -> Out_channel.with_open_bin path (fun oc -> check (Some oc)));
       count
 
-let span_stats run export =
+let span_stats ?(sha3=false) run export =
   let vm = run.Runner.vm in
   let count = ref 0 and bytes = ref 0 in
   let visit channel = List.iter (fun (b : Builtin.builtin) ->
-    if b.kind = Blake3_bytes || b.kind = Blake2s_bytes then
-      for instance = 0 to b.stop_ptr / 36 - 1 do
-        let start = instance * 36 in
+    let selected = if sha3 then b.kind = Sha3_384_bytes else b.kind = Blake3_bytes || b.kind = Blake2s_bytes in
+    let width = if sha3 then 52 else 36 in
+    if selected then
+      for instance = 0 to b.stop_ptr / width - 1 do
+        let start = instance * width in
         incr count;
         for i = 0 to 1 do
           let ptr = Vm.read vm b.base (start + 2*i) in
@@ -50,7 +52,7 @@ let span_stats run export =
             done) channel
         done;
         Option.iter (fun oc ->
-          for j = 0 to 31 do
+          for j = 0 to width - 5 do
             output_byte oc (Felt.to_nat (Deduce.deduce_builtin vm b b.base (start + 4 + j)))
           done) channel
       done) vm.builtins in
@@ -108,6 +110,8 @@ let () =
   let instances = verify_instances r export in
   let span_export = if Array.length Sys.argv >= 8 then Some Sys.argv.(7) else None in
   let spans, input_bytes = span_stats r span_export in
+  Option.iter (fun path -> ignore (span_stats ~sha3:true r (Some path)))
+    (Sys.getenv_opt "OXCAIRO_AUDIT_SHA3_SPANS");
   if Array.length Sys.argv = 9 then Byte_ops_wire.write r !input_segment Sys.argv.(8);
   let output = Artifacts.output_lines r |> List.map (fun s -> Char.chr (int_of_string s)) in
   if String.of_seq (List.to_seq output) <> expected then failwith "public statement mismatch";
