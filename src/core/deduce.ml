@@ -74,7 +74,13 @@ let deduce_builtin vm (b : builtin) seg off =
     if c <> Felt.empty then c
     else begin
       let inst = off - idx in
-      if is_byte_hash b.kind then begin
+      if b.kind = Byte_ops then begin
+        match Pq_byte_span.ops vm b inst with
+        | None -> Felt.empty
+        | Some words ->
+            Array.iteri (fun i v -> cache_set b (inst + nin + i) v) words;
+            cache_get b off
+      end else if is_byte_hash b.kind then begin
         match Pq_byte_span.digest vm b inst with
         | None -> Felt.empty
         | Some digest ->

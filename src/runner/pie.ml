@@ -51,7 +51,7 @@ let suffix k = bname k ^ "_builtin"
 (* BuiltinName's derived Ord (enum declaration order) *)
 let ord_rank = function
   | Output -> 0 | Range_check -> 1 | Pedersen -> 2 | Ecdsa -> 3 | Keccak -> 4 | Bitwise -> 5 | Ec_op -> 6
-  | (Blake3 | Blake3_bytes | Blake2s_bytes) as k -> fail "%s has no Cairo PIE encoding" (experimental_name k)
+  | (Blake3 | Blake3_bytes | Blake2s_bytes | Byte_ops) as k -> fail "%s has no Cairo PIE encoding" (experimental_name k)
   | Poseidon -> 7 | Range_check96 -> 9 | Add_mod -> 10 | Mul_mod -> 11
 
 let by_ord l = List.sort (fun (a, _) (b, _) -> compare (ord_rank a) (ord_rank b)) l

@@ -130,16 +130,18 @@ let end_run ?(fill_holes=false) ?(disable_trace_padding=false) r ~secure ~allow_
   if not secure then List.iter (fun k -> if is_experimental k then fail "%s requires secure finalization" (experimental_name k)) r.prog_builtins;
   if disable_trace_padding && not r.proof then fail "Disabling trace padding requires proof mode";
   List.iter (fun b ->
-    if is_byte_hash b.kind then begin
+    if is_byte_hash b.kind || b.kind = Byte_ops then begin
+      let cells = cells_per_instance b.kind in
+      let limit = if b.kind = Byte_ops then Pq_byte_span.max_ops else Pq_byte_span.max_instances in
       Array.iter (fun rule ->
         if Felt.is_reloc rule && Felt.rseg rule = b.base then
           fail "Byte hash descriptors cannot be populated by temporary relocation") r.vm.rules;
       let used = used_size r.vm b.base in
-      if used > Pq_byte_span.max_instances * 36 then fail "Byte hash instance limit exceeded";
+      if used > limit * cells then fail "Byte hash instance limit exceeded";
       (* Check the raw descriptors before temporary relocatables are rewritten.
          Force every digest, including instances with no supplied output. *)
-      for i = 0 to (used + 35) / 36 - 1 do
-        if Deduce.deduce_builtin r.vm b b.base (i * 36 + 4) = Felt.empty then
+      for i = 0 to (used + cells - 1) / cells - 1 do
+        if Deduce.deduce_builtin r.vm b b.base (i * cells + 4) = Felt.empty then
           fail "Incomplete byte hash instance %d" i
       done
     end) r.vm.builtins;

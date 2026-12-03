@@ -60,8 +60,8 @@ let span_stats run export =
 let () =
   let profile = match Array.length Sys.argv with
     | 5 -> None
-    | 6 | 7 | 8 -> Some Sys.argv.(5)
-    | _ -> failwith "usage: audit PROGRAM INPUT EXPECTED MAX_STEPS [PC_COUNTS [BLAKE3_WORDS [SPAN_RECORDS]]]" in
+    | 6 | 7 | 8 | 9 -> Some Sys.argv.(5)
+    | _ -> failwith "usage: audit PROGRAM INPUT EXPECTED MAX_STEPS [PC_COUNTS [BLAKE3_WORDS [SPAN_RECORDS [BYTE_OPS_RECORDS]]]]" in
   let program = Program.load_file Sys.argv.(1) in
   let data = read_bounded Sys.argv.(2) (8 * 1024 * 1024 + 1024) in
   let expected = read_bounded Sys.argv.(3) 1024 in
@@ -70,17 +70,20 @@ let () =
   let reg, compile_hint = Hints.extend () in
   let artifacts = Sys.getenv_opt "OXCAIRO_AUDIT_ARTIFACTS" in
   let scalar_input = Sys.getenv_opt "OXCAIRO_AUDIT_SCALAR_INPUT" = Some "1" in
-  let loaded = ref false in
+  let input_segment = ref (-1) in
   reg Pq_input.hint (fun ctx vm ->
-    if !loaded then Errors.fail "PSTC input hint executed twice";
-    loaded := true;
-    if scalar_input then begin
+    if !input_segment >= 0 then Errors.fail "PSTC input hint executed twice";
+    let seg = if scalar_input then begin
       let seg = Vm.add_segment vm in
       String.iteri (fun i c -> Vm.write vm seg i (Felt.of_int (Char.code c))) data;
-      Pq_input.bind vm ctx seg (String.length data)
-    end else Pq_input.assign vm ctx data);
+      seg
+    end else Vm.add_byte_segment vm data in
+    input_segment := seg;
+    Pq_input.bind vm ctx seg (String.length data));
   let layout =
-    if List.mem "blake3_bytes" program.builtins then "perseverance_blake3_bytes"
+    if List.mem "pq_byte_ops" program.builtins then
+      (if List.mem "blake3_bytes" program.builtins then "perseverance_blake3_byte_ops" else "perseverance_blake2s_byte_ops")
+    else if List.mem "blake3_bytes" program.builtins then "perseverance_blake3_bytes"
     else if List.mem "blake2s_bytes" program.builtins then "perseverance_blake2s_bytes"
     else if List.mem "blake3" program.builtins then "perseverance_blake3"
     else "all_cairo" in
@@ -89,7 +92,7 @@ let () =
   let start = Unix.gettimeofday () in
   Cpu.run ~stop:(r.end_seg, 0) ~steps r.vm r.hints;
   if r.vm.pc_seg <> r.end_seg || r.vm.pc <> 0 then failwith "PSTC step limit exhausted";
-  if not !loaded then failwith "PSTC input was not consumed";
+  if !input_segment < 0 then failwith "PSTC input was not consumed";
   Finalize.end_run r ~secure:true ~allow_missing:false;
   let elapsed = Unix.gettimeofday () -. start in
   Option.iter (fun dir ->
@@ -101,8 +104,9 @@ let () =
         r.acc.rc_lo, r.acc.rc_hi, r.vm.hi, r.vm.pq_byte_work, r.vm.watched) [])) artifacts;
   let export = if Array.length Sys.argv >= 7 then Some Sys.argv.(6) else None in
   let instances = verify_instances r export in
-  let span_export = if Array.length Sys.argv = 8 then Some Sys.argv.(7) else None in
+  let span_export = if Array.length Sys.argv >= 8 then Some Sys.argv.(7) else None in
   let spans, input_bytes = span_stats r span_export in
+  if Array.length Sys.argv = 9 then Byte_ops_wire.write r !input_segment Sys.argv.(8);
   let output = Artifacts.output_lines r |> List.map (fun s -> Char.chr (int_of_string s)) in
   if String.of_seq (List.to_seq output) <> expected then failwith "public statement mismatch";
   Option.iter (fun path ->

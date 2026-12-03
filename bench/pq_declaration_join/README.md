@@ -34,3 +34,5 @@ _build/default/bench/pq_envelope/fault.exe "$build/program.json" "$witness/input
 ```
 
 Controls include two signed declarations with interleaved class/index writes. Rejections cover a stale writes pin, mismatched signed IDs or raw bytes, a missing or repeated class row, class removal, reused rows, and changes to the index key and contents. Semantic substitutions recompute both public digests before execution. Thirty additional malformed or absent cell probes across the two suites failed before public-output checking.
+
+The [fixed-suite rate-packing and equality experiment](../pq_byte_ops/README.md) includes subsequent transaction, state and declaration-join measurements.

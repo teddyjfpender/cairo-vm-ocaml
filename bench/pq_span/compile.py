@@ -8,6 +8,7 @@ import envelope
 import empty_rom
 import lookup
 import declarations
+import byte_ops
 
 
 def main():
@@ -19,6 +20,7 @@ def main():
     parser.add_argument("out", type=Path)
     parser.add_argument("--compiler", default="cairo-compile")
     parser.add_argument("--checked-envelope", action="store_true")
+    parser.add_argument("--byte-ops", action="store_true")
     parser.add_argument("--empty-byte-rom", choices=["full", "partial"])
     parser.add_argument("--lookup-key", action="store_true")
     args = parser.parse_args()
@@ -26,6 +28,8 @@ def main():
         parser.error("--lookup-key requires the state program")
     if args.empty_byte_rom and args.case != "state":
         parser.error("--empty-byte-rom requires the state program")
+    if args.byte_ops and not (args.case == "declarations" or (args.case == "transactions" and args.checked_envelope)):
+        parser.error("--byte-ops requires declarations or checked-envelope transactions")
     if args.checked_envelope and args.case != "transactions":
         parser.error("--checked-envelope requires the transactions program")
     here = Path(__file__).resolve().parent
@@ -96,9 +100,10 @@ func main{{output_ptr: felt*, range_check_ptr, keccak_ptr: KeccakBuiltin*, {name
             body = envelope.entry(body)
             sha3 = (product / "cairo/pq_os/envelope_sha3.cairo").read_text()
             (out / "pq_os/envelope_sha3.cairo").write_text(envelope.sha3(sha3))
-        entry.write_text(body)
+        entry.write_text(byte_ops.prepare(out, body, equality=False) if args.byte_ops else body)
     if args.case == "declarations":
-        entry.write_text(declarations.prepare(product, out, name))
+        body = declarations.prepare(product, out, name)
+        entry.write_text(byte_ops.prepare(out, body, equality=True) if args.byte_ops else body)
     roots = [out, here, args.bindings.resolve(), product / "cairo",
              repo / "protocol/cairo/starknet-os-program/src/cairo", repo / "protocol/cairo/commitments/cairo"]
     subprocess.run([args.compiler, str(entry), "--cairo_path", ":".join(map(str, roots)),

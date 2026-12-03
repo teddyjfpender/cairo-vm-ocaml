@@ -15,6 +15,7 @@ type bkind =
   | Blake3
   | Blake3_bytes
   | Blake2s_bytes
+  | Byte_ops
 
 val bname : bkind -> string
 (** cairo-vm's builtin name, without the [_builtin] suffix. *)

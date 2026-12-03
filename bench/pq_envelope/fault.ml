@@ -8,7 +8,9 @@ let () =
   let offset = int_of_string Sys.argv.(3) in
   if offset < 0 || offset >= String.length bytes then invalid_arg "fault offset";
   let mutation = Sys.argv.(4) in
-  let layout = if List.mem "blake3_bytes" program.builtins then "perseverance_blake3_bytes"
+  let layout = if List.mem "pq_byte_ops" program.builtins then
+      (if List.mem "blake3_bytes" program.builtins then "perseverance_blake3_byte_ops" else "perseverance_blake2s_byte_ops")
+    else if List.mem "blake3_bytes" program.builtins then "perseverance_blake3_bytes"
     else "perseverance_blake2s_bytes" in
   let reg, compile_hint = Hints.extend () in
   reg "ids.input_size = len(program_input[\"profiled_state_v1\"])\nids.input = segments.gen_arg(program_input[\"profiled_state_v1\"])"
