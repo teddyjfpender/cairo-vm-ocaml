@@ -127,6 +127,7 @@ let verify_secure_runner r ~deduced =
   end
 
 let end_run ?(fill_holes=false) ?(disable_trace_padding=false) r ~secure ~allow_missing =
+  if not secure && List.mem Blake3 r.prog_builtins then fail "BLAKE3 requires secure finalization";
   if disable_trace_padding && not r.proof then fail "Disabling trace padding requires proof mode";
   Resources.relocate_memory r;
   if r.proof then begin

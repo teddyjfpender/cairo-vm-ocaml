@@ -1,0 +1,3 @@
+(executable
+ (name pq_deduction)
+ (libraries cairovm unix))

@@ -138,7 +138,10 @@ let strip_suffix k =
   else fail "Invalid Cairo PIE: unknown builtin %s" k
 
 let builtin_name k =
-  match Builtin.bkind_of_name k with Some _ -> k | None -> fail "Invalid Cairo PIE: unknown builtin %s" k
+  match Builtin.bkind_of_name k with
+  | Some Builtin.Blake3 -> fail "BLAKE3 has no Cairo PIE encoding"
+  | Some _ -> k
+  | None -> fail "Invalid Cairo PIE: unknown builtin %s" k
 
 type memory_source = { archive : archive; member : member }
 external iter_member : archive -> int array -> (bytes -> unit) -> int = "cvm_pie_iter_member"

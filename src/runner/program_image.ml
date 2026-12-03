@@ -24,7 +24,7 @@ let prepare (program : Program.t) =
                 let word = if code land 3 = 3 then code - (first lsl 2) else code in
                 let instruction = try
                     let d = Instruction.decode_word (Felt.to_z value) in
-                    if d land Instruction.ext_mask = 0 then d else 0
+                    Instruction.cache_word d
                   with Instruction.Generic_instruction | Errors.Vm_error _ -> 0 in
                 let pair = word,instruction in
                 Hashtbl.add memo z pair; pair in

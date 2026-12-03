@@ -1,0 +1,3 @@
+(test
+ (name pq_deduction_test)
+ (libraries cairovm))

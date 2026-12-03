@@ -4,6 +4,7 @@ open Vm
 open Cpu
 
 let layout_builtins = function
+  | "perseverance_blake3" -> Some [ Output; Range_check; Bitwise; Keccak; Blake3 ]
   | "plain" -> Some []
   | "small" | "dex" | "perpetual" -> Some [ Output; Pedersen; Range_check; Ecdsa ]
   | "dex_with_bitwise" -> Some [ Output; Pedersen; Range_check; Ecdsa; Bitwise ]
@@ -101,7 +102,14 @@ let initialize ?image ?(compile_hint = Hints.compile) ?layout_def ?(proof = fals
       (fun n -> match bkind_of_name n with Some k -> k | None -> fail "Unknown builtin %s" n)
       prog.builtins
   in
-  if not (is_subsequence prog_builtins all_builtins) then fail "Disordered builtins";
+  let experimental = cfg.layout = "perseverance_blake3" in
+  if proof && (experimental || List.mem Blake3 prog_builtins ||
+      Option.fold ~none:false ~some:(fun l -> List.mem Blake3 (Layout.builtin_kinds l)) layout_def) then
+    fail "BLAKE3 has no Cairo proof layout";
+  if List.mem Blake3 prog_builtins && (not experimental || not cfg.secure_run) then
+    fail "BLAKE3 requires the secure perseverance_blake3 execution layout";
+  let order = if experimental then all_builtins @ [ Blake3 ] else all_builtins in
+  if not (is_subsequence prog_builtins order) then fail "Disordered builtins";
   let layout_kinds, layout_def =
     if proof then begin
       let l =

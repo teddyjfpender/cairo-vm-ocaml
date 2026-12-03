@@ -1,0 +1,3 @@
+(test
+ (name pq_blake3_test)
+ (libraries cairovm))

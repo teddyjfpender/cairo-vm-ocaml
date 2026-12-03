@@ -38,10 +38,9 @@ let mark acc seg off =
     end
   end
 
-(* cached words are Stone instructions whose bit 61 may be Cpu.run's hint
-   flag; extension words are never cached and decode with their extension *)
+(* Resource reconstruction must see the original opcode and extension. *)
 let decoded vm pc_seg pc =
-  if pc_seg = 0 && pc < Array.length vm.icache && vm.icache.(pc) <> 0 then vm.icache.(pc) land lnot ext_mask
+  if pc_seg = 0 && pc < Array.length vm.icache && vm.icache.(pc) <> 0 then cached_instruction vm.icache.(pc)
   else decode_at vm pc_seg pc
 
 (* See Cpu.record_trace and trace_encoding.h for the memory layout. *)
@@ -92,7 +91,7 @@ let update_accessed r =
             state.(4) <- base
           end;
           let index = pc-base in
-          if index < Array.length !page && !page.(index) <> 0 then !page.(index) land lnot ext_mask
+          if index < Array.length !page && !page.(index) <> 0 then cached_instruction !page.(index)
           else decode_at vm pc_seg pc
         end in
       let f0 = d land 0xffff and f1 = (d lsr 16) land 0xffff and f2 = (d lsr 32) land 0xffff in

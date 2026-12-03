@@ -10,6 +10,7 @@ type bkind =
   | Range_check96
   | Add_mod
   | Mul_mod
+  | Blake3
 
 let bname = function
   | Output -> "output"
@@ -23,13 +24,14 @@ let bname = function
   | Range_check96 -> "range_check96"
   | Add_mod -> "add_mod"
   | Mul_mod -> "mul_mod"
+  | Blake3 -> "blake3"
 
 let all_builtins =
   [ Output; Pedersen; Range_check; Ecdsa; Bitwise; Ec_op; Keccak; Poseidon; Range_check96; Add_mod; Mul_mod ]
 
 let bkind_of_name s =
   let s = if String.length s > 8 && String.sub s (String.length s - 8) 8 = "_builtin" then String.sub s 0 (String.length s - 8) else s in
-  List.find_opt (fun k -> bname k = s) all_builtins
+  if s = "blake3" then Some Blake3 else List.find_opt (fun k -> bname k = s) all_builtins
 
 let cells_per_instance = function
   | Output | Range_check | Range_check96 -> 1
@@ -37,6 +39,7 @@ let cells_per_instance = function
   | Ecdsa -> 2
   | Bitwise -> 5
   | Ec_op -> 7
+  | Blake3 -> 44
   | Keccak -> 16
   | Poseidon -> 6
   | Add_mod | Mul_mod -> 7
@@ -47,6 +50,7 @@ let n_input_cells = function
   | Ecdsa -> 2
   | Bitwise -> 2
   | Ec_op -> 5
+  | Blake3 -> 28
   | Keccak -> 8
   | Poseidon -> 3
   | Add_mod | Mul_mod -> 7
@@ -59,7 +63,7 @@ type builtin = {
 }
 
 (* Segment flags. cpu_kernel.c relies on these codes: 1 and 2 are the range
-   checks, 5..9 the deducing builtins. *)
+   checks, 5..10 the deducing builtins. *)
 type flag = int
 
 let k_plain = 0
@@ -76,6 +80,7 @@ let flag_of = function
   | Poseidon -> 7
   | Keccak -> 8
   | Ec_op -> 9
+  | Blake3 -> 10
   | Output | Add_mod | Mul_mod -> k_plain
 
-let[@inline] is_deducing k = k >= 5 && k <= 9
+let[@inline] is_deducing k = k >= 5 && k <= 10

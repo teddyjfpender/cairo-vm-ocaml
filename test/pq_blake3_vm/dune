@@ -1,0 +1,4 @@
+(test
+ (name pq_blake3_vm)
+ (deps empty.json)
+ (libraries cairovm))

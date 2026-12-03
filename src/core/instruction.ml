@@ -81,3 +81,16 @@ let decode ~classify (w : Z.t) =
 
 let decode_word = decode ~classify:true
 let decode_legacy_word = decode ~classify:false
+
+(* Cached words reserve bit 61 for the loop's hint/stop marker. BLAKE's NOP
+   has zero opcode bits, so bit 58 can distinguish its final compression. *)
+let cache_word d =
+  match d lsr ext_shift with
+  | 0 -> d
+  | 1 | 2 as ext -> (d land lnot ext_mask) lor min_int lor ((ext - 1) lsl 58)
+  | _ -> 0
+
+let[@inline] cached_instruction d =
+  if d >= 0 then d land lnot ext_mask else
+    let ext = 1 + ((d lsr 58) land 1) in
+    (d land lnot (ext_mask lor (1 lsl 58))) lor (ext lsl ext_shift)

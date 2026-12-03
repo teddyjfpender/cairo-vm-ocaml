@@ -45,6 +45,24 @@ let bitwise_output vm seg off idx =
     r
   end
 
+(* The fast path accepts only complete, canonical u32 inputs. Anything else
+   goes through normal input collection to preserve missing-cell and error precedence. *)
+external blake3_segment : Segment.seg -> int -> Felt.t array -> int -> bool
+  = "cvm_pq_blake3_segment" [@@noalloc]
+
+let deduce_blake3_segment segment b inst =
+  let dest = inst + 28 in
+  if dest <= Array.length b.cache - 16 then blake3_segment segment inst b.cache dest
+  else begin
+    (* Grow the cache only after successful deduction. A read far beyond the
+       populated segment must never reserve cache space proportional to its offset. *)
+    let out = Array.make 16 Felt.empty in
+    if blake3_segment segment inst out 0 then begin
+      cache_outputs b dest out;
+      true
+    end else false
+  end
+
 let deduce_builtin vm (b : builtin) seg off =
   let cpi = cells_per_instance b.kind in
   let idx = off mod cpi in
@@ -56,10 +74,23 @@ let deduce_builtin vm (b : builtin) seg off =
     if c <> Felt.empty then c
     else begin
       let inst = off - idx in
+      if b.kind = Blake3 && deduce_blake3_segment vm.segs.(seg) b inst then cache_get b off
+      else
       match input_felts vm seg inst nin with
       | None -> Felt.empty
       | Some inp -> (
           match b.kind with
+          | Blake3 ->
+              let words = Array.mapi (fun i v ->
+                if Felt.bits v > 32 then fail "BLAKE3 input at %d:%d exceeds u32" seg (inst + i);
+                Felt.to_nat v) inp in
+              if words.(26) > 64 then fail "BLAKE3 block length exceeds 64 bytes";
+              if words.(27) > 127 then fail "BLAKE3 uses undefined flags";
+              let out = Pq_blake3.compress (Array.sub words 0 8) (Array.sub words 8 16)
+                ~counter_lo:words.(24) ~counter_hi:words.(25)
+                ~block_len:words.(26) ~flags:words.(27) in
+              cache_outputs b (inst + nin) (Array.map Felt.of_int out);
+              cache_get b off
           | Pedersen ->
               (* Equal adjacent inputs have equal hashes. Reuse only an
                  output already computed by this builtin, never a memory

@@ -9,9 +9,7 @@
     56..57 ap (0 regular, 1 add, 2 add1, 3 add2),
     58..59 opcode (0 nop, 1 call, 2 ret, 3 assert_eq), 60 valid,
     61..62 opcode extension (0 Stone, 1 Blake, 2 BlakeFinalize, 3 QM31).
-    The extension bits are meaningful only on a fresh decode: words with an
-    extension are never cached, and bit 61 of a cached word is the fast
-    loop's hint flag. *)
+    The cache encoding reserves bit 61 for hints and stops. *)
 
 val ext_shift : int
 (** Position of the opcode extension field. *)
@@ -28,3 +26,9 @@ val decode_word : Z.t -> int
 
 val decode_legacy_word : Z.t -> int
 (** Decode a cairo-vm 3.2 instruction for the generic executor. *)
+
+val cache_word : int -> int
+(** Cache a canonical decoded instruction, or return zero for an unsupported extension. *)
+
+val cached_instruction : int -> int
+(** Restore the decoded instruction, discarding the cache hint marker. *)

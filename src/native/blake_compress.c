@@ -44,6 +44,27 @@ static void compress(uint32_t state[8], const uint32_t words[16],
   for (unsigned i = 0; i < 8; i++) state[i] ^= v[i] ^ v[i+8];
 }
 
+/* Nonallocating VM fast path. Verify all sources and all destinations before
+   writing anything. A miss leaves the scalar executor to report the original
+   error, including partially written prefixes on a conflicting assignment. */
+int cvm_blake2s_cells(const intnat *state, const intnat *message, intnat *out,
+                      uint32_t counter, uint32_t final_flag) {
+  uint32_t h[8], words[16];
+  for (unsigned i = 0; i < 24; ++i) {
+    uintnat code = (uintnat)(i < 8 ? state[i] : message[i - 8]);
+    if ((code & 3) != 1 || (code >> 2) > UINT32_MAX) return 0;
+    if (i < 8) h[i] = (uint32_t)(code >> 2);
+    else words[i - 8] = (uint32_t)(code >> 2);
+  }
+  compress(h, words, counter, 0, final_flag, 0);
+  for (unsigned i = 0; i < 8; ++i) {
+    intnat word = ((intnat)h[i] << 2) | 1;
+    if (out[i] != 0 && out[i] != word) return 0;
+  }
+  for (unsigned i = 0; i < 8; ++i) out[i] = ((intnat)h[i] << 2) | 1;
+  return 1;
+}
+
 CAMLprim value cvm_blake2s(value state, value msg, value t0, value t1, value f0, value f1) {
   uint32_t h[8], words[16];
   for (unsigned i = 0; i < 8; i++) h[i] = Long_val(Field(state,i));

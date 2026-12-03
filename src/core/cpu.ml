@@ -59,17 +59,18 @@ let[@inline never] fetch_canonical vm =
       Array.blit vm.icache 0 na 0 (Array.length vm.icache);
       vm.icache <- na
     end;
-    if d land ext_mask = 0 then vm.icache.(vm.pc) <- d;
+    vm.icache.(vm.pc) <- cache_word d;
     d
   end
   else if vm.pc_seg < 0 then decode_word (word_at vm vm.pc_seg vm.pc)
   else begin
     let page = contract_page vm and index = vm.pc land 1023 in
     let cached = page.(index) in
-    if cached <> 0 then cached land lnot (1 lsl 61) else
+    if cached <> 0 then cached_instruction cached else
       let d = decode_word (word_at vm vm.pc_seg vm.pc) in
-      if d land ext_mask = 0 then
-        page.(index) <- (if Array.length (page_handlers vm.page_hints index) <> 0 then d lor (1 lsl 61) else d);
+      let word = cache_word d in
+      if word <> 0 then
+        page.(index) <- (if Array.length (page_handlers vm.page_hints index) <> 0 then word lor (1 lsl 61) else word);
       d
   end
 
@@ -311,9 +312,7 @@ and[@inline] update vm d pc_seg pc ap fp size dst op1 res opcode =
   vm.ap <- new_ap;
   vm.steps <- vm.steps + 1
 
-(* Cached words are always Stone instructions (their bit 61 may carry
-   run's hint flag); extension bits are only meaningful on a fresh
-   decode, since extension words are never cached. *)
+(* Negative cached words represent BLAKE and BLAKE-finalize. *)
 let[@inline never] step_uncached vm =
   let d = fetch_slow vm in
   if d land ext_mask <> 0 then !ext_step vm d else step_instr vm d
@@ -321,7 +320,9 @@ let[@inline never] step_uncached vm =
 let[@inline] step vm =
   if vm.pc_seg = 0 && vm.pc >= 0 && vm.pc < Array.length vm.icache then begin
     let d = Array.unsafe_get vm.icache vm.pc in
-    if d <> 0 then step_instr vm d else step_uncached vm
+    if d > 0 then step_instr vm d
+    else if d < 0 then !ext_step vm (cached_instruction d)
+    else step_uncached vm
   end
   else step_uncached vm
 

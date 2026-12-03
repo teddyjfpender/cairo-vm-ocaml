@@ -131,6 +131,20 @@ static void finish_poseidon(struct pending_poseidon *q, value pool, value cache)
 
 #include "builtin_selection_block.h"
 
+extern int cvm_blake2s_cells(const intnat *, const intnat *, intnat *, uint32_t, uint32_t);
+
+/* Positive, fully materialized segment slices only. The scalar executor
+   retains temporary relocation, builtin validation, growth and deduction. */
+static inline intnat *blake_slice(value segs, intnat nsegs, intnat ptr, intnat words) {
+  if (ptr < 0 || (ptr & 3) != 2) return NULL;
+  intnat seg = ptr >> 42, off = offset(ptr);
+  if (!fits(seg, nsegs)) return NULL;
+  value ba = Field(segs, seg);
+  if (CAPACITY(ba) < words || off > CAPACITY(ba) - words) return NULL;
+  return CELLS(ba) + off;
+}
+
+
 /* Returns the number of completed instructions. State contains pc, ap, fp,
    execution-segment high-water mark, trace length, and next felt-pool slot. */
 static inline __attribute__((always_inline))
@@ -159,7 +173,7 @@ value batch(value state, value cache, value segs, value flags, value highs,
     if (queue && (queue->used > POSE_COPIES-8 || queue->count == POSE_JOBS)) break;
     uint64_t d = Long_val(Field(cache, pc - code_base));
     /* The caller runs the hints of the first pc only. */
-    if (d >> 61 && completed) break;
+    if ((d & (UINT64_C(1) << 61)) && completed) break;
     d &= ~(UINT64_C(1) << 61);
     if (!d || (tracing && used > trace_length - 3)) break;
     intnat next_pc = pc + 1, next_ap = ap, next_fp = fp;
@@ -170,6 +184,29 @@ value batch(value state, value cache, value segs, value flags, value highs,
     const unsigned shape = (d >> 48) & 0xfff;
     /* Push a frame/stack/immediate operand. The compiler uses [fp-1]
        for the otherwise unused op0, which must still be assigned. */
+    if (d & (UINT64_C(1) << 62)) {
+      intnat dst_at = ((shape & 1) ? fp : ap) + (int16_t)offsets;
+      intnat state_at = ((shape & 2) ? fp : ap) + (int16_t)(offsets >> 16);
+      intnat msg_at = (((shape >> 2) & 3) == 2 ? fp : ap) + (int16_t)(offsets >> 32);
+      if (!fits(dst_at, length) || !fits(state_at, length) ||
+          !fits(msg_at, length) || !fits(ap, length)) break;
+      uintnat counter = stack[dst_at];
+      if ((counter & 3) != 1 || (counter >> 2) > UINT32_MAX) break;
+      intnat dst = stack[ap];
+      intnat *output = blake_slice(segs, nsegs, dst, 8);
+      if (!output || Long_val(Field(flags, dst >> 42)) != 0) break;
+      const intnat *h = blake_slice(segs, nsegs, stack[state_at], 8);
+      const intnat *msg = blake_slice(segs, nsegs, stack[msg_at], 16);
+      if (!h || !msg || !cvm_blake2s_cells(h, msg, output, (uint32_t)(counter >> 2),
+            ((d >> 58) & 1) ? UINT32_MAX : 0)) break;
+      intnat seg = dst >> 42, end = offset(dst) + 8;
+      if (seg == 1) { if (end > high) high = end; }
+      else if (end > Long_val(Field(highs, seg))) Field(highs, seg) = Val_long(end);
+      if (watched)
+        for (intnat i = end - 8; i < end; ++i) mark_watched(watched, seg, i);
+      next_ap = ap + (((shape >> 8) & 3) == 2);
+      goto complete;
+    }
     if ((shape == 0xe0a || shape == 0xe0e || shape == 0xe06) && (uint16_t)d == 0x8000) {
       if (!fits(ap, length) || !fits(fp-1, length) || !stack[fp-1] || needs_relocation(temps, stack[fp-1])) break;
       intnat v;
@@ -305,13 +342,13 @@ general:;
         b = cells[at];
         if (!b) {
           int kind = temps && sg < 0 ? 0 : Long_val(Field(flags, sg));
-          /* VM segment flags 5..9 denote the five deducing builtins.
+          /* VM segment flags 5..10 denote deducing builtins.
              Their input cells use ordinary write-once assignment. Only
              output offsets require a builtin-specific computation. */
-          static const uint8_t width[] = {5, 3, 6, 16, 7};
-          static const uint8_t inputs[] = {2, 2, 3, 8, 5};
+          static const uint8_t width[] = {5, 3, 6, 16, 7, 44};
+          static const uint8_t inputs[] = {2, 2, 3, 8, 5, 28};
           int idx = 0;
-          if ((unsigned)(kind-5) < 5) {
+          if ((unsigned)(kind-5) < sizeof(width) / sizeof(width[0])) {
             idx = at % width[kind-5];
             if (idx < inputs[kind-5]) kind = 0;
           }

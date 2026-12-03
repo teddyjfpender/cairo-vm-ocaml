@@ -1,0 +1,3 @@
+(executable
+ (name audit)
+ (libraries cairovm unix))

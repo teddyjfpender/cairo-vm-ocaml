@@ -263,6 +263,6 @@ let write_private_input (r : Runner.t) ~trace_path ~memory_path path =
               | Keccak -> rows (Array.init 8 (fun i -> Printf.sprintf "input_s%d" i, i))
               | Ecdsa -> pp buf 2 (Arr (ecdsa_private_input r b))
               | Add_mod | Mul_mod -> pp buf 2 (mod_private_input r b)
-              | Output -> assert false) order;
+              | Output | Blake3 -> assert false) order;
       Buffer.add_string buf "\n}";
       Buffer.output_buffer oc buf)

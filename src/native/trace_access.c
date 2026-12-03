@@ -76,7 +76,8 @@ value cvm_trace_access(value trace, value end, value cache, value stack,
     }
     if ((uintnat)(pc-base_pc) >= Wosize_val(words)) break;
     uint64_t d = Long_val(Field(words, pc-base_pc));
-    if (!d) break;
+    /* The scalar resource walker charges the eight BLAKE output cells. */
+    if (!d || (d & (UINT64_C(1) << 62))) break;
     int f0 = d & 65535, f1 = (d >> 16) & 65535, f2 = (d >> 32) & 65535;
     intnat dst = ((d >> 48) & 1 ? fp : ap) + f0 - 32768;
     intnat op0 = ((d >> 49) & 1 ? fp : ap) + f1 - 32768;

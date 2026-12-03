@@ -51,6 +51,7 @@ let suffix k = bname k ^ "_builtin"
 (* BuiltinName's derived Ord (enum declaration order) *)
 let ord_rank = function
   | Output -> 0 | Range_check -> 1 | Pedersen -> 2 | Ecdsa -> 3 | Keccak -> 4 | Bitwise -> 5 | Ec_op -> 6
+  | Blake3 -> fail "BLAKE3 has no Cairo PIE encoding"
   | Poseidon -> 7 | Range_check96 -> 9 | Add_mod -> 10 | Mul_mod -> 11
 
 let by_ord l = List.sort (fun (a, _) (b, _) -> compare (ord_rank a) (ord_rank b)) l
@@ -71,6 +72,7 @@ let memory_member (r : Runner.t) merged offsets emit =
 
 let write ?(compression_level=0) ?output_pages ?output_attributes ?(pedersen_extra = []) (r : Runner.t) ~main ~secure
     ~merge_extra_segments path =
+  if List.mem Blake3 r.prog_builtins then fail "BLAKE3 has no Cairo PIE encoding";
   let output_pages = Option.value output_pages ~default:r.output_pages in
   let output_attributes = Option.value output_attributes ~default:r.output_attributes in
   if r.proof then fail "Cairo PIE output cannot be used in proof mode";

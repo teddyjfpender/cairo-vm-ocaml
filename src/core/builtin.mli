@@ -12,6 +12,7 @@ type bkind =
   | Range_check96
   | Add_mod
   | Mul_mod
+  | Blake3
 
 val bname : bkind -> string
 (** cairo-vm's builtin name, without the [_builtin] suffix. *)

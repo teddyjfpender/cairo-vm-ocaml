@@ -1,0 +1,51 @@
+%builtins output blake3
+
+func main{output_ptr: felt*, blake3_ptr: felt*}() {
+    assert blake3_ptr[0] = 1779033703;
+    assert blake3_ptr[1] = 3144134277;
+    assert blake3_ptr[2] = 1013904242;
+    assert blake3_ptr[3] = 2773480762;
+    assert blake3_ptr[4] = 1359893119;
+    assert blake3_ptr[5] = 2600822924;
+    assert blake3_ptr[6] = 528734635;
+    assert blake3_ptr[7] = 1541459225;
+    assert blake3_ptr[8] = 0;
+    assert blake3_ptr[9] = 0;
+    assert blake3_ptr[10] = 0;
+    assert blake3_ptr[11] = 0;
+    assert blake3_ptr[12] = 0;
+    assert blake3_ptr[13] = 0;
+    assert blake3_ptr[14] = 0;
+    assert blake3_ptr[15] = 0;
+    assert blake3_ptr[16] = 0;
+    assert blake3_ptr[17] = 0;
+    assert blake3_ptr[18] = 0;
+    assert blake3_ptr[19] = 0;
+    assert blake3_ptr[20] = 0;
+    assert blake3_ptr[21] = 0;
+    assert blake3_ptr[22] = 0;
+    assert blake3_ptr[23] = 0;
+    assert blake3_ptr[24] = 0;
+    assert blake3_ptr[25] = 0;
+    assert blake3_ptr[26] = 0;
+    assert blake3_ptr[27] = 11;
+    assert output_ptr[0] = blake3_ptr[28];
+    assert output_ptr[1] = blake3_ptr[29];
+    assert output_ptr[2] = blake3_ptr[30];
+    assert output_ptr[3] = blake3_ptr[31];
+    assert output_ptr[4] = blake3_ptr[32];
+    assert output_ptr[5] = blake3_ptr[33];
+    assert output_ptr[6] = blake3_ptr[34];
+    assert output_ptr[7] = blake3_ptr[35];
+    assert output_ptr[8] = blake3_ptr[36];
+    assert output_ptr[9] = blake3_ptr[37];
+    assert output_ptr[10] = blake3_ptr[38];
+    assert output_ptr[11] = blake3_ptr[39];
+    assert output_ptr[12] = blake3_ptr[40];
+    assert output_ptr[13] = blake3_ptr[41];
+    assert output_ptr[14] = blake3_ptr[42];
+    assert output_ptr[15] = blake3_ptr[43];
+    let output_ptr = output_ptr + 16;
+    let blake3_ptr = blake3_ptr + 44;
+    return ();
+}
