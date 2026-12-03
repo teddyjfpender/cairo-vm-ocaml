@@ -6,6 +6,7 @@ import subprocess
 import transactions
 import envelope
 import empty_rom
+import lookup
 
 
 def main():
@@ -18,7 +19,10 @@ def main():
     parser.add_argument("--compiler", default="cairo-compile")
     parser.add_argument("--checked-envelope", action="store_true")
     parser.add_argument("--empty-byte-rom", choices=["full", "partial"])
+    parser.add_argument("--lookup-key", action="store_true")
     args = parser.parse_args()
+    if args.lookup_key and args.case != "state":
+        parser.error("--lookup-key requires the state program")
     if args.empty_byte_rom and args.case != "state":
         parser.error("--empty-byte-rom requires the state program")
     if args.checked_envelope and args.case != "transactions":
@@ -60,6 +64,8 @@ def main():
     (out / "pstc").mkdir()
     (out / "pstc/node_hash.cairo").write_text(node.replace(
         signature, signature + "\n    if (size == 32) {\n" + direct + "\n        return ();\n    }"))
+    if args.lookup_key:
+        lookup.adapt(out, args.bindings.resolve(), product, repo / "protocol/cairo/starknet-os-program/src/cairo")
     source = product / "main.cairo" if args.case == "state" else here.parent / "pq_state/source_identity.cairo"
     declaration, body = source.read_text().split("\n", 1)
     if declaration != "%builtins output range_check bitwise keccak":

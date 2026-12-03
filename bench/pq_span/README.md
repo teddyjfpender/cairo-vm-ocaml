@@ -38,3 +38,5 @@ This branch copies checked byte cells from a bounded segment into the digest buf
 Across 31 alternating pairs with both VMs built in the release profile, the large source identity ran 1.20× faster in both suites relative to commit 40aedd4. Declaration state execution improved 1.17× in each suite. The frozen transfer ratios were 1.005× for BLAKE2s and 1.012× for BLAKE3. Guest counts and output bytes were identical on all six comparisons. The [VM timings in seconds](scan-timings.json) include input loading and secure finalization. To repeat, pass the same span program for both program arguments of compare.py and add `--experimental-vm "$updated_vm" --pairs 31`.
 
 The [empty-node table experiment](empty/README.md) compares full and partial fixed-suite program data, including exhaustive checks and cold-loading costs.
+
+The [checked trie lookup experiment](lookup_checks/README.md) measures a constrained candidate key and verifies full identity checks, absence and source admission.
