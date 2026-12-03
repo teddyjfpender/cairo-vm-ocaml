@@ -1224,6 +1224,19 @@ value cvm_zalloc(value vn) {
   return caml_ba_alloc_dims(CAML_BA_CAML_INT | CAML_BA_C_LAYOUT | CAML_BA_MANAGED, 1, p, n);
 }
 
+/* Construct fresh Cairo memory. Each unsigned host byte has exactly one
+   small-felt encoding. The buffer is private until the caller registers it. */
+CAMLprim value cvm_byte_cells(value source) {
+  CAMLparam1(source);
+  CAMLlocal1(segment);
+  mlsize_t count = caml_string_length(source);
+  segment = cvm_zalloc(Val_long(count));
+  intnat *cells = Caml_ba_data_val(segment);
+  const unsigned char *bytes = (const unsigned char *)String_val(source);
+  for (mlsize_t i = 0; i < count; ++i) cells[i] = ((intnat)bytes[i] << 2) | 1;
+  CAMLreturn(segment);
+}
+
 /* ---------- binary trace / memory writers (cairo-vm format) ----------
 
    Each artifact is produced by a background job: the caller opens the file

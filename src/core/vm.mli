@@ -66,6 +66,10 @@ val watched_range : vm -> Felt.t -> int -> bool
 val add_segment : vm -> int
 (** Append a real segment and return its index. *)
 
+val add_byte_segment : vm -> string -> int
+(** Allocate a fresh ordinary segment after program and execution memory have been initialized.
+    Each input byte becomes one canonical Cairo felt. The result has ordinary write-once semantics. *)
+
 val add_temp_segment : vm -> int
 (** Append a temporary segment and return its (negative) index. *)
 

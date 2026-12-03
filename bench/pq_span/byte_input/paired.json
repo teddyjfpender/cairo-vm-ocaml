@@ -1,0 +1,4914 @@
+{
+  "blake2s-source-input": {
+    "median_paired_ratios": {
+      "vm_seconds": 1.9751937984496124,
+      "cold_seconds": 1.1392851021648631,
+      "steps": 1.0
+    },
+    "runs": {
+      "software": [
+        {
+          "vm_seconds": 0.001607,
+          "cold_seconds": 0.0163395,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.001202,
+          "cold_seconds": 0.005043625,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.001192,
+          "cold_seconds": 0.005280834000000001,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.001205,
+          "cold_seconds": 0.005250375000000001,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.001225,
+          "cold_seconds": 0.005717750000000001,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.001221,
+          "cold_seconds": 0.005228333,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.001205,
+          "cold_seconds": 0.005149667,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.00122,
+          "cold_seconds": 0.005009,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.001205,
+          "cold_seconds": 0.005168375,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.001215,
+          "cold_seconds": 0.005230625,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.001238,
+          "cold_seconds": 0.005055209000000001,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.001212,
+          "cold_seconds": 0.005071542,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.001225,
+          "cold_seconds": 0.00491225,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.00122,
+          "cold_seconds": 0.005712083000000001,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.001215,
+          "cold_seconds": 0.005819042,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.001274,
+          "cold_seconds": 0.005952958,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.001186,
+          "cold_seconds": 0.005458167000000001,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.001207,
+          "cold_seconds": 0.005158209,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.001223,
+          "cold_seconds": 0.005419917000000001,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.001253,
+          "cold_seconds": 0.005579042,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.001269,
+          "cold_seconds": 0.0055914580000000005,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        }
+      ],
+      "experimental": [
+        {
+          "vm_seconds": 0.000645,
+          "cold_seconds": 0.27891525,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000622,
+          "cold_seconds": 0.0046192920000000005,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000617,
+          "cold_seconds": 0.00461775,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000561,
+          "cold_seconds": 0.004530084,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000636,
+          "cold_seconds": 0.005100958,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000624,
+          "cold_seconds": 0.004775000000000001,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000603,
+          "cold_seconds": 0.004772125,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.0006,
+          "cold_seconds": 0.004675,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.00064,
+          "cold_seconds": 0.004533083,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000609,
+          "cold_seconds": 0.004534041,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000624,
+          "cold_seconds": 0.00449275,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000628,
+          "cold_seconds": 0.004296625,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000638,
+          "cold_seconds": 0.004677958,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000613,
+          "cold_seconds": 0.0049362500000000005,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000638,
+          "cold_seconds": 0.0052488330000000005,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000645,
+          "cold_seconds": 0.0053716250000000005,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000594,
+          "cold_seconds": 0.004646041,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000622,
+          "cold_seconds": 0.004527584,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000647,
+          "cold_seconds": 0.004573917,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000628,
+          "cold_seconds": 0.004827375,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000606,
+          "cold_seconds": 0.004684959000000001,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        }
+      ]
+    }
+  },
+  "blake2s-source-stack": {
+    "median_paired_ratios": {
+      "vm_seconds": 17.580286168521464,
+      "cold_seconds": 4.251592474489928,
+      "steps": 7918.494382022472
+    },
+    "runs": {
+      "software": [
+        {
+          "vm_seconds": 0.01076,
+          "cold_seconds": 0.028343917000000003,
+          "steps": 1409492,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.010741,
+          "cold_seconds": 0.020725333000000002,
+          "steps": 1409492,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.011058,
+          "cold_seconds": 0.021606583000000002,
+          "steps": 1409492,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.010778,
+          "cold_seconds": 0.021568833000000003,
+          "steps": 1409492,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.01069,
+          "cold_seconds": 0.020713459,
+          "steps": 1409492,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.011016,
+          "cold_seconds": 0.021058959000000002,
+          "steps": 1409492,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.011055,
+          "cold_seconds": 0.021488292000000003,
+          "steps": 1409492,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.010855,
+          "cold_seconds": 0.020734083,
+          "steps": 1409492,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.011078,
+          "cold_seconds": 0.021510041,
+          "steps": 1409492,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.011213,
+          "cold_seconds": 0.021318208,
+          "steps": 1409492,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.01106,
+          "cold_seconds": 0.020876167,
+          "steps": 1409492,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.011042,
+          "cold_seconds": 0.0209795,
+          "steps": 1409492,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.01091,
+          "cold_seconds": 0.021287375,
+          "steps": 1409492,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.010604,
+          "cold_seconds": 0.020696250000000003,
+          "steps": 1409492,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.011005,
+          "cold_seconds": 0.021279667000000002,
+          "steps": 1409492,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.010827,
+          "cold_seconds": 0.020961666,
+          "steps": 1409492,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.010745,
+          "cold_seconds": 0.020783000000000003,
+          "steps": 1409492,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.010797,
+          "cold_seconds": 0.021395875,
+          "steps": 1409492,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.010778,
+          "cold_seconds": 0.021040416000000003,
+          "steps": 1409492,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.010754,
+          "cold_seconds": 0.020361584000000002,
+          "steps": 1409492,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.010519,
+          "cold_seconds": 0.020574166,
+          "steps": 1409492,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        }
+      ],
+      "experimental": [
+        {
+          "vm_seconds": 0.000576,
+          "cold_seconds": 0.004960625000000001,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000613,
+          "cold_seconds": 0.005118417,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000629,
+          "cold_seconds": 0.0051945,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000624,
+          "cold_seconds": 0.005343958,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000602,
+          "cold_seconds": 0.005081209000000001,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000615,
+          "cold_seconds": 0.004795917,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000613,
+          "cold_seconds": 0.005019875,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000628,
+          "cold_seconds": 0.0047975000000000005,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000622,
+          "cold_seconds": 0.005003208,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000615,
+          "cold_seconds": 0.004583458,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000607,
+          "cold_seconds": 0.004965917,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000612,
+          "cold_seconds": 0.004682667000000001,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.00061,
+          "cold_seconds": 0.005086125,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000611,
+          "cold_seconds": 0.0050415830000000005,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000664,
+          "cold_seconds": 0.00514225,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000646,
+          "cold_seconds": 0.005059292,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000678,
+          "cold_seconds": 0.0051360830000000005,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.00062,
+          "cold_seconds": 0.0049223750000000005,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000608,
+          "cold_seconds": 0.004852958,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000635,
+          "cold_seconds": 0.004543875,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.00062,
+          "cold_seconds": 0.004839167,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        }
+      ]
+    }
+  },
+  "blake2s-declare-input": {
+    "median_paired_ratios": {
+      "vm_seconds": 1.2955169258920403,
+      "cold_seconds": 1.0865608411553114,
+      "steps": 1.0
+    },
+    "runs": {
+      "software": [
+        {
+          "vm_seconds": 0.006233,
+          "cold_seconds": 0.031537875,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.005558,
+          "cold_seconds": 0.018730458000000002,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.006984,
+          "cold_seconds": 0.020461625,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.006437,
+          "cold_seconds": 0.020364083,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.006828,
+          "cold_seconds": 0.021660750000000003,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.005649,
+          "cold_seconds": 0.019110875000000003,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.005758,
+          "cold_seconds": 0.019287834,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.005779,
+          "cold_seconds": 0.019270167,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.005901,
+          "cold_seconds": 0.019539208000000002,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.005946,
+          "cold_seconds": 0.019575958,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.005974,
+          "cold_seconds": 0.019537416000000002,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.005742,
+          "cold_seconds": 0.019260167,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.005635,
+          "cold_seconds": 0.018829542,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.005696,
+          "cold_seconds": 0.018900042000000002,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.005649,
+          "cold_seconds": 0.018657208,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.005735,
+          "cold_seconds": 0.018672125,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.005717,
+          "cold_seconds": 0.018639833,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.00594,
+          "cold_seconds": 0.019143708000000002,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.005749,
+          "cold_seconds": 0.018818458,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.005664,
+          "cold_seconds": 0.018262041,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.005626,
+          "cold_seconds": 0.018167916000000003,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        }
+      ],
+      "experimental": [
+        {
+          "vm_seconds": 0.004397,
+          "cold_seconds": 0.018256833,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.004659,
+          "cold_seconds": 0.019352709000000003,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.004467,
+          "cold_seconds": 0.018081167000000002,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.004395,
+          "cold_seconds": 0.017624166,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.004707,
+          "cold_seconds": 0.018522084,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.004805,
+          "cold_seconds": 0.019020583,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.005306,
+          "cold_seconds": 0.019232541000000002,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.004518,
+          "cold_seconds": 0.018856042,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.004545,
+          "cold_seconds": 0.018292333,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.004372,
+          "cold_seconds": 0.017936708000000003,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.004511,
+          "cold_seconds": 0.017326750000000002,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.004528,
+          "cold_seconds": 0.017512208,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.004693,
+          "cold_seconds": 0.018242375,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.004554,
+          "cold_seconds": 0.017332917,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.004521,
+          "cold_seconds": 0.017759291,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.004524,
+          "cold_seconds": 0.017579333000000003,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.004307,
+          "cold_seconds": 0.017073125,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.004371,
+          "cold_seconds": 0.017618625000000002,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.004358,
+          "cold_seconds": 0.017011292,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.004372,
+          "cold_seconds": 0.016929833000000002,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.004388,
+          "cold_seconds": 0.018742958,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        }
+      ]
+    }
+  },
+  "blake2s-declare-stack": {
+    "median_paired_ratios": {
+      "vm_seconds": 8.547882136279926,
+      "cold_seconds": 2.9671397147520047,
+      "steps": 23.986420228809845
+    },
+    "runs": {
+      "software": [
+        {
+          "vm_seconds": 0.036525,
+          "cold_seconds": 0.06153725,
+          "steps": 5415582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.037448,
+          "cold_seconds": 0.051049250000000004,
+          "steps": 5415582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.038009,
+          "cold_seconds": 0.052269875,
+          "steps": 5415582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.036055,
+          "cold_seconds": 0.049531208,
+          "steps": 5415582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.036939,
+          "cold_seconds": 0.050665333,
+          "steps": 5415582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.036113,
+          "cold_seconds": 0.049801709000000006,
+          "steps": 5415582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.037258,
+          "cold_seconds": 0.050772541000000004,
+          "steps": 5415582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.038003,
+          "cold_seconds": 0.051838167000000004,
+          "steps": 5415582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.037748,
+          "cold_seconds": 0.051442,
+          "steps": 5415582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.037548,
+          "cold_seconds": 0.05176975,
+          "steps": 5415582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.038712,
+          "cold_seconds": 0.054753291,
+          "steps": 5415582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.03946,
+          "cold_seconds": 0.053986542000000005,
+          "steps": 5415582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.037659,
+          "cold_seconds": 0.051202542000000004,
+          "steps": 5415582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.037651,
+          "cold_seconds": 0.051640416,
+          "steps": 5415582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.037753,
+          "cold_seconds": 0.051632208000000006,
+          "steps": 5415582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.037132,
+          "cold_seconds": 0.051489833000000006,
+          "steps": 5415582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.038493,
+          "cold_seconds": 0.052652875,
+          "steps": 5415582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.037347,
+          "cold_seconds": 0.051377292000000005,
+          "steps": 5415582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.038168,
+          "cold_seconds": 0.0518735,
+          "steps": 5415582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.038357,
+          "cold_seconds": 0.05231,
+          "steps": 5415582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.037038,
+          "cold_seconds": 0.050900333000000006,
+          "steps": 5415582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        }
+      ],
+      "experimental": [
+        {
+          "vm_seconds": 0.004354,
+          "cold_seconds": 0.017240375000000002,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.004446,
+          "cold_seconds": 0.017349625,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.004394,
+          "cold_seconds": 0.01761625,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.004393,
+          "cold_seconds": 0.016930917,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.004382,
+          "cold_seconds": 0.017272625,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.004305,
+          "cold_seconds": 0.016854792,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.004442,
+          "cold_seconds": 0.017531042,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.004277,
+          "cold_seconds": 0.017246208000000002,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.004482,
+          "cold_seconds": 0.017287209,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.004293,
+          "cold_seconds": 0.017122583,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.004362,
+          "cold_seconds": 0.017773875,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.004473,
+          "cold_seconds": 0.017186458,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.004428,
+          "cold_seconds": 0.017356125,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.004395,
+          "cold_seconds": 0.0171075,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.004347,
+          "cold_seconds": 0.017333834,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.004344,
+          "cold_seconds": 0.016890500000000003,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.004349,
+          "cold_seconds": 0.017053958,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.004381,
+          "cold_seconds": 0.018040875,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.004427,
+          "cold_seconds": 0.017522875,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.00445,
+          "cold_seconds": 0.017870542,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        },
+        {
+          "vm_seconds": 0.004413,
+          "cold_seconds": 0.017457584,
+          "steps": 225777,
+          "spans": 67,
+          "bytes_hashed_in_spans": 849119
+        }
+      ]
+    }
+  },
+  "blake2s-tx-input": {
+    "median_paired_ratios": {
+      "vm_seconds": 1.0797546012269938,
+      "cold_seconds": 1.047228972224371,
+      "steps": 1.0
+    },
+    "runs": {
+      "software": [
+        {
+          "vm_seconds": 0.008287,
+          "cold_seconds": 0.016894208,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.008606,
+          "cold_seconds": 0.014635458,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.008265,
+          "cold_seconds": 0.014133708,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.008357,
+          "cold_seconds": 0.014281208,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.008359,
+          "cold_seconds": 0.01433825,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.008272,
+          "cold_seconds": 0.014266417000000002,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.008388,
+          "cold_seconds": 0.014302875000000001,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.00832,
+          "cold_seconds": 0.014606916000000001,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.008584,
+          "cold_seconds": 0.014526458,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.008687,
+          "cold_seconds": 0.014827000000000002,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.008379,
+          "cold_seconds": 0.014422333,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.008293,
+          "cold_seconds": 0.014441417000000002,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.008213,
+          "cold_seconds": 0.014462042000000001,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.008362,
+          "cold_seconds": 0.014737709000000002,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.008476,
+          "cold_seconds": 0.014459542,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.008349,
+          "cold_seconds": 0.014875125000000001,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.00821,
+          "cold_seconds": 0.014284333000000001,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.008311,
+          "cold_seconds": 0.014278375000000001,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.008361,
+          "cold_seconds": 0.014435584000000001,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.008403,
+          "cold_seconds": 0.014363417000000002,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.008386,
+          "cold_seconds": 0.014450667,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        }
+      ],
+      "experimental": [
+        {
+          "vm_seconds": 0.007823,
+          "cold_seconds": 0.013919542,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007693,
+          "cold_seconds": 0.013653417000000001,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.00758,
+          "cold_seconds": 0.013496292,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007875,
+          "cold_seconds": 0.013898041000000002,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007662,
+          "cold_seconds": 0.013727416000000001,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007661,
+          "cold_seconds": 0.013595666000000001,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007632,
+          "cold_seconds": 0.013677292,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007777,
+          "cold_seconds": 0.0161015,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007692,
+          "cold_seconds": 0.013796208,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007576,
+          "cold_seconds": 0.013525417000000001,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.00789,
+          "cold_seconds": 0.013967833,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007744,
+          "cold_seconds": 0.013720250000000002,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007925,
+          "cold_seconds": 0.014617584000000001,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007689,
+          "cold_seconds": 0.013843667,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007547,
+          "cold_seconds": 0.013423250000000001,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.008075,
+          "cold_seconds": 0.014390791000000002,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007666,
+          "cold_seconds": 0.014004375000000001,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007951,
+          "cold_seconds": 0.013949334,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007536,
+          "cold_seconds": 0.013570500000000001,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007734,
+          "cold_seconds": 0.013617,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007786,
+          "cold_seconds": 0.013864583000000002,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        }
+      ]
+    }
+  },
+  "blake2s-tx-stack": {
+    "median_paired_ratios": {
+      "vm_seconds": 4.24791340636411,
+      "cold_seconds": 3.136422716360471,
+      "steps": 5.464817691860709
+    },
+    "runs": {
+      "software": [
+        {
+          "vm_seconds": 0.032401,
+          "cold_seconds": 0.051792958,
+          "steps": 4034582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.03296,
+          "cold_seconds": 0.043313625,
+          "steps": 4034582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.03263,
+          "cold_seconds": 0.043091208000000006,
+          "steps": 4034582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.03211,
+          "cold_seconds": 0.042298875,
+          "steps": 4034582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.031973,
+          "cold_seconds": 0.042259916,
+          "steps": 4034582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.0328,
+          "cold_seconds": 0.043604292,
+          "steps": 4034582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.032383,
+          "cold_seconds": 0.043085875,
+          "steps": 4034582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.032267,
+          "cold_seconds": 0.042339875000000006,
+          "steps": 4034582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.032666,
+          "cold_seconds": 0.043536417,
+          "steps": 4034582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.032411,
+          "cold_seconds": 0.042507375,
+          "steps": 4034582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.032368,
+          "cold_seconds": 0.043189542000000004,
+          "steps": 4034582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.032323,
+          "cold_seconds": 0.042678333000000006,
+          "steps": 4034582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.032623,
+          "cold_seconds": 0.043271375,
+          "steps": 4034582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.032501,
+          "cold_seconds": 0.04294725,
+          "steps": 4034582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.032573,
+          "cold_seconds": 0.0437265,
+          "steps": 4034582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.032665,
+          "cold_seconds": 0.043503584000000005,
+          "steps": 4034582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.032437,
+          "cold_seconds": 0.043628792,
+          "steps": 4034582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.03197,
+          "cold_seconds": 0.042622,
+          "steps": 4034582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.032509,
+          "cold_seconds": 0.043226208,
+          "steps": 4034582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.032609,
+          "cold_seconds": 0.043415416000000005,
+          "steps": 4034582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.033101,
+          "cold_seconds": 0.043731375,
+          "steps": 4034582,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        }
+      ],
+      "experimental": [
+        {
+          "vm_seconds": 0.007577,
+          "cold_seconds": 0.014386416,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007678,
+          "cold_seconds": 0.014023958000000001,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007569,
+          "cold_seconds": 0.013643459,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007704,
+          "cold_seconds": 0.013685375000000001,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007535,
+          "cold_seconds": 0.013704834,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007772,
+          "cold_seconds": 0.014001958,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007549,
+          "cold_seconds": 0.013664250000000001,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.00758,
+          "cold_seconds": 0.013499416,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007739,
+          "cold_seconds": 0.013956458000000001,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007643,
+          "cold_seconds": 0.013202375,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007494,
+          "cold_seconds": 0.013466666,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007516,
+          "cold_seconds": 0.013603084000000001,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007648,
+          "cold_seconds": 0.013539792,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007768,
+          "cold_seconds": 0.013726,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007668,
+          "cold_seconds": 0.013933917,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007711,
+          "cold_seconds": 0.013757792000000001,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.00775,
+          "cold_seconds": 0.014389292000000001,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.00777,
+          "cold_seconds": 0.013790833,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007526,
+          "cold_seconds": 0.014612583,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007755,
+          "cold_seconds": 0.014411667000000001,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007525,
+          "cold_seconds": 0.013519458000000002,
+          "steps": 738283,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        }
+      ]
+    }
+  },
+  "blake2s-transfer-input": {
+    "median_paired_ratios": {
+      "vm_seconds": 1.0038486209108402,
+      "cold_seconds": 0.9899110431687362,
+      "steps": 1.0
+    },
+    "runs": {
+      "software": [
+        {
+          "vm_seconds": 0.00319,
+          "cold_seconds": 0.015467958,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003189,
+          "cold_seconds": 0.015309958,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003106,
+          "cold_seconds": 0.015320042,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003176,
+          "cold_seconds": 0.015359917,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003131,
+          "cold_seconds": 0.015364167000000001,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003278,
+          "cold_seconds": 0.015719833000000002,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003196,
+          "cold_seconds": 0.015935375,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003167,
+          "cold_seconds": 0.015269417,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003135,
+          "cold_seconds": 0.015273084000000001,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.00313,
+          "cold_seconds": 0.015394291000000001,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003143,
+          "cold_seconds": 0.015220500000000001,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003201,
+          "cold_seconds": 0.015179042,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003157,
+          "cold_seconds": 0.015077541000000002,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003434,
+          "cold_seconds": 0.01739475,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.006111,
+          "cold_seconds": 0.021569416,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003329,
+          "cold_seconds": 0.017923083000000003,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003307,
+          "cold_seconds": 0.016685125000000002,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003258,
+          "cold_seconds": 0.016253708000000002,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.00334,
+          "cold_seconds": 0.016799,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003353,
+          "cold_seconds": 0.018065125,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003418,
+          "cold_seconds": 0.016736375,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        }
+      ],
+      "experimental": [
+        {
+          "vm_seconds": 0.003221,
+          "cold_seconds": 0.015459875000000001,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003219,
+          "cold_seconds": 0.0159035,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003107,
+          "cold_seconds": 0.015442958000000001,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003161,
+          "cold_seconds": 0.015646708000000002,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.00339,
+          "cold_seconds": 0.01595925,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003294,
+          "cold_seconds": 0.016130333,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.00317,
+          "cold_seconds": 0.015611667000000001,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003152,
+          "cold_seconds": 0.015471666,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003145,
+          "cold_seconds": 0.015240041000000001,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003118,
+          "cold_seconds": 0.015084,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003154,
+          "cold_seconds": 0.015436291000000001,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003151,
+          "cold_seconds": 0.015413292,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003143,
+          "cold_seconds": 0.015231208000000001,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003179,
+          "cold_seconds": 0.015907167,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003915,
+          "cold_seconds": 0.019708583000000002,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003379,
+          "cold_seconds": 0.018556125,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003531,
+          "cold_seconds": 0.016920125,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003309,
+          "cold_seconds": 0.017281750000000002,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003243,
+          "cold_seconds": 0.0164715,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003188,
+          "cold_seconds": 0.016960375,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003276,
+          "cold_seconds": 0.016882375,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        }
+      ]
+    }
+  },
+  "blake2s-transfer-stack": {
+    "median_paired_ratios": {
+      "vm_seconds": 1.3214059531348954,
+      "cold_seconds": 1.0796037701802128,
+      "steps": 1.4081500196451928
+    },
+    "runs": {
+      "software": [
+        {
+          "vm_seconds": 0.004327,
+          "cold_seconds": 0.017954417,
+          "steps": 566265,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.004401,
+          "cold_seconds": 0.017286042,
+          "steps": 566265,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.004308,
+          "cold_seconds": 0.017146292,
+          "steps": 566265,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.004306,
+          "cold_seconds": 0.016747208,
+          "steps": 566265,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.004312,
+          "cold_seconds": 0.016669833000000002,
+          "steps": 566265,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.004208,
+          "cold_seconds": 0.016481916000000003,
+          "steps": 566265,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.004195,
+          "cold_seconds": 0.016202,
+          "steps": 566265,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.004111,
+          "cold_seconds": 0.016539708,
+          "steps": 566265,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.004165,
+          "cold_seconds": 0.016274,
+          "steps": 566265,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.00453,
+          "cold_seconds": 0.017376542000000002,
+          "steps": 566265,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.004541,
+          "cold_seconds": 0.017532625,
+          "steps": 566265,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.004241,
+          "cold_seconds": 0.017827000000000003,
+          "steps": 566265,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.004391,
+          "cold_seconds": 0.018001792000000003,
+          "steps": 566265,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.004432,
+          "cold_seconds": 0.017096958000000002,
+          "steps": 566265,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.004302,
+          "cold_seconds": 0.016966500000000002,
+          "steps": 566265,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.004212,
+          "cold_seconds": 0.01668975,
+          "steps": 566265,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.004147,
+          "cold_seconds": 0.016647209,
+          "steps": 566265,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.004171,
+          "cold_seconds": 0.016395083,
+          "steps": 566265,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.004189,
+          "cold_seconds": 0.016764042,
+          "steps": 566265,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.004173,
+          "cold_seconds": 0.016809875000000002,
+          "steps": 566265,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.004162,
+          "cold_seconds": 0.016547666000000003,
+          "steps": 566265,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        }
+      ],
+      "experimental": [
+        {
+          "vm_seconds": 0.003217,
+          "cold_seconds": 0.016177375,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003338,
+          "cold_seconds": 0.016628917,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003276,
+          "cold_seconds": 0.015616875,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003367,
+          "cold_seconds": 0.01572025,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003212,
+          "cold_seconds": 0.015354375000000002,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003208,
+          "cold_seconds": 0.015502709000000002,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003195,
+          "cold_seconds": 0.015565791,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003147,
+          "cold_seconds": 0.014964917000000001,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003104,
+          "cold_seconds": 0.015279209,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003435,
+          "cold_seconds": 0.015890500000000002,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003127,
+          "cold_seconds": 0.016172792000000002,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003136,
+          "cold_seconds": 0.016513166000000003,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003203,
+          "cold_seconds": 0.016055416,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003228,
+          "cold_seconds": 0.015827333000000002,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.00317,
+          "cold_seconds": 0.016287792000000002,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003248,
+          "cold_seconds": 0.015929625,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003157,
+          "cold_seconds": 0.015495792000000001,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003182,
+          "cold_seconds": 0.015498458000000001,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003112,
+          "cold_seconds": 0.015527958000000001,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003158,
+          "cold_seconds": 0.015514000000000002,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003119,
+          "cold_seconds": 0.015262958000000002,
+          "steps": 402134,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        }
+      ]
+    }
+  },
+  "blake3-source-input": {
+    "median_paired_ratios": {
+      "vm_seconds": 2.0755064456721914,
+      "cold_seconds": 1.1575088935730242,
+      "steps": 1.0
+    },
+    "runs": {
+      "software": [
+        {
+          "vm_seconds": 0.001069,
+          "cold_seconds": 0.007300167000000001,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.00111,
+          "cold_seconds": 0.004465583,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.001089,
+          "cold_seconds": 0.004399292,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.001106,
+          "cold_seconds": 0.004530625,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.001122,
+          "cold_seconds": 0.004476417,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.001115,
+          "cold_seconds": 0.004512875,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.001108,
+          "cold_seconds": 0.0043151660000000005,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.001107,
+          "cold_seconds": 0.004393500000000001,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.001128,
+          "cold_seconds": 0.0044427500000000005,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.001115,
+          "cold_seconds": 0.004401291,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.001117,
+          "cold_seconds": 0.004317958,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.00109,
+          "cold_seconds": 0.004230417,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.001141,
+          "cold_seconds": 0.0043695,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.00112,
+          "cold_seconds": 0.004365208000000001,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.001117,
+          "cold_seconds": 0.004400709,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.001074,
+          "cold_seconds": 0.005164958000000001,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.001108,
+          "cold_seconds": 0.0044110420000000004,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.00111,
+          "cold_seconds": 0.004529334,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.001143,
+          "cold_seconds": 0.004796667,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.00111,
+          "cold_seconds": 0.004362167,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.001127,
+          "cold_seconds": 0.004396542000000001,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        }
+      ],
+      "experimental": [
+        {
+          "vm_seconds": 0.000505,
+          "cold_seconds": 0.004015167,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000523,
+          "cold_seconds": 0.0038147920000000004,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000532,
+          "cold_seconds": 0.003861208,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000536,
+          "cold_seconds": 0.003825625,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000549,
+          "cold_seconds": 0.003820541,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000537,
+          "cold_seconds": 0.0038207920000000004,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000556,
+          "cold_seconds": 0.003874333,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000533,
+          "cold_seconds": 0.003849083,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000535,
+          "cold_seconds": 0.0038515000000000003,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000542,
+          "cold_seconds": 0.003787667,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000534,
+          "cold_seconds": 0.0038320420000000003,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000553,
+          "cold_seconds": 0.0038427080000000002,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000534,
+          "cold_seconds": 0.003774917,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000507,
+          "cold_seconds": 0.003860791,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000539,
+          "cold_seconds": 0.003989833,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000535,
+          "cold_seconds": 0.003817125,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.00054,
+          "cold_seconds": 0.0038861670000000003,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000534,
+          "cold_seconds": 0.003865916,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000558,
+          "cold_seconds": 0.004002542,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000532,
+          "cold_seconds": 0.003834,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000543,
+          "cold_seconds": 0.0037816660000000004,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        }
+      ]
+    }
+  },
+  "blake3-source-stack": {
+    "median_paired_ratios": {
+      "vm_seconds": 119.09694793536804,
+      "cold_seconds": 18.099547511312217,
+      "steps": 32424.134831460673
+    },
+    "runs": {
+      "software": [
+        {
+          "vm_seconds": 0.066746,
+          "cold_seconds": 0.078455042,
+          "steps": 5771496,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.067978,
+          "cold_seconds": 0.079488416,
+          "steps": 5771496,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.066485,
+          "cold_seconds": 0.077845333,
+          "steps": 5771496,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.067279,
+          "cold_seconds": 0.07832625,
+          "steps": 5771496,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.065968,
+          "cold_seconds": 0.077234542,
+          "steps": 5771496,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.06583,
+          "cold_seconds": 0.07680487500000001,
+          "steps": 5771496,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.065486,
+          "cold_seconds": 0.077047959,
+          "steps": 5771496,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.065273,
+          "cold_seconds": 0.076078292,
+          "steps": 5771496,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.065434,
+          "cold_seconds": 0.077908,
+          "steps": 5771496,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.06545,
+          "cold_seconds": 0.07636495800000001,
+          "steps": 5771496,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.06584,
+          "cold_seconds": 0.07713958300000001,
+          "steps": 5771496,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.064676,
+          "cold_seconds": 0.076364791,
+          "steps": 5771496,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.065753,
+          "cold_seconds": 0.07722416700000001,
+          "steps": 5771496,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.065614,
+          "cold_seconds": 0.076371375,
+          "steps": 5771496,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.066337,
+          "cold_seconds": 0.078154375,
+          "steps": 5771496,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.066127,
+          "cold_seconds": 0.077348125,
+          "steps": 5771496,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.066515,
+          "cold_seconds": 0.07828775,
+          "steps": 5771496,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.066441,
+          "cold_seconds": 0.07777458300000001,
+          "steps": 5771496,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.066575,
+          "cold_seconds": 0.078442709,
+          "steps": 5771496,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.066756,
+          "cold_seconds": 0.078681,
+          "steps": 5771496,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.065723,
+          "cold_seconds": 0.07733566700000001,
+          "steps": 5771496,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        }
+      ],
+      "experimental": [
+        {
+          "vm_seconds": 0.000543,
+          "cold_seconds": 0.004533875000000001,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000536,
+          "cold_seconds": 0.005332709000000001,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000535,
+          "cold_seconds": 0.004382833,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000527,
+          "cold_seconds": 0.003932875000000001,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000563,
+          "cold_seconds": 0.004471,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000532,
+          "cold_seconds": 0.003933291,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000538,
+          "cold_seconds": 0.004042083,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000562,
+          "cold_seconds": 0.0038590000000000005,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000521,
+          "cold_seconds": 0.0043044170000000005,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000559,
+          "cold_seconds": 0.003834,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000539,
+          "cold_seconds": 0.004289,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.00051,
+          "cold_seconds": 0.0039009170000000003,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000527,
+          "cold_seconds": 0.004290250000000001,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000564,
+          "cold_seconds": 0.0038394580000000005,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000557,
+          "cold_seconds": 0.004604625,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000559,
+          "cold_seconds": 0.003975625,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000562,
+          "cold_seconds": 0.004648333,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000579,
+          "cold_seconds": 0.004035625,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000568,
+          "cold_seconds": 0.0045389160000000005,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000565,
+          "cold_seconds": 0.004144125,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        },
+        {
+          "vm_seconds": 0.000559,
+          "cold_seconds": 0.004814833,
+          "steps": 178,
+          "spans": 1,
+          "bytes_hashed_in_spans": 185479
+        }
+      ]
+    }
+  },
+  "blake3-declare-input": {
+    "median_paired_ratios": {
+      "vm_seconds": 1.3079637096774193,
+      "cold_seconds": 1.0737554265043747,
+      "steps": 1.0
+    },
+    "runs": {
+      "software": [
+        {
+          "vm_seconds": 0.005184,
+          "cold_seconds": 0.028881417000000003,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.00518,
+          "cold_seconds": 0.018069,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.00521,
+          "cold_seconds": 0.017485583000000002,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.005163,
+          "cold_seconds": 0.017246708,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.005417,
+          "cold_seconds": 0.01786925,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.00522,
+          "cold_seconds": 0.017372000000000002,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.005192,
+          "cold_seconds": 0.017185584,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.005256,
+          "cold_seconds": 0.017461792,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.00519,
+          "cold_seconds": 0.01726,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.005224,
+          "cold_seconds": 0.017198584,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.005201,
+          "cold_seconds": 0.017243500000000002,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.005155,
+          "cold_seconds": 0.017421583,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.00521,
+          "cold_seconds": 0.017401541,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.005166,
+          "cold_seconds": 0.017255125,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.005195,
+          "cold_seconds": 0.01748775,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.005129,
+          "cold_seconds": 0.017131292,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.005138,
+          "cold_seconds": 0.017188833,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.005271,
+          "cold_seconds": 0.0172865,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.005239,
+          "cold_seconds": 0.017173667,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.005286,
+          "cold_seconds": 0.018956416,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.00519,
+          "cold_seconds": 0.018693500000000002,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        }
+      ],
+      "experimental": [
+        {
+          "vm_seconds": 0.003973,
+          "cold_seconds": 0.016401542,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.003919,
+          "cold_seconds": 0.015938875,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.003963,
+          "cold_seconds": 0.016322708000000002,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.003974,
+          "cold_seconds": 0.016124833,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.004373,
+          "cold_seconds": 0.016945084000000003,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.003976,
+          "cold_seconds": 0.016080375,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.003942,
+          "cold_seconds": 0.01610125,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.003968,
+          "cold_seconds": 0.016046083000000003,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.003968,
+          "cold_seconds": 0.016028292,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.003927,
+          "cold_seconds": 0.015988500000000003,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.003982,
+          "cold_seconds": 0.01623325,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.003941,
+          "cold_seconds": 0.015936250000000002,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.004021,
+          "cold_seconds": 0.016048375,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.003929,
+          "cold_seconds": 0.016078667,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.003974,
+          "cold_seconds": 0.016041417000000002,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.003977,
+          "cold_seconds": 0.015850417000000002,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.003947,
+          "cold_seconds": 0.016325292,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.003981,
+          "cold_seconds": 0.016166833000000002,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.00392,
+          "cold_seconds": 0.016256333,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.004167,
+          "cold_seconds": 0.018236209,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.004039,
+          "cold_seconds": 0.017409458000000003,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        }
+      ]
+    }
+  },
+  "blake3-declare-stack": {
+    "median_paired_ratios": {
+      "vm_seconds": 74.78359908883827,
+      "cold_seconds": 19.224225032134633,
+      "steps": 125.9722883601171
+    },
+    "runs": {
+      "software": [
+        {
+          "vm_seconds": 0.311598,
+          "cold_seconds": 0.33731375,
+          "steps": 25342979,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.302893,
+          "cold_seconds": 0.326523583,
+          "steps": 25342979,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.306464,
+          "cold_seconds": 0.332849917,
+          "steps": 25342979,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.303695,
+          "cold_seconds": 0.330525709,
+          "steps": 25342979,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.30243,
+          "cold_seconds": 0.32708133300000003,
+          "steps": 25342979,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.29562,
+          "cold_seconds": 0.319807709,
+          "steps": 25342979,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.293798,
+          "cold_seconds": 0.316856542,
+          "steps": 25342979,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.295679,
+          "cold_seconds": 0.31796983300000004,
+          "steps": 25342979,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.294201,
+          "cold_seconds": 0.316586625,
+          "steps": 25342979,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.293905,
+          "cold_seconds": 0.31590133400000003,
+          "steps": 25342979,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.310961,
+          "cold_seconds": 0.334558208,
+          "steps": 25342979,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.297655,
+          "cold_seconds": 0.321554,
+          "steps": 25342979,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.307468,
+          "cold_seconds": 0.332852333,
+          "steps": 25342979,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.302487,
+          "cold_seconds": 0.32761970900000004,
+          "steps": 25342979,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.303402,
+          "cold_seconds": 0.326909,
+          "steps": 25342979,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.292108,
+          "cold_seconds": 0.31457108300000003,
+          "steps": 25342979,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.291311,
+          "cold_seconds": 0.31380012500000004,
+          "steps": 25342979,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.29547,
+          "cold_seconds": 0.31750595800000003,
+          "steps": 25342979,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.295101,
+          "cold_seconds": 0.319386583,
+          "steps": 25342979,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.30285,
+          "cold_seconds": 0.32664516600000004,
+          "steps": 25342979,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.295411,
+          "cold_seconds": 0.31910370800000004,
+          "steps": 25342979,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        }
+      ],
+      "experimental": [
+        {
+          "vm_seconds": 0.004021,
+          "cold_seconds": 0.018333083,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.004281,
+          "cold_seconds": 0.018788958,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.004,
+          "cold_seconds": 0.017659292,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.004133,
+          "cold_seconds": 0.0180095,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.003971,
+          "cold_seconds": 0.018287083000000003,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.003876,
+          "cold_seconds": 0.017004291,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.003916,
+          "cold_seconds": 0.016352500000000002,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.003963,
+          "cold_seconds": 0.016462208000000002,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.003908,
+          "cold_seconds": 0.016458083000000002,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.003921,
+          "cold_seconds": 0.016009958,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.004079,
+          "cold_seconds": 0.016750542,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.004041,
+          "cold_seconds": 0.016726500000000002,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.004722,
+          "cold_seconds": 0.021193875,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.004143,
+          "cold_seconds": 0.01981175,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.003879,
+          "cold_seconds": 0.016226292,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.003942,
+          "cold_seconds": 0.016247042,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.003912,
+          "cold_seconds": 0.015926042,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.003951,
+          "cold_seconds": 0.016146042,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.003995,
+          "cold_seconds": 0.017438208,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.004011,
+          "cold_seconds": 0.017252083,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        },
+        {
+          "vm_seconds": 0.003968,
+          "cold_seconds": 0.016244,
+          "steps": 201179,
+          "spans": 63,
+          "bytes_hashed_in_spans": 848355
+        }
+      ]
+    }
+  },
+  "blake3-tx-input": {
+    "median_paired_ratios": {
+      "vm_seconds": 1.0720054757015742,
+      "cold_seconds": 1.0384056957367302,
+      "steps": 1.0
+    },
+    "runs": {
+      "software": [
+        {
+          "vm_seconds": 0.007788,
+          "cold_seconds": 0.016980833,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007933,
+          "cold_seconds": 0.0134205,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007831,
+          "cold_seconds": 0.013226875,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007878,
+          "cold_seconds": 0.013254708,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007806,
+          "cold_seconds": 0.013320708,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007893,
+          "cold_seconds": 0.013320958,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007888,
+          "cold_seconds": 0.013240208000000002,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007938,
+          "cold_seconds": 0.013322500000000001,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007824,
+          "cold_seconds": 0.013161125000000001,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.0083,
+          "cold_seconds": 0.013853083,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007943,
+          "cold_seconds": 0.013191542,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007871,
+          "cold_seconds": 0.013324958000000001,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.00782,
+          "cold_seconds": 0.013248583000000001,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.008054,
+          "cold_seconds": 0.014955208000000001,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.008476,
+          "cold_seconds": 0.015812625,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.008351,
+          "cold_seconds": 0.015455458000000002,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.008294,
+          "cold_seconds": 0.014296250000000002,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007988,
+          "cold_seconds": 0.013716542000000002,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007934,
+          "cold_seconds": 0.014782458,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.008275,
+          "cold_seconds": 0.014362000000000002,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.008051,
+          "cold_seconds": 0.014314541,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        }
+      ],
+      "experimental": [
+        {
+          "vm_seconds": 0.007536,
+          "cold_seconds": 0.013719750000000001,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007458,
+          "cold_seconds": 0.013050042000000001,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007305,
+          "cold_seconds": 0.012863209,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007344,
+          "cold_seconds": 0.012717625000000001,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007327,
+          "cold_seconds": 0.012642750000000001,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007487,
+          "cold_seconds": 0.012924708,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007189,
+          "cold_seconds": 0.012723375,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007232,
+          "cold_seconds": 0.012668542000000001,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007311,
+          "cold_seconds": 0.012739459000000002,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007403,
+          "cold_seconds": 0.013459500000000001,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007385,
+          "cold_seconds": 0.012842917,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007264,
+          "cold_seconds": 0.01266825,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007867,
+          "cold_seconds": 0.015061791000000001,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.008002,
+          "cold_seconds": 0.015303958000000001,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007713,
+          "cold_seconds": 0.014168583,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007936,
+          "cold_seconds": 0.014883834,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007657,
+          "cold_seconds": 0.01510525,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.00765,
+          "cold_seconds": 0.013470458000000001,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007572,
+          "cold_seconds": 0.013445125,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007628,
+          "cold_seconds": 0.013406709000000001,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007322,
+          "cold_seconds": 0.013726375,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        }
+      ]
+    }
+  },
+  "blake3-tx-stack": {
+    "median_paired_ratios": {
+      "vm_seconds": 11.85867265996827,
+      "cold_seconds": 7.4957107670075835,
+      "steps": 11.388322332553594
+    },
+    "runs": {
+      "software": [
+        {
+          "vm_seconds": 0.087907,
+          "cold_seconds": 0.1003825,
+          "steps": 8407782,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.087327,
+          "cold_seconds": 0.099746208,
+          "steps": 8407782,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.088927,
+          "cold_seconds": 0.10121745800000001,
+          "steps": 8407782,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.087574,
+          "cold_seconds": 0.099996,
+          "steps": 8407782,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.087973,
+          "cold_seconds": 0.100734375,
+          "steps": 8407782,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.088296,
+          "cold_seconds": 0.10080504100000001,
+          "steps": 8407782,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.092812,
+          "cold_seconds": 0.1059205,
+          "steps": 8407782,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.089259,
+          "cold_seconds": 0.10197329200000001,
+          "steps": 8407782,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.088526,
+          "cold_seconds": 0.10179425,
+          "steps": 8407782,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.088723,
+          "cold_seconds": 0.101646208,
+          "steps": 8407782,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.089699,
+          "cold_seconds": 0.102666292,
+          "steps": 8407782,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.087817,
+          "cold_seconds": 0.100571875,
+          "steps": 8407782,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.086867,
+          "cold_seconds": 0.099311458,
+          "steps": 8407782,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.088416,
+          "cold_seconds": 0.10064225,
+          "steps": 8407782,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.08745,
+          "cold_seconds": 0.099852833,
+          "steps": 8407782,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.08729,
+          "cold_seconds": 0.099607708,
+          "steps": 8407782,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.088513,
+          "cold_seconds": 0.10084416700000001,
+          "steps": 8407782,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.086862,
+          "cold_seconds": 0.099681459,
+          "steps": 8407782,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.08712,
+          "cold_seconds": 0.10002883400000001,
+          "steps": 8407782,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.090794,
+          "cold_seconds": 0.1030395,
+          "steps": 8407782,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.09207,
+          "cold_seconds": 0.104724541,
+          "steps": 8407782,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        }
+      ],
+      "experimental": [
+        {
+          "vm_seconds": 0.007428,
+          "cold_seconds": 0.013389291000000001,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007358,
+          "cold_seconds": 0.013246875,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007336,
+          "cold_seconds": 0.013182625000000002,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.00726,
+          "cold_seconds": 0.01286425,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007442,
+          "cold_seconds": 0.013776375,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007451,
+          "cold_seconds": 0.013181875000000001,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007528,
+          "cold_seconds": 0.014623750000000001,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007564,
+          "cold_seconds": 0.014365167000000002,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007634,
+          "cold_seconds": 0.013811958000000001,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007574,
+          "cold_seconds": 0.013560583000000001,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007564,
+          "cold_seconds": 0.013921667,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007467,
+          "cold_seconds": 0.013781959000000002,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007319,
+          "cold_seconds": 0.013333833000000002,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007319,
+          "cold_seconds": 0.012896584,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007355,
+          "cold_seconds": 0.01312075,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007504,
+          "cold_seconds": 0.013676334,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007249,
+          "cold_seconds": 0.013290708,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007434,
+          "cold_seconds": 0.013558625000000001,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007403,
+          "cold_seconds": 0.013408375,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007344,
+          "cold_seconds": 0.013512292,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        },
+        {
+          "vm_seconds": 0.007566,
+          "cold_seconds": 0.013347334,
+          "steps": 738281,
+          "spans": 4,
+          "bytes_hashed_in_spans": 185890
+        }
+      ]
+    }
+  },
+  "blake3-transfer-input": {
+    "median_paired_ratios": {
+      "vm_seconds": 1.0009508716323297,
+      "cold_seconds": 0.9952703343666783,
+      "steps": 1.0
+    },
+    "runs": {
+      "software": [
+        {
+          "vm_seconds": 0.003137,
+          "cold_seconds": 0.015751084000000002,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003123,
+          "cold_seconds": 0.015193459000000001,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003158,
+          "cold_seconds": 0.015513250000000001,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003144,
+          "cold_seconds": 0.015659833,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003094,
+          "cold_seconds": 0.015496833000000002,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003115,
+          "cold_seconds": 0.015292416000000001,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003149,
+          "cold_seconds": 0.015027750000000001,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.00319,
+          "cold_seconds": 0.015353333,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003221,
+          "cold_seconds": 0.015674916,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003132,
+          "cold_seconds": 0.015826458,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003135,
+          "cold_seconds": 0.015728708,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003154,
+          "cold_seconds": 0.015302292,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003181,
+          "cold_seconds": 0.016173583000000002,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003151,
+          "cold_seconds": 0.015393417000000001,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.00319,
+          "cold_seconds": 0.015342375,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003172,
+          "cold_seconds": 0.015488125,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003281,
+          "cold_seconds": 0.015471083000000002,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003198,
+          "cold_seconds": 0.015447708000000001,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003167,
+          "cold_seconds": 0.015360166000000001,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003184,
+          "cold_seconds": 0.015514458000000002,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003117,
+          "cold_seconds": 0.015370333000000002,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        }
+      ],
+      "experimental": [
+        {
+          "vm_seconds": 0.003174,
+          "cold_seconds": 0.015657125,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003167,
+          "cold_seconds": 0.016007125,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003155,
+          "cold_seconds": 0.015415583000000002,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.00315,
+          "cold_seconds": 0.01565325,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003189,
+          "cold_seconds": 0.016441208000000002,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003288,
+          "cold_seconds": 0.0156475,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003172,
+          "cold_seconds": 0.01564575,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003144,
+          "cold_seconds": 0.015085500000000002,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003151,
+          "cold_seconds": 0.015800459,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003339,
+          "cold_seconds": 0.015976,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003218,
+          "cold_seconds": 0.015360542000000001,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003201,
+          "cold_seconds": 0.015837333000000002,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003157,
+          "cold_seconds": 0.015413417,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003121,
+          "cold_seconds": 0.015624833000000001,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003079,
+          "cold_seconds": 0.015335792000000001,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003144,
+          "cold_seconds": 0.015290167,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003138,
+          "cold_seconds": 0.015364583000000001,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003147,
+          "cold_seconds": 0.014907625,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003195,
+          "cold_seconds": 0.0157365,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.00314,
+          "cold_seconds": 0.015599000000000002,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003113,
+          "cold_seconds": 0.015443375,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        }
+      ]
+    }
+  },
+  "blake3-transfer-stack": {
+    "median_paired_ratios": {
+      "vm_seconds": 2.9022770398481974,
+      "cold_seconds": 1.4037850314021367,
+      "steps": 2.296661563239417
+    },
+    "runs": {
+      "software": [
+        {
+          "vm_seconds": 0.009153,
+          "cold_seconds": 0.021697458000000003,
+          "steps": 924048,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.009384,
+          "cold_seconds": 0.022617250000000002,
+          "steps": 924048,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.009388,
+          "cold_seconds": 0.022931625,
+          "steps": 924048,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.009148,
+          "cold_seconds": 0.022278792000000002,
+          "steps": 924048,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.009204,
+          "cold_seconds": 0.022016125,
+          "steps": 924048,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.009238,
+          "cold_seconds": 0.022108958,
+          "steps": 924048,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.009153,
+          "cold_seconds": 0.021687542,
+          "steps": 924048,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.009441,
+          "cold_seconds": 0.02270275,
+          "steps": 924048,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.009177,
+          "cold_seconds": 0.021850875000000002,
+          "steps": 924048,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.009151,
+          "cold_seconds": 0.021990000000000003,
+          "steps": 924048,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.009201,
+          "cold_seconds": 0.022438000000000003,
+          "steps": 924048,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.009227,
+          "cold_seconds": 0.021948083,
+          "steps": 924048,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.009265,
+          "cold_seconds": 0.021899917,
+          "steps": 924048,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.009077,
+          "cold_seconds": 0.02148125,
+          "steps": 924048,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.009046,
+          "cold_seconds": 0.021659583000000003,
+          "steps": 924048,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.009319,
+          "cold_seconds": 0.022397167000000003,
+          "steps": 924048,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.010165,
+          "cold_seconds": 0.030922875000000002,
+          "steps": 924048,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.009308,
+          "cold_seconds": 0.022477166,
+          "steps": 924048,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.009424,
+          "cold_seconds": 0.022943584000000003,
+          "steps": 924048,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.009431,
+          "cold_seconds": 0.022443833,
+          "steps": 924048,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        },
+        {
+          "vm_seconds": 0.009271,
+          "cold_seconds": 0.022268041000000002,
+          "steps": 924048,
+          "spans": 0,
+          "bytes_hashed_in_spans": 0
+        }
+      ],
+      "experimental": [
+        {
+          "vm_seconds": 0.003118,
+          "cold_seconds": 0.015807042,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003175,
+          "cold_seconds": 0.015802625,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003186,
+          "cold_seconds": 0.015745250000000002,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003192,
+          "cold_seconds": 0.015831209000000002,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003169,
+          "cold_seconds": 0.015850667000000002,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003209,
+          "cold_seconds": 0.017287458000000002,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003302,
+          "cold_seconds": 0.015868708000000002,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003124,
+          "cold_seconds": 0.016105333,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003162,
+          "cold_seconds": 0.01571925,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003199,
+          "cold_seconds": 0.016640084,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003308,
+          "cold_seconds": 0.015874292,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003165,
+          "cold_seconds": 0.015957791000000002,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003102,
+          "cold_seconds": 0.015387917000000001,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003168,
+          "cold_seconds": 0.016129167,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003123,
+          "cold_seconds": 0.015203917,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003136,
+          "cold_seconds": 0.015477375000000002,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003402,
+          "cold_seconds": 0.021122667,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.00323,
+          "cold_seconds": 0.016067417,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003309,
+          "cold_seconds": 0.016326041,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003167,
+          "cold_seconds": 0.015988084,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        },
+        {
+          "vm_seconds": 0.003245,
+          "cold_seconds": 0.016255458,
+          "steps": 402344,
+          "spans": 131,
+          "bytes_hashed_in_spans": 14690
+        }
+      ]
+    }
+  }
+}

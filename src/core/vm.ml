@@ -111,7 +111,7 @@ let watched_range vm ptr length =
   if length < 0 || off > Bytes.length map - length then fail "Invalid bytecode range";
   Segment.range_marked map off length
 
-let add_segment vm =
+let register_segment vm cells =
   let n = vm.nsegs in
   if n >= Array.length vm.segs then begin
     let grow a d = Array.append a (Array.make (Array.length a) d) in
@@ -120,8 +120,20 @@ let add_segment vm =
     vm.hi <- grow vm.hi 0;
     vm.seg_builtin <- grow vm.seg_builtin None
   end;
-  vm.segs.(n) <- seg_make (if n = 1 then 1 lsl 27 else 16);
+  vm.segs.(n) <- cells;
   vm.nsegs <- n + 1;
+  n
+
+let add_segment vm =
+  register_segment vm (seg_make (if vm.nsegs = 1 then 1 lsl 27 else 16))
+
+external byte_cells : string -> seg = "cvm_byte_cells"
+
+let add_byte_segment vm bytes =
+  if vm.nsegs < 2 then invalid_arg "allocate program and execution segments before hint input";
+  if String.length bytes > Felt.off_mask then invalid_arg "byte input exceeds Cairo address range";
+  let n = register_segment vm (byte_cells bytes) in
+  vm.hi.(n) <- String.length bytes;
   n
 
 (* ---------------- memory ---------------- *)

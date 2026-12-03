@@ -72,12 +72,17 @@ let () =
   let steps = int_of_string Sys.argv.(4) in
   if steps <= 0 then invalid_arg "step limit must be positive";
   let reg, compile_hint = Hints.extend () in
+  let artifacts = Sys.getenv_opt "OXCAIRO_AUDIT_ARTIFACTS" in
+  let scalar_input = Sys.getenv_opt "OXCAIRO_AUDIT_SCALAR_INPUT" = Some "1" in
   let loaded = ref false in
   reg input_hint (fun ctx vm ->
     if !loaded then Errors.fail "PSTC input hint executed twice";
     loaded := true;
-    let seg = Vm.add_segment vm in
-    String.iteri (fun i c -> Vm.write vm seg i (Felt.of_int (Char.code c))) data;
+    let seg = if scalar_input then begin
+      let seg = Vm.add_segment vm in
+      String.iteri (fun i c -> Vm.write vm seg i (Felt.of_int (Char.code c))) data;
+      seg
+    end else Vm.add_byte_segment vm data in
     Hintrt.set_val vm ctx "input" (Felt.reloc seg 0);
     Hintrt.set_val vm ctx "input_size" (Felt.of_int (String.length data)));
   let layout =
@@ -85,7 +90,7 @@ let () =
     else if List.mem "blake2s_bytes" program.builtins then "perseverance_blake2s_bytes"
     else if List.mem "blake3" program.builtins then "perseverance_blake3"
     else "all_cairo" in
-  let config = { Cairo_run.default_config with layout; trace = Option.is_some profile } in
+  let config = { Cairo_run.default_config with layout; trace = Option.is_some profile || Option.is_some artifacts } in
   let r = Runner.initialize ~compile_hint config program in
   let start = Unix.gettimeofday () in
   Cpu.run ~stop:(r.end_seg, 0) ~steps r.vm r.hints;
@@ -93,6 +98,13 @@ let () =
   if not !loaded then failwith "PSTC input was not consumed";
   Finalize.end_run r ~secure:true ~allow_missing:false;
   let elapsed = Unix.gettimeofday () -. start in
+  Option.iter (fun dir ->
+    Artifacts.write_trace r (Filename.concat dir "trace");
+    Artifacts.write_memory r (Filename.concat dir "memory");
+    ignore (Resources.range_accessed r (Felt.reloc 0 0) 1);
+    Out_channel.with_open_bin (Filename.concat dir "resources") (fun oc ->
+      Marshal.to_channel oc (r.vm.steps, Resources.memory_holes r, r.acc.bits, r.acc.count,
+        r.acc.rc_lo, r.acc.rc_hi, r.vm.hi, r.vm.pq_byte_work, r.vm.watched) [])) artifacts;
   let export = if Array.length Sys.argv >= 7 then Some Sys.argv.(6) else None in
   let instances = verify_instances r export in
   let span_export = if Array.length Sys.argv = 8 then Some Sys.argv.(7) else None in
