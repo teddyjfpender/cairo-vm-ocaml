@@ -1,0 +1,547 @@
+{
+  "parent": "c1e8ea0",
+  "suites": {
+    "blake3": {
+      "timing": {
+        "median_paired_ratios": {
+          "vm_seconds": 25.30866532687079,
+          "cold_seconds": 19.189398460897223,
+          "steps": 28.785700413953343
+        },
+        "runs": {
+          "software": [
+            {
+              "vm_seconds": 0.439278,
+              "cold_seconds": 0.469465375,
+              "steps": 32905625,
+              "spans": 0,
+              "bytes_hashed_in_spans": 0
+            },
+            {
+              "vm_seconds": 0.425767,
+              "cold_seconds": 0.449359375,
+              "steps": 32905625,
+              "spans": 0,
+              "bytes_hashed_in_spans": 0
+            },
+            {
+              "vm_seconds": 0.417376,
+              "cold_seconds": 0.439827334,
+              "steps": 32905625,
+              "spans": 0,
+              "bytes_hashed_in_spans": 0
+            },
+            {
+              "vm_seconds": 0.41157,
+              "cold_seconds": 0.43340479200000004,
+              "steps": 32905625,
+              "spans": 0,
+              "bytes_hashed_in_spans": 0
+            },
+            {
+              "vm_seconds": 0.421984,
+              "cold_seconds": 0.44427062500000003,
+              "steps": 32905625,
+              "spans": 0,
+              "bytes_hashed_in_spans": 0
+            },
+            {
+              "vm_seconds": 0.411618,
+              "cold_seconds": 0.433702042,
+              "steps": 32905625,
+              "spans": 0,
+              "bytes_hashed_in_spans": 0
+            },
+            {
+              "vm_seconds": 0.413177,
+              "cold_seconds": 0.43594554100000005,
+              "steps": 32905625,
+              "spans": 0,
+              "bytes_hashed_in_spans": 0
+            },
+            {
+              "vm_seconds": 0.415191,
+              "cold_seconds": 0.438105208,
+              "steps": 32905625,
+              "spans": 0,
+              "bytes_hashed_in_spans": 0
+            },
+            {
+              "vm_seconds": 0.41564,
+              "cold_seconds": 0.44019870800000005,
+              "steps": 32905625,
+              "spans": 0,
+              "bytes_hashed_in_spans": 0
+            },
+            {
+              "vm_seconds": 0.422831,
+              "cold_seconds": 0.44503745800000005,
+              "steps": 32905625,
+              "spans": 0,
+              "bytes_hashed_in_spans": 0
+            },
+            {
+              "vm_seconds": 0.421281,
+              "cold_seconds": 0.443358833,
+              "steps": 32905625,
+              "spans": 0,
+              "bytes_hashed_in_spans": 0
+            },
+            {
+              "vm_seconds": 0.431118,
+              "cold_seconds": 0.45329891600000005,
+              "steps": 32905625,
+              "spans": 0,
+              "bytes_hashed_in_spans": 0
+            },
+            {
+              "vm_seconds": 0.428172,
+              "cold_seconds": 0.45001866700000004,
+              "steps": 32905625,
+              "spans": 0,
+              "bytes_hashed_in_spans": 0
+            },
+            {
+              "vm_seconds": 0.41406,
+              "cold_seconds": 0.436821917,
+              "steps": 32905625,
+              "spans": 0,
+              "bytes_hashed_in_spans": 0
+            },
+            {
+              "vm_seconds": 0.424702,
+              "cold_seconds": 0.44795991700000004,
+              "steps": 32905625,
+              "spans": 0,
+              "bytes_hashed_in_spans": 0
+            }
+          ],
+          "experimental": [
+            {
+              "vm_seconds": 0.016381,
+              "cold_seconds": 0.023648834,
+              "steps": 1143124,
+              "spans": 5,
+              "bytes_hashed_in_spans": 841513
+            },
+            {
+              "vm_seconds": 0.016597,
+              "cold_seconds": 0.023204459,
+              "steps": 1143124,
+              "spans": 5,
+              "bytes_hashed_in_spans": 841513
+            },
+            {
+              "vm_seconds": 0.016653,
+              "cold_seconds": 0.023149542000000002,
+              "steps": 1143124,
+              "spans": 5,
+              "bytes_hashed_in_spans": 841513
+            },
+            {
+              "vm_seconds": 0.016361,
+              "cold_seconds": 0.022743167,
+              "steps": 1143124,
+              "spans": 5,
+              "bytes_hashed_in_spans": 841513
+            },
+            {
+              "vm_seconds": 0.016777,
+              "cold_seconds": 0.023876666,
+              "steps": 1143124,
+              "spans": 5,
+              "bytes_hashed_in_spans": 841513
+            },
+            {
+              "vm_seconds": 0.016605,
+              "cold_seconds": 0.023062167,
+              "steps": 1143124,
+              "spans": 5,
+              "bytes_hashed_in_spans": 841513
+            },
+            {
+              "vm_seconds": 0.016359,
+              "cold_seconds": 0.022718041,
+              "steps": 1143124,
+              "spans": 5,
+              "bytes_hashed_in_spans": 841513
+            },
+            {
+              "vm_seconds": 0.016226,
+              "cold_seconds": 0.022481125,
+              "steps": 1143124,
+              "spans": 5,
+              "bytes_hashed_in_spans": 841513
+            },
+            {
+              "vm_seconds": 0.016603,
+              "cold_seconds": 0.022950833,
+              "steps": 1143124,
+              "spans": 5,
+              "bytes_hashed_in_spans": 841513
+            },
+            {
+              "vm_seconds": 0.016269,
+              "cold_seconds": 0.022540709000000003,
+              "steps": 1143124,
+              "spans": 5,
+              "bytes_hashed_in_spans": 841513
+            },
+            {
+              "vm_seconds": 0.017269,
+              "cold_seconds": 0.023695833000000003,
+              "steps": 1143124,
+              "spans": 5,
+              "bytes_hashed_in_spans": 841513
+            },
+            {
+              "vm_seconds": 0.016921,
+              "cold_seconds": 0.023330458000000002,
+              "steps": 1143124,
+              "spans": 5,
+              "bytes_hashed_in_spans": 841513
+            },
+            {
+              "vm_seconds": 0.016918,
+              "cold_seconds": 0.023543416,
+              "steps": 1143124,
+              "spans": 5,
+              "bytes_hashed_in_spans": 841513
+            },
+            {
+              "vm_seconds": 0.016281,
+              "cold_seconds": 0.02236275,
+              "steps": 1143124,
+              "spans": 5,
+              "bytes_hashed_in_spans": 841513
+            },
+            {
+              "vm_seconds": 0.016485,
+              "cold_seconds": 0.022981750000000002,
+              "steps": 1143124,
+              "spans": 5,
+              "bytes_hashed_in_spans": 841513
+            }
+          ]
+        }
+      },
+      "sha256": {
+        "input": "b637e724b6cbea611105ad96212352a48cd99aa85606d0cfe7176b62a7248254",
+        "expected": "efc373b2f1bcba424c9053e63b26b804b0eaf6d1f881e7cb0f8cd2d4576c36e0",
+        "program": "3312d8dae1d3ddf0d3798518d5e640734d6e74c5e0cc217b7835eea543578117",
+        "standard_program": "2b56bc9388cb0f873b46e94f8145bc74330a3fc1aef060563b0e698e1ac60f6d",
+        "span_records": "ec43c0116331017a37c6022d2d31019b4ec39f3ffb5776a1971294541bad8b2a",
+        "pc_counts": "ff599bb03ca9a7001b27af6b500eb14e97acda257c866d618914e1333187128e"
+      },
+      "mutation_controls": [
+        "original",
+        "fresh pins for reordered rows",
+        "stale writes pin",
+        "signed source id",
+        "signed compiled id",
+        "first signed source byte",
+        "last signed source byte",
+        "class key",
+        "Sierra byte",
+        "CASM byte",
+        "alias key",
+        "alias source tag",
+        "alias compiled id",
+        "two signed declarations with interleaved rows",
+        "missing index",
+        "duplicate class write",
+        "class removal",
+        "reused rows"
+      ],
+      "malformed_inputs": [
+        "rejected offset=38 mutation=missing: Failed to compute operand op1 at 9:38",
+        "rejected offset=38 mutation=256: Range-check builtin: value 340282366920938463463374607431768211456 at 3:105 is out of range [0, 2^128)",
+        "rejected offset=38 mutation=pointer: Range-check builtin: found non-int value at 3:104",
+        "rejected offset=468 mutation=missing: Failed to compute operand op1 at 9:468",
+        "rejected offset=468 mutation=256: Range-check builtin: value 340282366920938463463374607431768211456 at 3:1383 is out of range [0, 2^128)",
+        "rejected offset=468 mutation=pointer: Offset exceeds range when adding felt to relocatable",
+        "rejected offset=469 mutation=missing: Failed to compute operand op1 at 9:469",
+        "rejected offset=469 mutation=256: An ASSERT_EQ instruction failed: 123 != 256.",
+        "rejected offset=469 mutation=pointer: Offset exceeds range when adding felt to relocatable",
+        "rejected offset=186100 mutation=missing: Byte hash requires an assigned u8 at 9:186100",
+        "rejected offset=186100 mutation=256: Byte hash requires an assigned u8 at 9:186100",
+        "rejected offset=186100 mutation=pointer: Byte hash requires an assigned u8 at 9:186100",
+        "rejected offset=606827 mutation=missing: Byte hash span exceeds assigned segment extent",
+        "rejected offset=606827 mutation=256: Byte hash requires an assigned u8 at 9:606827",
+        "rejected offset=606827 mutation=pointer: Byte hash requires an assigned u8 at 9:606827"
+      ],
+      "reference_hashes": "5 valid digests over 841513 bytes"
+    },
+    "blake2s": {
+      "timing": {
+        "median_paired_ratios": {
+          "vm_seconds": 5.318904274533414,
+          "cold_seconds": 4.346420407952514,
+          "steps": 11.475411284495323
+        },
+        "runs": {
+          "software": [
+            {
+              "vm_seconds": 0.09065,
+              "cold_seconds": 0.102760166,
+              "steps": 13117841,
+              "spans": 0,
+              "bytes_hashed_in_spans": 0
+            },
+            {
+              "vm_seconds": 0.088585,
+              "cold_seconds": 0.10148137500000001,
+              "steps": 13117841,
+              "spans": 0,
+              "bytes_hashed_in_spans": 0
+            },
+            {
+              "vm_seconds": 0.089611,
+              "cold_seconds": 0.10274425000000001,
+              "steps": 13117841,
+              "spans": 0,
+              "bytes_hashed_in_spans": 0
+            },
+            {
+              "vm_seconds": 0.089721,
+              "cold_seconds": 0.10265200000000001,
+              "steps": 13117841,
+              "spans": 0,
+              "bytes_hashed_in_spans": 0
+            },
+            {
+              "vm_seconds": 0.089505,
+              "cold_seconds": 0.101770708,
+              "steps": 13117841,
+              "spans": 0,
+              "bytes_hashed_in_spans": 0
+            },
+            {
+              "vm_seconds": 0.087926,
+              "cold_seconds": 0.100165875,
+              "steps": 13117841,
+              "spans": 0,
+              "bytes_hashed_in_spans": 0
+            },
+            {
+              "vm_seconds": 0.090063,
+              "cold_seconds": 0.102418542,
+              "steps": 13117841,
+              "spans": 0,
+              "bytes_hashed_in_spans": 0
+            },
+            {
+              "vm_seconds": 0.089371,
+              "cold_seconds": 0.102093416,
+              "steps": 13117841,
+              "spans": 0,
+              "bytes_hashed_in_spans": 0
+            },
+            {
+              "vm_seconds": 0.091329,
+              "cold_seconds": 0.10411458300000001,
+              "steps": 13117841,
+              "spans": 0,
+              "bytes_hashed_in_spans": 0
+            },
+            {
+              "vm_seconds": 0.088225,
+              "cold_seconds": 0.10048891700000001,
+              "steps": 13117841,
+              "spans": 0,
+              "bytes_hashed_in_spans": 0
+            },
+            {
+              "vm_seconds": 0.088347,
+              "cold_seconds": 0.101303417,
+              "steps": 13117841,
+              "spans": 0,
+              "bytes_hashed_in_spans": 0
+            },
+            {
+              "vm_seconds": 0.088586,
+              "cold_seconds": 0.10113970800000001,
+              "steps": 13117841,
+              "spans": 0,
+              "bytes_hashed_in_spans": 0
+            },
+            {
+              "vm_seconds": 0.088688,
+              "cold_seconds": 0.101092208,
+              "steps": 13117841,
+              "spans": 0,
+              "bytes_hashed_in_spans": 0
+            },
+            {
+              "vm_seconds": 0.089007,
+              "cold_seconds": 0.10205670900000001,
+              "steps": 13117841,
+              "spans": 0,
+              "bytes_hashed_in_spans": 0
+            },
+            {
+              "vm_seconds": 0.091763,
+              "cold_seconds": 0.104542333,
+              "steps": 13117841,
+              "spans": 0,
+              "bytes_hashed_in_spans": 0
+            }
+          ],
+          "experimental": [
+            {
+              "vm_seconds": 0.016769,
+              "cold_seconds": 0.023144292,
+              "steps": 1143126,
+              "spans": 5,
+              "bytes_hashed_in_spans": 841513
+            },
+            {
+              "vm_seconds": 0.016619,
+              "cold_seconds": 0.023501792,
+              "steps": 1143126,
+              "spans": 5,
+              "bytes_hashed_in_spans": 841513
+            },
+            {
+              "vm_seconds": 0.016918,
+              "cold_seconds": 0.023987334000000003,
+              "steps": 1143126,
+              "spans": 5,
+              "bytes_hashed_in_spans": 841513
+            },
+            {
+              "vm_seconds": 0.016902,
+              "cold_seconds": 0.025036000000000003,
+              "steps": 1143126,
+              "spans": 5,
+              "bytes_hashed_in_spans": 841513
+            },
+            {
+              "vm_seconds": 0.017021,
+              "cold_seconds": 0.023414833000000003,
+              "steps": 1143126,
+              "spans": 5,
+              "bytes_hashed_in_spans": 841513
+            },
+            {
+              "vm_seconds": 0.016341,
+              "cold_seconds": 0.022536041,
+              "steps": 1143126,
+              "spans": 5,
+              "bytes_hashed_in_spans": 841513
+            },
+            {
+              "vm_seconds": 0.016935,
+              "cold_seconds": 0.023744209000000002,
+              "steps": 1143126,
+              "spans": 5,
+              "bytes_hashed_in_spans": 841513
+            },
+            {
+              "vm_seconds": 0.016447,
+              "cold_seconds": 0.022654709000000002,
+              "steps": 1143126,
+              "spans": 5,
+              "bytes_hashed_in_spans": 841513
+            },
+            {
+              "vm_seconds": 0.016175,
+              "cold_seconds": 0.022629417000000002,
+              "steps": 1143126,
+              "spans": 5,
+              "bytes_hashed_in_spans": 841513
+            },
+            {
+              "vm_seconds": 0.016725,
+              "cold_seconds": 0.023813,
+              "steps": 1143126,
+              "spans": 5,
+              "bytes_hashed_in_spans": 841513
+            },
+            {
+              "vm_seconds": 0.01661,
+              "cold_seconds": 0.02365075,
+              "steps": 1143126,
+              "spans": 5,
+              "bytes_hashed_in_spans": 841513
+            },
+            {
+              "vm_seconds": 0.016872,
+              "cold_seconds": 0.024420042000000003,
+              "steps": 1143126,
+              "spans": 5,
+              "bytes_hashed_in_spans": 841513
+            },
+            {
+              "vm_seconds": 0.016869,
+              "cold_seconds": 0.023114166000000002,
+              "steps": 1143126,
+              "spans": 5,
+              "bytes_hashed_in_spans": 841513
+            },
+            {
+              "vm_seconds": 0.016482,
+              "cold_seconds": 0.022541208,
+              "steps": 1143126,
+              "spans": 5,
+              "bytes_hashed_in_spans": 841513
+            },
+            {
+              "vm_seconds": 0.016669,
+              "cold_seconds": 0.023461708,
+              "steps": 1143126,
+              "spans": 5,
+              "bytes_hashed_in_spans": 841513
+            }
+          ]
+        }
+      },
+      "sha256": {
+        "input": "e5b93143900bbc9a5618ab44ac39e3aceda80c79d7b1762d9d54b8da23a26398",
+        "expected": "763df0d15a758730e2c5feafff42c3928489f87dff7436f5e9a54ba9925ccc23",
+        "program": "16dd2269dc5590b468b49f307e8d8e7d768514ec461860db309d39d634a4c366",
+        "standard_program": "2b56bc9388cb0f873b46e94f8145bc74330a3fc1aef060563b0e698e1ac60f6d",
+        "span_records": "6b3ba11fcee846f2a534fff08e0a1f296b7b9e60dc4ddafe5a815ad85958665e",
+        "pc_counts": "9824f999e0e095e1ad0d05d8a1ac986299fc22dd5fe431eceb3b4e12284508da"
+      },
+      "mutation_controls": [
+        "original",
+        "fresh pins for reordered rows",
+        "stale writes pin",
+        "signed source id",
+        "signed compiled id",
+        "first signed source byte",
+        "last signed source byte",
+        "class key",
+        "Sierra byte",
+        "CASM byte",
+        "alias key",
+        "alias source tag",
+        "alias compiled id",
+        "two signed declarations with interleaved rows",
+        "missing index",
+        "duplicate class write",
+        "class removal",
+        "reused rows"
+      ],
+      "malformed_inputs": [
+        "rejected offset=38 mutation=missing: Failed to compute operand op1 at 9:38",
+        "rejected offset=38 mutation=256: Range-check builtin: value 340282366920938463463374607431768211456 at 3:105 is out of range [0, 2^128)",
+        "rejected offset=38 mutation=pointer: Range-check builtin: found non-int value at 3:104",
+        "rejected offset=468 mutation=missing: Failed to compute operand op1 at 9:468",
+        "rejected offset=468 mutation=256: Range-check builtin: value 340282366920938463463374607431768211456 at 3:1383 is out of range [0, 2^128)",
+        "rejected offset=468 mutation=pointer: Offset exceeds range when adding felt to relocatable",
+        "rejected offset=469 mutation=missing: Failed to compute operand op1 at 9:469",
+        "rejected offset=469 mutation=256: An ASSERT_EQ instruction failed: 123 != 256.",
+        "rejected offset=469 mutation=pointer: Offset exceeds range when adding felt to relocatable",
+        "rejected offset=186100 mutation=missing: Byte hash requires an assigned u8 at 9:186100",
+        "rejected offset=186100 mutation=256: Byte hash requires an assigned u8 at 9:186100",
+        "rejected offset=186100 mutation=pointer: Byte hash requires an assigned u8 at 9:186100",
+        "rejected offset=606827 mutation=missing: Byte hash span exceeds assigned segment extent",
+        "rejected offset=606827 mutation=256: Byte hash requires an assigned u8 at 9:606827",
+        "rejected offset=606827 mutation=pointer: Byte hash requires an assigned u8 at 9:606827"
+      ],
+      "reference_hashes": "5 valid digests over 841513 bytes"
+    }
+  }
+}
