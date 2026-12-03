@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import subprocess
 import tempfile
+import zipfile
 
 
 def run(cmd, error=None):
@@ -22,6 +23,7 @@ def main():
     cli.add_argument("bin", type=Path)
     cli.add_argument("replay", type=Path)
     cli.add_argument("perseverance", type=Path)
+    cli.add_argument("--forest", type=Path, help="directory containing both compiled forest suite overlays")
     args = cli.parse_args()
     fixtures = args.perseverance / "domains/execution/pq-snos/fixtures"
     with tempfile.TemporaryDirectory() as tmp:
@@ -51,6 +53,29 @@ def main():
             packed.write_bytes(artifact[:-1])
             run(cmd, "SHA-256 mismatch")
             print(suite, report["steps"], "steps; all six negative controls passed")
+
+            if args.forest:
+                proof_dir = args.perseverance / "tests/interop/external-proving/pstc-span-transcript"
+                forest_program = directory / f"{suite}-forest.packed"
+                subprocess.run([args.bin / "cairo-vm-ocaml", args.forest / suite / "program.json",
+                                "--pack_program", forest_program], check=True)
+                forest_pin = hashlib.sha256(forest_program.read_bytes()).hexdigest()
+                with zipfile.ZipFile(proof_dir / "forest-fixtures.zip") as archive:
+                    for case in ("transfer", "deletion"):
+                        private = directory / "forest.input"
+                        statement = directory / "forest.output"
+                        private.write_bytes(archive.read(f"{case}-{suite}.forest"))
+                        statement.write_bytes(archive.read(f"{case}-{suite}.output"))
+                        command = [exe, "--forest", forest_program, forest_pin, private, statement, "100000"]
+                        checked = run(command)
+                        assert checked["program_sha256"] == forest_pin and checked["witness_format"] == "forest"
+                        assert checked["public_bytes"] == 110
+                        run(command[:1] + command[2:], "builtins")
+                        run([args.bin / f"oxcairo-pq-state-{other}"] + command[1:], "fixed suite")
+                        run(command[:-1] + ["100"], "step limit exhausted")
+                        private.write_bytes(bytes(65537))
+                        run(command, "input too large")
+                        print(suite, case, checked["steps"], "forest steps")
 
 
 if __name__ == "__main__":

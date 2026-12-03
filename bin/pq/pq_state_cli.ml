@@ -8,7 +8,9 @@ let read_bounded file limit =
     if length > limit then failwith ("input too large: " ^ file);
     really_input_string ic length)
 
-let check ~algorithm ~builtin program_file pin input_file statement_file budget =
+type witness_format = Sequential | Forest
+
+let check ~algorithm ~builtin format program_file pin input_file statement_file budget =
   let expected = read_bounded statement_file 110 in
   let descriptor = "PSTC\000\001\000" ^ String.make 1 (Char.chr algorithm) ^ "\000\032\001\000\000\001" in
   if String.length expected <> 110 || not (String.starts_with ~prefix:descriptor expected) then
@@ -21,9 +23,12 @@ let check ~algorithm ~builtin program_file pin input_file statement_file budget 
     |> List.of_seq |> String.concat "" in
   if pin <> digest then failwith "state program SHA-256 mismatch";
   let program = Program.load_bytes artifact in
-  if program.builtins <> ["output"; "range_check"; "keccak"; builtin] then
+  let format_name, required_builtins, witness_limit = match format with
+    | Sequential -> "sequential", ["output"; "range_check"; "keccak"; builtin], (8 lsl 20) + 118
+    | Forest -> "forest", ["output"; "range_check"; builtin], 65536 in
+  if program.builtins <> required_builtins then
     failwith "unexpected fixed-suite state program builtins";
-  let input = read_bounded input_file ((8 lsl 20) + 118) in
+  let input = read_bounded input_file witness_limit in
   let consumed = ref false in
   let register, compile_hint = Hints.extend () in
   register Pq_input.hint (fun ctx vm ->
@@ -43,13 +48,15 @@ let check ~algorithm ~builtin program_file pin input_file statement_file budget 
     incr pos);
   if !pos <> 110 then failwith "incomplete state statement";
   print_endline (Yojson.Safe.to_string
-    (`Assoc ["layout", `String layout; "program_sha256", `String digest;
+    (`Assoc ["witness_format", `String format_name; "layout", `String layout; "program_sha256", `String digest;
              "steps", `Int runner.vm.steps; "public_bytes", `Int !pos]))
 
 let main ~algorithm ~builtin =
+  let run format program pin input expected steps =
+    try check ~algorithm ~builtin format program pin input expected (int_of_string steps)
+    with exn -> prerr_endline (Printexc.to_string exn); exit 1 in
   match Array.to_list Sys.argv with
-  | [_; program; pin; input; expected; steps] ->
-      (try check ~algorithm ~builtin program pin input expected (int_of_string steps)
-       with exn -> prerr_endline (Printexc.to_string exn); exit 1)
-  | _ -> prerr_endline "usage: FIXED_SUITE_CHECKER PROGRAM TRUSTED_SHA256 STATE_INPUT EXPECTED_110_BYTES MAX_STEPS";
+  | [_; program; pin; input; expected; steps] -> run Sequential program pin input expected steps
+  | [_; "--forest"; program; pin; input; expected; steps] -> run Forest program pin input expected steps
+  | _ -> prerr_endline "usage: FIXED_SUITE_CHECKER [--forest] PROGRAM TRUSTED_SHA256 STATE_INPUT EXPECTED_110_BYTES MAX_STEPS";
       exit 2
