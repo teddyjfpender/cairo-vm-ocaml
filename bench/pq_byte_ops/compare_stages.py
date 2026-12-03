@@ -21,7 +21,8 @@ def main(a):
         for label in (("standard","checked") if i % 2 == 0 else ("checked","standard")):
             start = time.perf_counter()
             tx = stage(a.vm, getattr(a,label+"_tx"), a.payload, a.tx_expected)
-            state = stage(a.vm, getattr(a,label+"_state"), a.state, a.state_expected)
+            witness = a.checked_state_input if label == "checked" and a.checked_state_input else a.state
+            state = stage(a.vm, getattr(a,label+"_state"), witness, a.state_expected)
             pair[label] = {"transactions":tx, "state":state, "wall_seconds":time.perf_counter()-start,
                            "vm_seconds":tx["vm_seconds"]+state["vm_seconds"],
                            "steps":tx["steps"]+state["steps"]}
@@ -36,6 +37,7 @@ if __name__ == "__main__":
     for name in ["vm","standard_tx","standard_state","checked_tx","checked_state",
                  "payload","state","tx_expected","state_expected"]:
         cli.add_argument(name,type=Path)
+    cli.add_argument("--checked-state-input", type=Path, help="alternative private representation of the same state statement")
     cli.add_argument("--pairs",type=int,default=15)
     args = cli.parse_args()
     if args.pairs <= 0:

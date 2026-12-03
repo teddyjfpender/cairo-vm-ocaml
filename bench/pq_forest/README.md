@@ -115,3 +115,12 @@ NODE native-verify --genesis-dir pvid-chain --genesis-id GENESIS --height 1 --de
 Both commands require the genesis and value pins from the receipt. The first
 replays execution, and the second emits the independently anchored public
 output used by from_replay.py.
+
+The native Perseverance exporter also constructs the tape directly in Rust
+from the original planner's source inventory and new node plan. It serves
+the `forest-witness` part on the existing `export-replay` CLI and
+`perseverance_getReplayData` RPC. The six transfer/deletion/funded tapes are
+byte-identical to the independent Python preimage encoder. The chunked RPC
+witness and the independently verified certificate statement must be supplied
+to the matching pinned checker. The wallet observer's `--rpc-forest` option
+handles the download alongside `--state-only CHECKER PROGRAM PIN`.

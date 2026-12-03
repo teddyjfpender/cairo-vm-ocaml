@@ -42,7 +42,7 @@ let mark vm seg off length =
   end
 
 let digest vm (b : Builtin.builtin) inst =
-  if inst / 36 >= max_instances then fail "Byte hash instance limit exceeded";
+  if inst / Builtin.cells_per_instance b.kind >= max_instances then fail "Byte hash instance limit exceeded";
   let p0 = read vm b.base inst and n0 = read vm b.base (inst + 1) in
   let p1 = read vm b.base (inst + 2) and n1 = read vm b.base (inst + 3) in
   if p0 = empty || n0 = empty || p1 = empty || n1 = empty then None
@@ -57,7 +57,10 @@ let digest vm (b : Builtin.builtin) inst =
     copy vm s1 o1 l1 data l0;
     mark vm s0 o0 l0;
     mark vm s1 o1 l1;
-    Some (Pq_byte_hash.digest ~blake3:(b.kind = Blake3_bytes) data)
+    Some (match b.kind with
+      | Sha3_384_bytes -> Pq_byte_hash.sha3_384 data
+      | Blake2s_bytes | Blake3_bytes -> Pq_byte_hash.digest ~blake3:(b.kind = Blake3_bytes) data
+      | _ -> invalid_arg "invalid byte hash builtin")
   end
 
 (* Nine cells per instance. Pack one whole 104-byte SHA3-384 rate into four

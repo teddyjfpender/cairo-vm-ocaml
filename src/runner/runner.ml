@@ -4,6 +4,8 @@ open Vm
 open Cpu
 
 let layout_builtins = function
+  | "perseverance_blake3_envelope" -> Some [Output; Range_check; Bitwise; Keccak; Blake3_bytes; Byte_ops; Sha3_384_bytes]
+  | "perseverance_blake2s_envelope" -> Some [Output; Range_check; Bitwise; Keccak; Blake2s_bytes; Byte_ops; Sha3_384_bytes]
   | "perseverance_blake3_byte_ops" -> Some [ Output; Range_check; Bitwise; Keccak; Blake3_bytes; Byte_ops ]
   | "perseverance_blake2s_byte_ops" -> Some [ Output; Range_check; Bitwise; Keccak; Blake2s_bytes; Byte_ops ]
   | "perseverance_blake3_bytes" -> Some [ Output; Range_check; Bitwise; Keccak; Blake3_bytes ]
@@ -109,10 +111,11 @@ let initialize ?image ?(compile_hint = Hints.compile) ?layout_def ?(proof = fals
   let experimental =
     match cfg.layout with
     | "perseverance_blake3" -> Some Blake3
-    | "perseverance_blake3_bytes" | "perseverance_blake3_byte_ops" -> Some Blake3_bytes
-    | "perseverance_blake2s_bytes" | "perseverance_blake2s_byte_ops" -> Some Blake2s_bytes
+    | "perseverance_blake3_bytes" | "perseverance_blake3_byte_ops" | "perseverance_blake3_envelope" -> Some Blake3_bytes
+    | "perseverance_blake2s_bytes" | "perseverance_blake2s_byte_ops" | "perseverance_blake2s_envelope" -> Some Blake2s_bytes
     | _ -> None in
-  let byte_ops = List.mem cfg.layout ["perseverance_blake3_byte_ops"; "perseverance_blake2s_byte_ops"] in
+  let envelope = List.mem cfg.layout ["perseverance_blake3_envelope"; "perseverance_blake2s_envelope"] in
+  let byte_ops = envelope || List.mem cfg.layout ["perseverance_blake3_byte_ops"; "perseverance_blake2s_byte_ops"] in
   if proof then begin
     let declared = prog_builtins @ Option.fold ~none:[] ~some:Layout.builtin_kinds layout_def in
     match experimental, List.find_opt is_experimental declared with
@@ -120,12 +123,12 @@ let initialize ?image ?(compile_hint = Hints.compile) ?layout_def ?(proof = fals
     | None, None -> ()
   end;
   List.iter (fun k ->
-    let allowed = Some k = experimental || (k = Byte_ops && byte_ops) in
+    let allowed = Some k = experimental || (k = Byte_ops && byte_ops) || (k = Sha3_384_bytes && envelope) in
     if is_experimental k && (not allowed || not cfg.secure_run) then
       if k = Blake3 then fail "BLAKE3 requires the secure perseverance_blake3 execution layout"
       else fail "%s requires the secure perseverance_%s execution layout" (bname k) (bname k))
     prog_builtins;
-  let order = match experimental with None -> all_builtins | Some k -> all_builtins @ (if byte_ops then [k; Byte_ops] else [k]) in
+  let order = match experimental with None -> all_builtins | Some k -> all_builtins @ (if envelope then [k; Byte_ops; Sha3_384_bytes] else if byte_ops then [k; Byte_ops] else [k]) in
   if not (is_subsequence prog_builtins order) then fail "Disordered builtins";
   let layout_kinds, layout_def =
     if proof then begin

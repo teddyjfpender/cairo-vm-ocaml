@@ -13,6 +13,7 @@ type bkind =
   | Blake3
   | Blake3_bytes
   | Blake2s_bytes
+  | Sha3_384_bytes
   | Byte_ops
 
 let bname = function
@@ -30,9 +31,10 @@ let bname = function
   | Blake3 -> "blake3"
   | Blake3_bytes -> "blake3_bytes"
   | Blake2s_bytes -> "blake2s_bytes"
+  | Sha3_384_bytes -> "sha3_384_bytes"
   | Byte_ops -> "pq_byte_ops"
 
-let is_byte_hash = function Blake3_bytes | Blake2s_bytes -> true | _ -> false
+let is_byte_hash = function Blake3_bytes | Blake2s_bytes | Sha3_384_bytes -> true | _ -> false
 let is_experimental k = k = Blake3 || k = Byte_ops || is_byte_hash k
 
 let experimental_name = function
@@ -47,6 +49,7 @@ let all_builtins =
 let bkind_of_name s =
   let s = if String.length s > 8 && String.sub s (String.length s - 8) 8 = "_builtin" then String.sub s 0 (String.length s - 8) else s in
   match s with
+  | "sha3_384_bytes" -> Some Sha3_384_bytes
   | "pq_byte_ops" -> Some Byte_ops
   | "blake3" -> Some Blake3
   | "blake3_bytes" -> Some Blake3_bytes
@@ -59,6 +62,7 @@ let cells_per_instance = function
   | Ecdsa -> 2
   | Bitwise -> 5
   | Ec_op -> 7
+  | Sha3_384_bytes -> 52
   | Byte_ops -> 9
   | Blake3 -> 44
   | Blake3_bytes | Blake2s_bytes -> 36
@@ -72,7 +76,7 @@ let n_input_cells = function
   | Ecdsa -> 2
   | Bitwise -> 2
   | Ec_op -> 5
-  | Byte_ops -> 4
+  | Byte_ops | Sha3_384_bytes -> 4
   | Blake3 -> 28
   | Blake3_bytes | Blake2s_bytes -> 4
   | Keccak -> 8
@@ -105,7 +109,7 @@ let flag_of = function
   | Keccak -> 8
   | Ec_op -> 9
   | Blake3 -> 10
-  | Byte_ops | Blake3_bytes | Blake2s_bytes -> 11
+  | Byte_ops | Sha3_384_bytes | Blake3_bytes | Blake2s_bytes -> 11
   | Output | Add_mod | Mul_mod -> k_plain
 
 let[@inline] is_deducing k = k >= 5 && k <= 11

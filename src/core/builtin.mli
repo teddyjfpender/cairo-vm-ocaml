@@ -15,6 +15,7 @@ type bkind =
   | Blake3
   | Blake3_bytes
   | Blake2s_bytes
+  | Sha3_384_bytes
   | Byte_ops
 
 val bname : bkind -> string
