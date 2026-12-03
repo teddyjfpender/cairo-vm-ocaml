@@ -14,3 +14,9 @@ The source row is already included in the declaration transaction. Adding the tr
 Each timing ratio is the median of 15 alternating pairs. Peak improvements reported in VM seconds include the hint that loads the host input and secure finalization. The [raw data](validation.json) also include cold process measurements, guest counts, span bytes and SHA-256 hashes of both programs, input, output and exported transcript. For declaration state the median complete-process speedups were 2.81× for BLAKE2s and 18.25× for BLAKE3. Each of the eight experimental runs exported a byte-identical span tape to the original implementation at 40aedd4. Every transaction and state public byte matched. Each suite also passed nine independent wallet controls and rejected the surplus byte case. All 48 malformed-cell probes failed on the combined transaction programs.
 
 Use the [compilation and comparison commands](../README.md) for all three entry points, passing `--checked-envelope` when compiling transactions and supplying a fresh output directory per suite and entry point. Use cairo-compile 0.14.3a3 and the four-word pq-snos Cairo bindings. Build the VM with `dune build --profile release @runtest @install bench/pq_state/audit.exe bench/pq_envelope/fault.exe`. The [envelope checks](../../pq_envelope/README.md) describe the signed wire and fault fixtures. Cairo guest instructions and elapsed VM time cover different costs. The experimental native layouts support execution only.
+
+To rebuild all programs, verify the pinned fixture identities and replay all eight cases from the two checkouts, run the following in OxCairo with the named compiler on PATH. The final argument selects a new output directory. Change `--pairs 1` to `--pairs 15` for the timing protocol.
+
+```sh
+python3 bench/pq_span/integrated/replay.py "$perseverance" "$bindings" "$new_output" --pairs 1
+```
