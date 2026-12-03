@@ -44,6 +44,7 @@ type vm = {
   mutable ntsegs : int;
   mutable rules : Felt.t array; (* temp index -> destination relocatable *)
   mutable relocating : bool;
+  mutable pq_byte_work : int;
   mutable had_temp : bool;
 }
 
@@ -85,7 +86,7 @@ let create ~trace =
     ntsegs = 0;
     rules = [||];
     relocating = false;
-    had_temp = false;
+    pq_byte_work = 0; had_temp = false;
   }
 
 let watch_segment vm seg length =

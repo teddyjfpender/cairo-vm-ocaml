@@ -13,9 +13,15 @@ type bkind =
   | Add_mod
   | Mul_mod
   | Blake3
+  | Blake3_bytes
+  | Blake2s_bytes
 
 val bname : bkind -> string
 (** cairo-vm's builtin name, without the [_builtin] suffix. *)
+
+val experimental_name : bkind -> string
+val is_byte_hash : bkind -> bool
+val is_experimental : bkind -> bool
 
 val all_builtins : bkind list
 (** Every builtin in canonical program order. *)

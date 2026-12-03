@@ -35,11 +35,37 @@ let verify_instances run export =
       (match export with None -> check None | Some path -> Out_channel.with_open_bin path (fun oc -> check (Some oc)));
       count
 
+let span_stats run export =
+  let vm = run.Runner.vm in
+  let count = ref 0 and bytes = ref 0 in
+  let visit channel = List.iter (fun (b : Builtin.builtin) ->
+    if b.kind = Blake3_bytes || b.kind = Blake2s_bytes then
+      for instance = 0 to b.stop_ptr / 36 - 1 do
+        let start = instance * 36 in
+        incr count;
+        for i = 0 to 1 do
+          let ptr = Vm.read vm b.base (start + 2*i) in
+          let n = Felt.to_nat (Vm.read vm b.base (start + 2*i + 1)) in
+          bytes := !bytes + n;
+          Option.iter (fun oc ->
+            output_binary_int oc n;
+            for j = 0 to n - 1 do
+              output_byte oc (Felt.to_nat (Vm.read vm (Felt.rseg ptr) (Felt.roff ptr + j)))
+            done) channel
+        done;
+        Option.iter (fun oc ->
+          for j = 0 to 31 do
+            output_byte oc (Felt.to_nat (Deduce.deduce_builtin vm b b.base (start + 4 + j)))
+          done) channel
+      done) vm.builtins in
+  (match export with None -> visit None | Some path -> Out_channel.with_open_bin path (fun oc -> visit (Some oc)));
+  !count, !bytes
+
 let () =
   let profile = match Array.length Sys.argv with
     | 5 -> None
-    | 6 | 7 -> Some Sys.argv.(5)
-    | _ -> failwith "usage: audit PROGRAM INPUT EXPECTED MAX_STEPS [PC_COUNTS [BLAKE3_WORDS]]" in
+    | 6 | 7 | 8 -> Some Sys.argv.(5)
+    | _ -> failwith "usage: audit PROGRAM INPUT EXPECTED MAX_STEPS [PC_COUNTS [BLAKE3_WORDS [SPAN_RECORDS]]]" in
   let program = Program.load_file Sys.argv.(1) in
   let data = read_bounded Sys.argv.(2) (8 * 1024 * 1024 + 1024) in
   let expected = read_bounded Sys.argv.(3) 1024 in
@@ -54,7 +80,11 @@ let () =
     String.iteri (fun i c -> Vm.write vm seg i (Felt.of_int (Char.code c))) data;
     Hintrt.set_val vm ctx "input" (Felt.reloc seg 0);
     Hintrt.set_val vm ctx "input_size" (Felt.of_int (String.length data)));
-  let layout = if List.mem "blake3" program.builtins then "perseverance_blake3" else "all_cairo" in
+  let layout =
+    if List.mem "blake3_bytes" program.builtins then "perseverance_blake3_bytes"
+    else if List.mem "blake2s_bytes" program.builtins then "perseverance_blake2s_bytes"
+    else if List.mem "blake3" program.builtins then "perseverance_blake3"
+    else "all_cairo" in
   let config = { Cairo_run.default_config with layout; trace = Option.is_some profile } in
   let r = Runner.initialize ~compile_hint config program in
   let start = Unix.gettimeofday () in
@@ -63,8 +93,10 @@ let () =
   if not !loaded then failwith "PSTC input was not consumed";
   Finalize.end_run r ~secure:true ~allow_missing:false;
   let elapsed = Unix.gettimeofday () -. start in
-  let export = if Array.length Sys.argv = 7 then Some Sys.argv.(6) else None in
+  let export = if Array.length Sys.argv >= 7 then Some Sys.argv.(6) else None in
   let instances = verify_instances r export in
+  let span_export = if Array.length Sys.argv = 8 then Some Sys.argv.(7) else None in
+  let spans, input_bytes = span_stats r span_export in
   let output = Artifacts.output_lines r |> List.map (fun s -> Char.chr (int_of_string s)) in
   if String.of_seq (List.to_seq output) <> expected then failwith "public statement mismatch";
   Option.iter (fun path ->
@@ -78,5 +110,5 @@ let () =
     done;
     Out_channel.with_open_text path (fun oc ->
       Array.iteri (fun pc n -> if n <> 0 then Printf.fprintf oc "%d %d\n" pc n) counts)) profile;
-  Printf.printf "layout=%s steps=%d elapsed_s=%.6f public_bytes=%d blake3_instances=%d\n"
-    layout r.vm.steps elapsed (String.length expected) instances
+  Printf.printf "layout=%s steps=%d elapsed_s=%.6f public_bytes=%d blake3_instances=%d span_instances=%d span_input_bytes=%d\n"
+    layout r.vm.steps elapsed (String.length expected) instances spans input_bytes

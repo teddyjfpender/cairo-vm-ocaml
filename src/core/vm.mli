@@ -45,6 +45,7 @@ type vm = {
   mutable rules : Felt.t array;  (** temporary index -> destination *)
   mutable relocating : bool;
       (** reads translate temporary relocatables when a rule exists *)
+  mutable pq_byte_work : int;
   mutable had_temp : bool;
 }
 

@@ -1,6 +1,7 @@
 /* BLAKE2s compression, RFC 7693 section 3.2. Constant message indices
    let the compiler keep the round state in registers. */
 #include <caml/mlvalues.h>
+#include "pq_hash_kernels.h"
 #include "field.h"
 
 static inline uint32_t rotate(uint32_t x, unsigned n) {
@@ -26,7 +27,7 @@ static inline uint32_t rotate(uint32_t x, unsigned n) {
 static const uint32_t iv[8] = {0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,
                                0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19};
 
-static void compress(uint32_t state[8], const uint32_t words[16],
+void cvm_blake2s_compress_words(uint32_t state[8], const uint32_t words[16],
                      uint32_t t0, uint32_t t1, uint32_t f0, uint32_t f1) {
   uint32_t v[16];
   memcpy(v, state, 32); memcpy(v+8, iv, 32);
@@ -56,7 +57,7 @@ int cvm_blake2s_cells(const intnat *state, const intnat *message, intnat *out,
     if (i < 8) h[i] = (uint32_t)(code >> 2);
     else words[i - 8] = (uint32_t)(code >> 2);
   }
-  compress(h, words, counter, 0, final_flag, 0);
+  cvm_blake2s_compress_words(h, words, counter, 0, final_flag, 0);
   for (unsigned i = 0; i < 8; ++i) {
     intnat word = ((intnat)h[i] << 2) | 1;
     if (out[i] != 0 && out[i] != word) return 0;
@@ -69,7 +70,7 @@ CAMLprim value cvm_blake2s(value state, value msg, value t0, value t1, value f0,
   uint32_t h[8], words[16];
   for (unsigned i = 0; i < 8; i++) h[i] = Long_val(Field(state,i));
   for (unsigned i = 0; i < 16; i++) words[i] = Long_val(Field(msg,i));
-  compress(h, words, Long_val(t0), Long_val(t1), Long_val(f0), Long_val(f1));
+  cvm_blake2s_compress_words(h, words, Long_val(t0), Long_val(t1), Long_val(f0), Long_val(f1));
   for (unsigned i = 0; i < 8; i++) Field(state,i) = Val_long(h[i]);
   return Val_unit;
 }
@@ -95,7 +96,7 @@ CAMLprim value cvm_blake_fields(value pool, value data, value first, value count
     for (int k = wide_field ? 7 : 1; k >= 0; k--) {
       if (used == 16) {
         bytes += 64;
-        compress(h, block, bytes, bytes >> 32, 0, 0);
+        cvm_blake2s_compress_words(h, block, bytes, bytes >> 32, 0, 0);
         used = 0;
       }
       uint32_t word = limbs[k/2] >> (32 * (k%2));
@@ -104,7 +105,7 @@ CAMLprim value cvm_blake_fields(value pool, value data, value first, value count
   }
   bytes += used * 4;
   memset(block + used, 0, (16-used)*sizeof(*block));
-  compress(h, block, bytes, bytes >> 32, UINT32_MAX, 0);
+  cvm_blake2s_compress_words(h, block, bytes, bytes >> 32, UINT32_MAX, 0);
   for (unsigned i = 0; i < 32; i++) Bytes_val(digest)[i] = h[i/4] >> (8*(i%4));
   return Val_unit;
 }

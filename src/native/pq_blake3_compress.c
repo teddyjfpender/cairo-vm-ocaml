@@ -1,6 +1,7 @@
 /* BLAKE3 scalar compression. All arithmetic is modulo 2^32. */
 #include <stdint.h>
 #include <caml/mlvalues.h>
+#include "pq_hash_kernels.h"
 #include <caml/bigarray.h>
 
 static inline uint32_t ror32(uint32_t x, unsigned k) {
@@ -25,7 +26,7 @@ static const unsigned schedule[7][16] = {
   {11, 15, 5, 0, 1, 9, 8, 6, 14, 10, 2, 12, 3, 4, 7, 13},
 };
 
-static void compress_words(const uint32_t cv[8], const uint32_t m[16],
+void cvm_blake3_compress_words(const uint32_t cv[8], const uint32_t m[16],
                            const uint32_t control[4], uint32_t out[16]) {
   uint32_t s[16];
   for (unsigned i = 0; i < 8; ++i) s[i] = cv[i];
@@ -50,7 +51,7 @@ CAMLprim value cvm_pq_blake3(value cv, value message, value lo, value hi,
   const uint32_t control[] = {Long_val(lo), Long_val(hi), Long_val(length), Long_val(flags)};
   for (unsigned i = 0; i < 8; ++i) chaining[i] = Long_val(Field(cv, i));
   for (unsigned i = 0; i < 16; ++i) m[i] = Long_val(Field(message, i));
-  compress_words(chaining, m, control, result);
+  cvm_blake3_compress_words(chaining, m, control, result);
   for (unsigned i = 0; i < 16; ++i) Field(out, i) = Val_long(result[i]);
   return Val_unit;
 }
@@ -76,7 +77,7 @@ CAMLprim value cvm_pq_blake3_segment(value segment, value index, value out, valu
     words[i] = (uint32_t)(code >> 2);
   }
   if (words[26] > 64 || words[27] > 127) return Val_false;
-  compress_words(words, words + 8, words + 24, result);
+  cvm_blake3_compress_words(words, words + 8, words + 24, result);
   for (unsigned i = 0; i < 16; ++i)
     Field(out, dest+i) = Val_long(((uintnat)result[i] << 2) | 1);
   return Val_true;

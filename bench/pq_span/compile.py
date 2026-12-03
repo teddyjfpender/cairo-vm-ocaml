@@ -1,0 +1,69 @@
+"""Compile a separate fixed-suite source-identity or full PSTC state experiment."""
+import argparse
+from pathlib import Path
+import shutil
+import subprocess
+import transactions
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("suite", choices=["blake2s", "blake3"])
+    parser.add_argument("case", choices=["source", "state", "transactions"])
+    parser.add_argument("repo", type=Path)
+    parser.add_argument("bindings", type=Path)
+    parser.add_argument("out", type=Path)
+    parser.add_argument("--compiler", default="cairo-compile")
+    args = parser.parse_args()
+    here = Path(__file__).resolve().parent
+    out = args.out.resolve()
+    (out / "pq_os").mkdir(parents=True, exist_ok=False)
+    repo = args.repo.resolve()
+    product = repo / "protocol/cairo/pq-os"
+    suite = 1 if args.suite == "blake3" else 2
+    name = args.suite + "_bytes"
+    (out / "suite.cairo").write_text(f"const SUITE = {suite};\n")
+    shutil.copyfile(here / "hash.cairo", out / "pq_os/hash.cairo")
+    frame = (product / "cairo/pq_os/frame.cairo").read_text()
+    # All existing domain, owner, size, byte and cached-empty checks are preserved.
+    start = frame.index("func hash_frame_words{")
+    end = frame.index("func empty{", start)
+    short = frame.index("    // All native node frames")
+    context = frame.index("    assert_nn_le(kind - 1, 3);", short)
+    imports = ("from span import span_digest\nfrom pq_base.frame import descriptor\n"
+               "from pstc.byte_ops import unpack\nfrom starkware.cairo.common.memcpy import memcpy\n")
+    (out / "pq_os/frame.cairo").write_text(imports + frame[:short] + frame[context:start]
+                                          + (here / "frame_digest.cairo").read_text() + "\n" + frame[end:])
+    source = product / "main.cairo" if args.case == "state" else here.parent / "pq_state/source_identity.cairo"
+    declaration, body = source.read_text().split("\n", 1)
+    if declaration != "%builtins output range_check bitwise keccak":
+        raise ValueError("source program builtin ABI changed")
+    (out / "checked_body.cairo").write_text(body)
+    entry = out / "main.cairo"
+    entry.write_text(f"""%builtins output range_check keccak {name}
+from checked_body import main as audit
+from starkware.cairo.common.cairo_builtins import BitwiseBuiltin, KeccakBuiltin
+
+func main{{output_ptr: felt*, range_check_ptr, keccak_ptr: KeccakBuiltin*, {name}_ptr: felt*}}() {{
+    alloc_locals;
+    local initial: felt* = output_ptr;
+    let bitwise_ptr = cast({name}_ptr, BitwiseBuiltin*);
+    local last: felt*;
+    with bitwise_ptr {{
+        audit();
+        assert last = cast(bitwise_ptr, felt*);
+    }}
+    let {name}_ptr = last;
+    return ();
+}}
+""")
+    if args.case == "transactions":
+        entry.write_text(transactions.entry((product / "transactions.cairo").read_text(), name))
+    roots = [out, here, args.bindings.resolve(), product / "cairo",
+             repo / "protocol/cairo/starknet-os-program/src/cairo", repo / "protocol/cairo/commitments/cairo"]
+    subprocess.run([args.compiler, str(entry), "--cairo_path", ":".join(map(str, roots)),
+                    "--output", str(out / "program.json")], check=True)
+
+
+if __name__ == "__main__":
+    main()

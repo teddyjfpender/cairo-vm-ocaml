@@ -139,7 +139,7 @@ let strip_suffix k =
 
 let builtin_name k =
   match Builtin.bkind_of_name k with
-  | Some Builtin.Blake3 -> fail "BLAKE3 has no Cairo PIE encoding"
+  | Some k when Builtin.is_experimental k -> fail "%s has no Cairo PIE encoding" (Builtin.experimental_name k)
   | Some _ -> k
   | None -> fail "Invalid Cairo PIE: unknown builtin %s" k
 

@@ -11,6 +11,8 @@ type bkind =
   | Add_mod
   | Mul_mod
   | Blake3
+  | Blake3_bytes
+  | Blake2s_bytes
 
 let bname = function
   | Output -> "output"
@@ -25,13 +27,28 @@ let bname = function
   | Add_mod -> "add_mod"
   | Mul_mod -> "mul_mod"
   | Blake3 -> "blake3"
+  | Blake3_bytes -> "blake3_bytes"
+  | Blake2s_bytes -> "blake2s_bytes"
+
+let is_byte_hash = function Blake3_bytes | Blake2s_bytes -> true | _ -> false
+let is_experimental k = k = Blake3 || is_byte_hash k
+
+let experimental_name = function
+  | Blake3 -> "BLAKE3"
+  | Blake2s_bytes -> "BLAKE2s byte hash"
+  | Blake3_bytes -> "BLAKE3 byte hash"
+  | k -> bname k
 
 let all_builtins =
   [ Output; Pedersen; Range_check; Ecdsa; Bitwise; Ec_op; Keccak; Poseidon; Range_check96; Add_mod; Mul_mod ]
 
 let bkind_of_name s =
   let s = if String.length s > 8 && String.sub s (String.length s - 8) 8 = "_builtin" then String.sub s 0 (String.length s - 8) else s in
-  if s = "blake3" then Some Blake3 else List.find_opt (fun k -> bname k = s) all_builtins
+  match s with
+  | "blake3" -> Some Blake3
+  | "blake3_bytes" -> Some Blake3_bytes
+  | "blake2s_bytes" -> Some Blake2s_bytes
+  | _ -> List.find_opt (fun k -> bname k = s) all_builtins
 
 let cells_per_instance = function
   | Output | Range_check | Range_check96 -> 1
@@ -40,6 +57,7 @@ let cells_per_instance = function
   | Bitwise -> 5
   | Ec_op -> 7
   | Blake3 -> 44
+  | Blake3_bytes | Blake2s_bytes -> 36
   | Keccak -> 16
   | Poseidon -> 6
   | Add_mod | Mul_mod -> 7
@@ -51,6 +69,7 @@ let n_input_cells = function
   | Bitwise -> 2
   | Ec_op -> 5
   | Blake3 -> 28
+  | Blake3_bytes | Blake2s_bytes -> 4
   | Keccak -> 8
   | Poseidon -> 3
   | Add_mod | Mul_mod -> 7
@@ -63,7 +82,7 @@ type builtin = {
 }
 
 (* Segment flags. cpu_kernel.c relies on these codes: 1 and 2 are the range
-   checks, 5..10 the deducing builtins. *)
+   checks, 5..11 the deducing builtins. *)
 type flag = int
 
 let k_plain = 0
@@ -81,6 +100,7 @@ let flag_of = function
   | Keccak -> 8
   | Ec_op -> 9
   | Blake3 -> 10
+  | Blake3_bytes | Blake2s_bytes -> 11
   | Output | Add_mod | Mul_mod -> k_plain
 
-let[@inline] is_deducing k = k >= 5 && k <= 10
+let[@inline] is_deducing k = k >= 5 && k <= 11

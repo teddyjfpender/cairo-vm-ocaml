@@ -342,11 +342,11 @@ general:;
         b = cells[at];
         if (!b) {
           int kind = temps && sg < 0 ? 0 : Long_val(Field(flags, sg));
-          /* VM segment flags 5..10 denote deducing builtins.
+          /* VM segment flags 5..11 denote deducing builtins.
              Their input cells use ordinary write-once assignment. Only
              output offsets require a builtin-specific computation. */
-          static const uint8_t width[] = {5, 3, 6, 16, 7, 44};
-          static const uint8_t inputs[] = {2, 2, 3, 8, 5, 28};
+          static const uint8_t width[] = {5, 3, 6, 16, 7, 44, 36};
+          static const uint8_t inputs[] = {2, 2, 3, 8, 5, 28, 4};
           int idx = 0;
           if ((unsigned)(kind-5) < sizeof(width) / sizeof(width[0])) {
             idx = at % width[kind-5];

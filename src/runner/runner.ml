@@ -4,6 +4,8 @@ open Vm
 open Cpu
 
 let layout_builtins = function
+  | "perseverance_blake3_bytes" -> Some [ Output; Range_check; Bitwise; Keccak; Blake3_bytes ]
+  | "perseverance_blake2s_bytes" -> Some [ Output; Range_check; Bitwise; Keccak; Blake2s_bytes ]
   | "perseverance_blake3" -> Some [ Output; Range_check; Bitwise; Keccak; Blake3 ]
   | "plain" -> Some []
   | "small" | "dex" | "perpetual" -> Some [ Output; Pedersen; Range_check; Ecdsa ]
@@ -102,13 +104,24 @@ let initialize ?image ?(compile_hint = Hints.compile) ?layout_def ?(proof = fals
       (fun n -> match bkind_of_name n with Some k -> k | None -> fail "Unknown builtin %s" n)
       prog.builtins
   in
-  let experimental = cfg.layout = "perseverance_blake3" in
-  if proof && (experimental || List.mem Blake3 prog_builtins ||
-      Option.fold ~none:false ~some:(fun l -> List.mem Blake3 (Layout.builtin_kinds l)) layout_def) then
-    fail "BLAKE3 has no Cairo proof layout";
-  if List.mem Blake3 prog_builtins && (not experimental || not cfg.secure_run) then
-    fail "BLAKE3 requires the secure perseverance_blake3 execution layout";
-  let order = if experimental then all_builtins @ [ Blake3 ] else all_builtins in
+  let experimental =
+    match cfg.layout with
+    | "perseverance_blake3" -> Some Blake3
+    | "perseverance_blake3_bytes" -> Some Blake3_bytes
+    | "perseverance_blake2s_bytes" -> Some Blake2s_bytes
+    | _ -> None in
+  if proof then begin
+    let declared = prog_builtins @ Option.fold ~none:[] ~some:Layout.builtin_kinds layout_def in
+    match experimental, List.find_opt is_experimental declared with
+    | Some k, _ | None, Some k -> fail "%s has no Cairo proof layout" (experimental_name k)
+    | None, None -> ()
+  end;
+  List.iter (fun k ->
+    if is_experimental k && (Some k <> experimental || not cfg.secure_run) then
+      if k = Blake3 then fail "BLAKE3 requires the secure perseverance_blake3 execution layout"
+      else fail "%s requires the secure perseverance_%s execution layout" (bname k) (bname k))
+    prog_builtins;
+  let order = match experimental with None -> all_builtins | Some k -> all_builtins @ [k] in
   if not (is_subsequence prog_builtins order) then fail "Disordered builtins";
   let layout_kinds, layout_def =
     if proof then begin
