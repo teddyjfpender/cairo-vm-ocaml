@@ -64,24 +64,27 @@ let span_stats run export =
 let () =
   let profile = match Array.length Sys.argv with
     | 5 -> None
-    | 6 | 7 | 8 -> Some Sys.argv.(5)
-    | _ -> failwith "usage: audit PROGRAM INPUT EXPECTED MAX_STEPS [PC_COUNTS [BLAKE3_WORDS [SPAN_RECORDS]]]" in
+    | 6 | 7 | 8 | 9 -> Some Sys.argv.(5)
+    | _ -> failwith "usage: audit PROGRAM INPUT EXPECTED MAX_STEPS [PC_COUNTS [BLAKE3_WORDS [SPAN_RECORDS [BYTE_OPS_RECORDS]]]]" in
   let program = Program.load_file Sys.argv.(1) in
   let data = read_bounded Sys.argv.(2) (8 * 1024 * 1024 + 1024) in
   let expected = read_bounded Sys.argv.(3) 1024 in
   let steps = int_of_string Sys.argv.(4) in
   if steps <= 0 then invalid_arg "step limit must be positive";
   let reg, compile_hint = Hints.extend () in
-  let loaded = ref false in
+  let loaded = ref false and input_segment = ref (-1) in
   reg input_hint (fun ctx vm ->
     if !loaded then Errors.fail "PSTC input hint executed twice";
     loaded := true;
     let seg = Vm.add_segment vm in
+    input_segment := seg;
     String.iteri (fun i c -> Vm.write vm seg i (Felt.of_int (Char.code c))) data;
     Hintrt.set_val vm ctx "input" (Felt.reloc seg 0);
     Hintrt.set_val vm ctx "input_size" (Felt.of_int (String.length data)));
   let layout =
-    if List.mem "blake3_bytes" program.builtins then "perseverance_blake3_bytes"
+    if List.mem "pq_byte_ops" program.builtins then
+      (if List.mem "blake3_bytes" program.builtins then "perseverance_blake3_byte_ops" else "perseverance_blake2s_byte_ops")
+    else if List.mem "blake3_bytes" program.builtins then "perseverance_blake3_bytes"
     else if List.mem "blake2s_bytes" program.builtins then "perseverance_blake2s_bytes"
     else if List.mem "blake3" program.builtins then "perseverance_blake3"
     else "all_cairo" in
@@ -95,8 +98,9 @@ let () =
   let elapsed = Unix.gettimeofday () -. start in
   let export = if Array.length Sys.argv >= 7 then Some Sys.argv.(6) else None in
   let instances = verify_instances r export in
-  let span_export = if Array.length Sys.argv = 8 then Some Sys.argv.(7) else None in
+  let span_export = if Array.length Sys.argv >= 8 then Some Sys.argv.(7) else None in
   let spans, input_bytes = span_stats r span_export in
+  if Array.length Sys.argv = 9 then Byte_ops_wire.write r !input_segment Sys.argv.(8);
   let output = Artifacts.output_lines r |> List.map (fun s -> Char.chr (int_of_string s)) in
   if String.of_seq (List.to_seq output) <> expected then failwith "public statement mismatch";
   Option.iter (fun path ->

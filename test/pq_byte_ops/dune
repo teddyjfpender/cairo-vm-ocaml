@@ -1,0 +1,4 @@
+(test
+ (name pq_byte_ops_test)
+ (deps ../pq_blake3_vm/empty.json)
+ (libraries cairovm str))

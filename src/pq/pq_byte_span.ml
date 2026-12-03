@@ -20,6 +20,24 @@ let span vm ptr len =
   if off > used_size vm seg - length then fail "Byte hash span exceeds assigned segment extent";
   seg, off, length
 
+let charge vm length =
+  let amount = max 64 length in
+  if amount > max_work - vm.pq_byte_work then fail "Byte hash execution budget exhausted";
+  vm.pq_byte_work <- vm.pq_byte_work + amount
+
+let copy vm seg off length data dst =
+  (match copy_span vm.segs.(seg) off length data dst with
+   | -1 -> ()
+   | -2 -> fail "Byte hash span exceeds buffer bounds"
+   | index -> fail "Byte hash requires an assigned u8 at %d:%d" seg (off + index))
+
+let mark vm seg off length =
+  if seg < Array.length vm.watched then begin
+    let map = vm.watched.(seg) in
+    if off < Bytes.length map then
+      Bytes.fill map off (min length (Bytes.length map - off)) '\001'
+  end
+
 let digest vm (b : Builtin.builtin) inst =
   if inst / 36 >= max_instances then fail "Byte hash instance limit exceeded";
   let p0 = read vm b.base inst and n0 = read vm b.base (inst + 1) in
@@ -30,24 +48,46 @@ let digest vm (b : Builtin.builtin) inst =
     let s1, o1, l1 = span vm p1 n1 in
     let length = l0 + l1 in
     if length > max_message then fail "Byte hash combined message exceeds limit";
-    let charge = max 64 length in
-    if charge > max_work - vm.pq_byte_work then fail "Byte hash execution budget exhausted";
-    vm.pq_byte_work <- vm.pq_byte_work + charge;
+    charge vm length;
     let data = Bytes.create length in
-    let copy seg off length dst =
-      match copy_span vm.segs.(seg) off length data dst with
-      | -1 -> ()
-      | -2 -> fail "Byte hash span exceeds buffer bounds"
-      | index -> fail "Byte hash requires an assigned u8 at %d:%d" seg (off + index) in
-    copy s0 o0 l0 0;
-    copy s1 o1 l1 l0;
-    let mark seg off length =
-      if seg < Array.length vm.watched then begin
-        let map = vm.watched.(seg) in
-        if off < Bytes.length map then
-          Bytes.fill map off (min length (Bytes.length map - off)) '\001'
-      end in
-    mark s0 o0 l0;
-    mark s1 o1 l1;
+    copy vm s0 o0 l0 data 0;
+    copy vm s1 o1 l1 data l0;
+    mark vm s0 o0 l0;
+    mark vm s1 o1 l1;
     Some (Pq_byte_hash.digest ~blake3:(b.kind = Blake3_bytes) data)
+  end
+
+(* Nine cells per instance. Pack one whole 104-byte SHA3-384 rate into four
+   little-endian 200-bit words and one 32-bit word, or require exact equality
+   of two bounded byte ranges. All five outputs are determined in both modes. *)
+let max_ops = 131072
+
+let ops vm (b : Builtin.builtin) inst =
+  if inst / 9 >= max_ops then fail "Byte operation instance limit exceeded";
+  let read_input n = read vm b.base (inst + n) in
+  let mode = read_input 0 and left = read_input 1 and right = read_input 2 and n = read_input 3 in
+  if mode = empty || left = empty || right = empty || n = empty then None
+  else begin
+    let seg, off, length = span vm left n in
+    if mode = zero then begin
+      if right <> zero || length <> 104 then fail "Invalid Keccak rate record";
+      charge vm length;
+      let data = Bytes.create length in
+      copy vm seg off length data 0;
+      mark vm seg off length;
+      Some (Array.init 5 (fun i ->
+        let size = if i = 4 then 4 else 25 in
+        of_z (Z.of_bits (Bytes.sub_string data (25 * i) size))))
+    end else if mode = of_int 1 then begin
+      if length > 1024 * 1024 then fail "Byte equality length exceeds declaration limit";
+      let other_seg, other_off, _ = span vm right n in
+      charge vm (2 * length);
+      let lhs = Bytes.create length and rhs = Bytes.create length in
+      copy vm seg off length lhs 0;
+      copy vm other_seg other_off length rhs 0;
+      if not (Bytes.equal lhs rhs) then fail "Declaration source bytes differ";
+      mark vm seg off length;
+      mark vm other_seg other_off length;
+      Some [|of_int 1; zero; zero; zero; zero|]
+    end else fail "Unknown byte operation"
   end

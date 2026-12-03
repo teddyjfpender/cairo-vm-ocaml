@@ -1,0 +1,1519 @@
+{
+  "host": "Apple M4 Max, Darwin 24.3.0 arm64",
+  "ocaml_switch": "5.2.0+ox",
+  "lean": "4.29.0",
+  "runner_sha256": "5435c13baa77dada9b0f4bb3e8889ccf12bff8d9dad130af69b02dd9a258979b",
+  "compiler_sha256": "feb04c0594f409fc6fd6cebfb0a6f30aa86faa5a3f4c79e5ab3e6b4e1908e26a",
+  "suites": {
+    "blake3": {
+      "transactions": {
+        "runner_output": "layout=perseverance_blake3_byte_ops steps=111060 elapsed_s=0.007177 public_bytes=142 blake3_instances=0 span_instances=4 span_input_bytes=185890",
+        "input_bytes": 185911,
+        "public_hex": "5053544300010001002001000001e4cf36fe08b4b341c35daea5319d54df5aaa2ecaf915c5f92bf81fdee453d98eafb0f381fa5e3b889a36c7fb81c6aadb138734c135311d8d1aa107e7d3609c9d7f7f6d3d9d34172e0330dd688cb5fef92a65a4c2c02b0119420086b82469d499049dff461760442f85986616e4e0023610435737bbeac63ab3b321cce5597822",
+        "sha256": {
+          "checked_program": "b03380877ea1a5f9a810409e100734266c81e03926cb2ea61316d8e466211612",
+          "standard_program": "c4876bd07f8a1cc2b624f73d9167f41137a0fef3bb9c8f3eabf7a22c32aeeca9",
+          "input": "4ee373214b8ed5cf5b01075bc511f55902c1530c3f3cde3eaf3989e1dcae9b1d",
+          "expected_output": "189f68d4ce7720cb1cbf49104d34c432ecb8c6cd6810d0ef409d1696bc1778e9",
+          "hash_records": "35777f1e888912a506a195b02e45374ae83fd2d7ae3e7d9e0f1d702b06ed132e",
+          "byte_op_records": "f97a4cfcc61aa58469d84ca33dfe01fbe50752880ff1fc7f10b5610410410a5c"
+        },
+        "independent_checks": [
+          "verified rates=1787 equality_pairs=0",
+          "4 valid digests over 185890 bytes",
+          "rejected 8 altered transcripts"
+        ],
+        "signed_wallet_controls": [
+          "layout=perseverance_blake3_byte_ops steps=10499 elapsed_s=0.000222 public_bytes=142 blake3_instances=0 span_instances=1 span_input_bytes=30",
+          "layout=perseverance_blake3_byte_ops steps=19717 elapsed_s=0.000324 public_bytes=142 blake3_instances=0 span_instances=3 span_input_bytes=451",
+          "layout=perseverance_blake3_byte_ops steps=24628 elapsed_s=0.000372 public_bytes=142 blake3_instances=0 span_instances=4 span_input_bytes=792",
+          "layout=perseverance_blake3_byte_ops steps=18396 elapsed_s=0.000334 public_bytes=142 blake3_instances=0 span_instances=4 span_input_bytes=445",
+          "layout=perseverance_blake3_byte_ops steps=49241 elapsed_s=0.000606 public_bytes=142 blake3_instances=0 span_instances=12 span_input_bytes=2043",
+          "layout=perseverance_blake3_byte_ops steps=18712 elapsed_s=0.000328 public_bytes=142 blake3_instances=0 span_instances=4 span_input_bytes=483",
+          "layout=perseverance_blake3_byte_ops steps=18708 elapsed_s=0.000337 public_bytes=142 blake3_instances=0 span_instances=4 span_input_bytes=484",
+          "layout=perseverance_blake3_byte_ops steps=18252 elapsed_s=0.000338 public_bytes=142 blake3_instances=0 span_instances=4 span_input_bytes=481",
+          "layout=perseverance_blake3_byte_ops steps=18247 elapsed_s=0.000332 public_bytes=142 blake3_instances=0 span_instances=4 span_input_bytes=482"
+        ]
+      },
+      "two_stages_standard_vs_current": {
+        "median_paired_ratios": {
+          "steps": 108.09271423492902,
+          "vm_seconds": 35.15175180912804,
+          "wall_seconds": 15.752659229204967
+        },
+        "pairs": [
+          {
+            "standard": {
+              "transactions": {
+                "steps": 8407782,
+                "vm_seconds": 0.113648
+              },
+              "state": {
+                "steps": 25342979,
+                "vm_seconds": 0.402493
+              },
+              "wall_seconds": 0.57705325,
+              "vm_seconds": 0.516141,
+              "steps": 33750761
+            },
+            "checked": {
+              "transactions": {
+                "steps": 111060,
+                "vm_seconds": 0.006891
+              },
+              "state": {
+                "steps": 201179,
+                "vm_seconds": 0.007242
+              },
+              "wall_seconds": 0.047650082999999954,
+              "vm_seconds": 0.014133,
+              "steps": 312239
+            }
+          },
+          {
+            "checked": {
+              "transactions": {
+                "steps": 111060,
+                "vm_seconds": 0.006789
+              },
+              "state": {
+                "steps": 201179,
+                "vm_seconds": 0.007404
+              },
+              "wall_seconds": 0.03315716600000007,
+              "vm_seconds": 0.014193,
+              "steps": 312239
+            },
+            "standard": {
+              "transactions": {
+                "steps": 8407782,
+                "vm_seconds": 0.113069
+              },
+              "state": {
+                "steps": 25342979,
+                "vm_seconds": 0.387969
+              },
+              "wall_seconds": 0.5399172090000001,
+              "vm_seconds": 0.501038,
+              "steps": 33750761
+            }
+          },
+          {
+            "standard": {
+              "transactions": {
+                "steps": 8407782,
+                "vm_seconds": 0.10999
+              },
+              "state": {
+                "steps": 25342979,
+                "vm_seconds": 0.382367
+              },
+              "wall_seconds": 0.539189833,
+              "vm_seconds": 0.49235700000000004,
+              "steps": 33750761
+            },
+            "checked": {
+              "transactions": {
+                "steps": 111060,
+                "vm_seconds": 0.007076
+              },
+              "state": {
+                "steps": 201179,
+                "vm_seconds": 0.00723
+              },
+              "wall_seconds": 0.03546387499999981,
+              "vm_seconds": 0.014306,
+              "steps": 312239
+            }
+          },
+          {
+            "checked": {
+              "transactions": {
+                "steps": 111060,
+                "vm_seconds": 0.006909
+              },
+              "state": {
+                "steps": 201179,
+                "vm_seconds": 0.007267
+              },
+              "wall_seconds": 0.034427915999999836,
+              "vm_seconds": 0.014176000000000001,
+              "steps": 312239
+            },
+            "standard": {
+              "transactions": {
+                "steps": 8407782,
+                "vm_seconds": 0.113098
+              },
+              "state": {
+                "steps": 25342979,
+                "vm_seconds": 0.375066
+              },
+              "wall_seconds": 0.531803791,
+              "vm_seconds": 0.48816400000000004,
+              "steps": 33750761
+            }
+          },
+          {
+            "standard": {
+              "transactions": {
+                "steps": 8407782,
+                "vm_seconds": 0.112186
+              },
+              "state": {
+                "steps": 25342979,
+                "vm_seconds": 0.387291
+              },
+              "wall_seconds": 0.5396852920000001,
+              "vm_seconds": 0.499477,
+              "steps": 33750761
+            },
+            "checked": {
+              "transactions": {
+                "steps": 111060,
+                "vm_seconds": 0.006766
+              },
+              "state": {
+                "steps": 201179,
+                "vm_seconds": 0.007356
+              },
+              "wall_seconds": 0.034250790999999836,
+              "vm_seconds": 0.014122,
+              "steps": 312239
+            }
+          },
+          {
+            "checked": {
+              "transactions": {
+                "steps": 111060,
+                "vm_seconds": 0.006901
+              },
+              "state": {
+                "steps": 201179,
+                "vm_seconds": 0.007486
+              },
+              "wall_seconds": 0.03390108300000039,
+              "vm_seconds": 0.014387,
+              "steps": 312239
+            },
+            "standard": {
+              "transactions": {
+                "steps": 8407782,
+                "vm_seconds": 0.112734
+              },
+              "state": {
+                "steps": 25342979,
+                "vm_seconds": 0.381104
+              },
+              "wall_seconds": 0.5340322079999997,
+              "vm_seconds": 0.493838,
+              "steps": 33750761
+            }
+          },
+          {
+            "standard": {
+              "transactions": {
+                "steps": 8407782,
+                "vm_seconds": 0.113591
+              },
+              "state": {
+                "steps": 25342979,
+                "vm_seconds": 0.377022
+              },
+              "wall_seconds": 0.5296021250000003,
+              "vm_seconds": 0.490613,
+              "steps": 33750761
+            },
+            "checked": {
+              "transactions": {
+                "steps": 111060,
+                "vm_seconds": 0.006891
+              },
+              "state": {
+                "steps": 201179,
+                "vm_seconds": 0.007066
+              },
+              "wall_seconds": 0.03336316700000008,
+              "vm_seconds": 0.013957,
+              "steps": 312239
+            }
+          },
+          {
+            "checked": {
+              "transactions": {
+                "steps": 111060,
+                "vm_seconds": 0.006992
+              },
+              "state": {
+                "steps": 201179,
+                "vm_seconds": 0.007029
+              },
+              "wall_seconds": 0.03364483299999943,
+              "vm_seconds": 0.014020999999999999,
+              "steps": 312239
+            },
+            "standard": {
+              "transactions": {
+                "steps": 8407782,
+                "vm_seconds": 0.113323
+              },
+              "state": {
+                "steps": 25342979,
+                "vm_seconds": 0.374347
+              },
+              "wall_seconds": 0.5267074169999999,
+              "vm_seconds": 0.48767,
+              "steps": 33750761
+            }
+          },
+          {
+            "standard": {
+              "transactions": {
+                "steps": 8407782,
+                "vm_seconds": 0.111745
+              },
+              "state": {
+                "steps": 25342979,
+                "vm_seconds": 0.384505
+              },
+              "wall_seconds": 0.5359684579999993,
+              "vm_seconds": 0.49624999999999997,
+              "steps": 33750761
+            },
+            "checked": {
+              "transactions": {
+                "steps": 111060,
+                "vm_seconds": 0.006924
+              },
+              "state": {
+                "steps": 201179,
+                "vm_seconds": 0.007291
+              },
+              "wall_seconds": 0.034682124999999786,
+              "vm_seconds": 0.014214999999999998,
+              "steps": 312239
+            }
+          },
+          {
+            "checked": {
+              "transactions": {
+                "steps": 111060,
+                "vm_seconds": 0.006806
+              },
+              "state": {
+                "steps": 201179,
+                "vm_seconds": 0.007082
+              },
+              "wall_seconds": 0.03303945900000027,
+              "vm_seconds": 0.013888000000000001,
+              "steps": 312239
+            },
+            "standard": {
+              "transactions": {
+                "steps": 8407782,
+                "vm_seconds": 0.112983
+              },
+              "state": {
+                "steps": 25342979,
+                "vm_seconds": 0.381522
+              },
+              "wall_seconds": 0.5340446249999999,
+              "vm_seconds": 0.494505,
+              "steps": 33750761
+            }
+          },
+          {
+            "standard": {
+              "transactions": {
+                "steps": 8407782,
+                "vm_seconds": 0.11238
+              },
+              "state": {
+                "steps": 25342979,
+                "vm_seconds": 0.389579
+              },
+              "wall_seconds": 0.5457515419999996,
+              "vm_seconds": 0.501959,
+              "steps": 33750761
+            },
+            "checked": {
+              "transactions": {
+                "steps": 111060,
+                "vm_seconds": 0.006909
+              },
+              "state": {
+                "steps": 201179,
+                "vm_seconds": 0.007521
+              },
+              "wall_seconds": 0.03516454100000033,
+              "vm_seconds": 0.01443,
+              "steps": 312239
+            }
+          },
+          {
+            "checked": {
+              "transactions": {
+                "steps": 111060,
+                "vm_seconds": 0.00709
+              },
+              "state": {
+                "steps": 201179,
+                "vm_seconds": 0.007236
+              },
+              "wall_seconds": 0.034177834000000296,
+              "vm_seconds": 0.014326,
+              "steps": 312239
+            },
+            "standard": {
+              "transactions": {
+                "steps": 8407782,
+                "vm_seconds": 0.121226
+              },
+              "state": {
+                "steps": 25342979,
+                "vm_seconds": 0.415567
+              },
+              "wall_seconds": 0.5822454160000001,
+              "vm_seconds": 0.5367930000000001,
+              "steps": 33750761
+            }
+          },
+          {
+            "standard": {
+              "transactions": {
+                "steps": 8407782,
+                "vm_seconds": 0.112488
+              },
+              "state": {
+                "steps": 25342979,
+                "vm_seconds": 0.388188
+              },
+              "wall_seconds": 0.5408981669999999,
+              "vm_seconds": 0.500676,
+              "steps": 33750761
+            },
+            "checked": {
+              "transactions": {
+                "steps": 111060,
+                "vm_seconds": 0.006946
+              },
+              "state": {
+                "steps": 201179,
+                "vm_seconds": 0.00717
+              },
+              "wall_seconds": 0.03406837500000037,
+              "vm_seconds": 0.014116,
+              "steps": 312239
+            }
+          },
+          {
+            "checked": {
+              "transactions": {
+                "steps": 111060,
+                "vm_seconds": 0.006866
+              },
+              "state": {
+                "steps": 201179,
+                "vm_seconds": 0.007004
+              },
+              "wall_seconds": 0.0328136670000001,
+              "vm_seconds": 0.01387,
+              "steps": 312239
+            },
+            "standard": {
+              "transactions": {
+                "steps": 8407782,
+                "vm_seconds": 0.110638
+              },
+              "state": {
+                "steps": 25342979,
+                "vm_seconds": 0.386052
+              },
+              "wall_seconds": 0.5350172499999992,
+              "vm_seconds": 0.49669,
+              "steps": 33750761
+            }
+          },
+          {
+            "standard": {
+              "transactions": {
+                "steps": 8407782,
+                "vm_seconds": 0.112526
+              },
+              "state": {
+                "steps": 25342979,
+                "vm_seconds": 0.374921
+              },
+              "wall_seconds": 0.5244534170000001,
+              "vm_seconds": 0.487447,
+              "steps": 33750761
+            },
+            "checked": {
+              "transactions": {
+                "steps": 111060,
+                "vm_seconds": 0.00693
+              },
+              "state": {
+                "steps": 201179,
+                "vm_seconds": 0.007057
+              },
+              "wall_seconds": 0.03345766700000041,
+              "vm_seconds": 0.013987,
+              "steps": 312239
+            }
+          }
+        ]
+      },
+      "state": {
+        "runner_output": "layout=perseverance_blake3_bytes steps=201179 elapsed_s=0.007289 public_bytes=110 blake3_instances=0 span_instances=63 span_input_bytes=848355",
+        "input_bytes": 423004,
+        "public_hex": "505354430001000100200100000126e4c06f0c2708438877b9e68be4937b7c67838034e124ab06479816b7a32a56c8a909328ddf8c01784b0600c2c465a81f80f5709cb6417997d3472b74e3d6a67ac6e3a09f2d3b73fa6d55347b50efac84c64119f76a485b02bebeb274107009",
+        "sha256": {
+          "checked_program": "98e6957e2c4ab054e1f476a9c9fe46e08ae2d0a53f9d93e924cdcc50b5ae4264",
+          "standard_program": "83806d89441696ef9a92db0ab13c2069d964594f78319908c75bf0211054eb3f",
+          "input": "39b2083f2dba6235e7cec0131c32140427fa58416bdff2b38b99ae9d7be2675d",
+          "expected_output": "882a26e92d0c5fe084f0c7964eaefb9944abc4603b44b12447272c71741ecac9",
+          "hash_records": "86c05fb3ffbe4496a4ab794f6b366b5247ae685d8b3858cf7def25dbc9ca338b",
+          "byte_op_records": "3c13b8926760614d47146ef67d45454b6aed4c849da87fd797f6a758c239198a"
+        },
+        "independent_checks": [
+          "63 valid digests over 848355 bytes"
+        ]
+      },
+      "declarations": {
+        "runner_output": "layout=perseverance_blake3_byte_ops steps=110127 elapsed_s=0.012476 public_bytes=94 blake3_instances=0 span_instances=5 span_input_bytes=841513",
+        "input_bytes": 606828,
+        "public_hex": "5053544300010001002001000001138734c135311d8d1aa107e7d3609c9d7f7f6d3d9d34172e0330dd688cb5fef92a65a4c2c02b0119420086b82469d499c8a909328ddf8c01784b0600c2c465a81f80f5709cb6417997d3472b74e3d6a6",
+        "sha256": {
+          "checked_program": "e2ab33b6aac71c865fd12184198df4fb21b340b21553bd119c52af3819d4758e",
+          "standard_program": "72a4eb5642ee2a12ca15f05a45d69afa2bf9da3954cf7bed35adcd4c19eb57b0",
+          "input": "b637e724b6cbea611105ad96212352a48cd99aa85606d0cfe7176b62a7248254",
+          "expected_output": "efc373b2f1bcba424c9053e63b26b804b0eaf6d1f881e7cb0f8cd2d4576c36e0",
+          "hash_records": "ec43c0116331017a37c6022d2d31019b4ec39f3ffb5776a1971294541bad8b2a",
+          "byte_op_records": "850207f7ab780671988d35ea5f50589817c0e40baff92b6bd1feee04393315e1"
+        },
+        "independent_checks": [
+          "verified rates=1787 equality_pairs=1",
+          "5 valid digests over 841513 bytes",
+          "rejected 10 altered transcripts"
+        ],
+        "semantic_controls": [
+          "original",
+          "fresh pins for reordered rows",
+          "stale writes pin",
+          "signed source id",
+          "signed compiled id",
+          "first signed source byte",
+          "last signed source byte",
+          "class key",
+          "Sierra byte",
+          "CASM byte",
+          "alias key",
+          "alias source tag",
+          "alias compiled id",
+          "two signed declarations with interleaved rows",
+          "missing index",
+          "duplicate class write",
+          "class removal",
+          "reused rows"
+        ],
+        "malformed_cell_controls": [
+          "rejected offset=38 mutation=missing: Failed to compute operand op1 at 10:38",
+          "rejected offset=38 mutation=256: Range-check builtin: value 340282366920938463463374607431768211456 at 3:105 is out of range [0, 2^128)",
+          "rejected offset=38 mutation=pointer: Range-check builtin: found non-int value at 3:104",
+          "rejected offset=468 mutation=missing: Byte hash requires an assigned u8 at 10:468",
+          "rejected offset=468 mutation=256: Byte hash requires an assigned u8 at 10:468",
+          "rejected offset=468 mutation=pointer: Byte hash requires an assigned u8 at 10:468",
+          "rejected offset=469 mutation=missing: Byte hash requires an assigned u8 at 10:469",
+          "rejected offset=469 mutation=256: Byte hash requires an assigned u8 at 10:469",
+          "rejected offset=469 mutation=pointer: Byte hash requires an assigned u8 at 10:469",
+          "rejected offset=186100 mutation=missing: Byte hash requires an assigned u8 at 10:186100",
+          "rejected offset=186100 mutation=256: Byte hash requires an assigned u8 at 10:186100",
+          "rejected offset=186100 mutation=pointer: Byte hash requires an assigned u8 at 10:186100",
+          "rejected offset=606827 mutation=missing: Byte hash span exceeds assigned segment extent",
+          "rejected offset=606827 mutation=256: Byte hash requires an assigned u8 at 10:606827",
+          "rejected offset=606827 mutation=pointer: Byte hash requires an assigned u8 at 10:606827"
+        ],
+        "previous_checked_program_sha256": "3312d8dae1d3ddf0d3798518d5e640734d6e74c5e0cc217b7835eea543578117",
+        "previous_checked_vs_current": {
+          "median_paired_ratios": {
+            "vm_seconds": 1.3587916092978052,
+            "cold_seconds": 1.2634974207211007,
+            "steps": 10.380052121641377
+          },
+          "runs": {
+            "software": [
+              {
+                "vm_seconds": 0.016501,
+                "cold_seconds": 0.024421125000000002,
+                "steps": 1143124,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.016931,
+                "cold_seconds": 0.037688917,
+                "steps": 1143124,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.016592,
+                "cold_seconds": 0.025246333000000003,
+                "steps": 1143124,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.016293,
+                "cold_seconds": 0.022670000000000003,
+                "steps": 1143124,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.016777,
+                "cold_seconds": 0.023772792,
+                "steps": 1143124,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.01673,
+                "cold_seconds": 0.02356025,
+                "steps": 1143124,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.016688,
+                "cold_seconds": 0.024144292,
+                "steps": 1143124,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.016887,
+                "cold_seconds": 0.023928291,
+                "steps": 1143124,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.016683,
+                "cold_seconds": 0.023946541000000002,
+                "steps": 1143124,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.017545,
+                "cold_seconds": 0.024754209000000003,
+                "steps": 1143124,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.017163,
+                "cold_seconds": 0.023944458000000002,
+                "steps": 1143124,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.01727,
+                "cold_seconds": 0.024071334,
+                "steps": 1143124,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.016786,
+                "cold_seconds": 0.024384375,
+                "steps": 1143124,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.016555,
+                "cold_seconds": 0.023553166,
+                "steps": 1143124,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.017434,
+                "cold_seconds": 0.024379625000000002,
+                "steps": 1143124,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              }
+            ],
+            "experimental": [
+              {
+                "vm_seconds": 0.012592,
+                "cold_seconds": 0.018930708,
+                "steps": 110127,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.012113,
+                "cold_seconds": 0.018892541000000002,
+                "steps": 110127,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.012024,
+                "cold_seconds": 0.018892667000000002,
+                "steps": 110127,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.012208,
+                "cold_seconds": 0.018573208,
+                "steps": 110127,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.012347,
+                "cold_seconds": 0.019297875000000003,
+                "steps": 110127,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.012578,
+                "cold_seconds": 0.0192265,
+                "steps": 110127,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.01233,
+                "cold_seconds": 0.018961167,
+                "steps": 110127,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.012067,
+                "cold_seconds": 0.018078666,
+                "steps": 110127,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.012237,
+                "cold_seconds": 0.018952584,
+                "steps": 110127,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.011674,
+                "cold_seconds": 0.018039625,
+                "steps": 110127,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.016855,
+                "cold_seconds": 0.025578709,
+                "steps": 110127,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.012063,
+                "cold_seconds": 0.019116584000000002,
+                "steps": 110127,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.012489,
+                "cold_seconds": 0.019106708,
+                "steps": 110127,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.012199,
+                "cold_seconds": 0.018803834000000002,
+                "steps": 110127,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.012321,
+                "cold_seconds": 0.019373834,
+                "steps": 110127,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              }
+            ]
+          }
+        }
+      }
+    },
+    "blake2s": {
+      "transactions": {
+        "runner_output": "layout=perseverance_blake2s_byte_ops steps=111062 elapsed_s=0.007192 public_bytes=142 blake3_instances=0 span_instances=4 span_input_bytes=185890",
+        "input_bytes": 185911,
+        "public_hex": "5053544300010002002001000001177471574e97b998df23ac44f652b629c0c7d1b36048ee9ebb8cd49a5634ee09cc5b8b23a109df2c783799da5ad1cb693fce87e51029f01b9b44f1c8c15f07c8e5e53ac23c1b4e51f6925a0ec258369845df7124d988220844d6d67b98d859aefeb8d995f5d4ae0f970302cc5ac2db045080547de4ae4379295bc73325a606bd",
+        "sha256": {
+          "checked_program": "0bca503fcf96dfcaabc25be04a2f70ab14caca075080eb9f74b4621790dd1dc2",
+          "standard_program": "c4876bd07f8a1cc2b624f73d9167f41137a0fef3bb9c8f3eabf7a22c32aeeca9",
+          "input": "f74b0ca710f2e5fb2f964ea0a247418f31ebd89bd0d9294cb99494a2900272dd",
+          "expected_output": "01ed21e25477b302eeccda431d7bf9419e215b79faa3a382383a1b143f88e98f",
+          "hash_records": "d7f3981122749ea6281d43153c96937ef7388b786d705da3a334a6ba18e8a148",
+          "byte_op_records": "3cfc53383601563a0f5d662cb7372f742d066a6cdc8a43c01bc2d0d4aa4e9a33"
+        },
+        "independent_checks": [
+          "verified rates=1787 equality_pairs=0",
+          "4 valid digests over 185890 bytes",
+          "rejected 8 altered transcripts"
+        ],
+        "signed_wallet_controls": [
+          "layout=perseverance_blake2s_byte_ops steps=10501 elapsed_s=0.000208 public_bytes=142 blake3_instances=0 span_instances=1 span_input_bytes=30",
+          "layout=perseverance_blake2s_byte_ops steps=19719 elapsed_s=0.000321 public_bytes=142 blake3_instances=0 span_instances=3 span_input_bytes=451",
+          "layout=perseverance_blake2s_byte_ops steps=24630 elapsed_s=0.000365 public_bytes=142 blake3_instances=0 span_instances=4 span_input_bytes=792",
+          "layout=perseverance_blake2s_byte_ops steps=18398 elapsed_s=0.000332 public_bytes=142 blake3_instances=0 span_instances=4 span_input_bytes=445",
+          "layout=perseverance_blake2s_byte_ops steps=49243 elapsed_s=0.000610 public_bytes=142 blake3_instances=0 span_instances=12 span_input_bytes=2043",
+          "layout=perseverance_blake2s_byte_ops steps=18714 elapsed_s=0.000342 public_bytes=142 blake3_instances=0 span_instances=4 span_input_bytes=483",
+          "layout=perseverance_blake2s_byte_ops steps=18710 elapsed_s=0.000340 public_bytes=142 blake3_instances=0 span_instances=4 span_input_bytes=484",
+          "layout=perseverance_blake2s_byte_ops steps=18254 elapsed_s=0.000343 public_bytes=142 blake3_instances=0 span_instances=4 span_input_bytes=481",
+          "layout=perseverance_blake2s_byte_ops steps=18249 elapsed_s=0.000338 public_bytes=142 blake3_instances=0 span_instances=4 span_input_bytes=482"
+        ]
+      },
+      "two_stages_standard_vs_current": {
+        "median_paired_ratios": {
+          "steps": 28.05543301102307,
+          "vm_seconds": 5.868276324614352,
+          "wall_seconds": 3.1909556254538476
+        },
+        "pairs": [
+          {
+            "standard": {
+              "transactions": {
+                "steps": 4034582,
+                "vm_seconds": 0.040909
+              },
+              "state": {
+                "steps": 5415582,
+                "vm_seconds": 0.046334
+              },
+              "wall_seconds": 0.11721491700000002,
+              "vm_seconds": 0.087243,
+              "steps": 9450164
+            },
+            "checked": {
+              "transactions": {
+                "steps": 111062,
+                "vm_seconds": 0.00683
+              },
+              "state": {
+                "steps": 225777,
+                "vm_seconds": 0.007596
+              },
+              "wall_seconds": 0.046878959,
+              "vm_seconds": 0.014426000000000001,
+              "steps": 336839
+            }
+          },
+          {
+            "checked": {
+              "transactions": {
+                "steps": 111062,
+                "vm_seconds": 0.006966
+              },
+              "state": {
+                "steps": 225777,
+                "vm_seconds": 0.007457
+              },
+              "wall_seconds": 0.03491999999999998,
+              "vm_seconds": 0.014423,
+              "steps": 336839
+            },
+            "standard": {
+              "transactions": {
+                "steps": 4034582,
+                "vm_seconds": 0.039009
+              },
+              "state": {
+                "steps": 5415582,
+                "vm_seconds": 0.045971
+              },
+              "wall_seconds": 0.11190566700000001,
+              "vm_seconds": 0.08498,
+              "steps": 9450164
+            }
+          },
+          {
+            "standard": {
+              "transactions": {
+                "steps": 4034582,
+                "vm_seconds": 0.040134
+              },
+              "state": {
+                "steps": 5415582,
+                "vm_seconds": 0.048215
+              },
+              "wall_seconds": 0.11513916699999999,
+              "vm_seconds": 0.08834900000000001,
+              "steps": 9450164
+            },
+            "checked": {
+              "transactions": {
+                "steps": 111062,
+                "vm_seconds": 0.006908
+              },
+              "state": {
+                "steps": 225777,
+                "vm_seconds": 0.007614
+              },
+              "wall_seconds": 0.035151875,
+              "vm_seconds": 0.014522,
+              "steps": 336839
+            }
+          },
+          {
+            "checked": {
+              "transactions": {
+                "steps": 111062,
+                "vm_seconds": 0.007093
+              },
+              "state": {
+                "steps": 225777,
+                "vm_seconds": 0.007692
+              },
+              "wall_seconds": 0.035610750000000024,
+              "vm_seconds": 0.014785,
+              "steps": 336839
+            },
+            "standard": {
+              "transactions": {
+                "steps": 4034582,
+                "vm_seconds": 0.038897
+              },
+              "state": {
+                "steps": 5415582,
+                "vm_seconds": 0.046142
+              },
+              "wall_seconds": 0.11225170800000006,
+              "vm_seconds": 0.085039,
+              "steps": 9450164
+            }
+          },
+          {
+            "standard": {
+              "transactions": {
+                "steps": 4034582,
+                "vm_seconds": 0.03875
+              },
+              "state": {
+                "steps": 5415582,
+                "vm_seconds": 0.045527
+              },
+              "wall_seconds": 0.11052716600000001,
+              "vm_seconds": 0.08427699999999999,
+              "steps": 9450164
+            },
+            "checked": {
+              "transactions": {
+                "steps": 111062,
+                "vm_seconds": 0.007048
+              },
+              "state": {
+                "steps": 225777,
+                "vm_seconds": 0.007605
+              },
+              "wall_seconds": 0.03754033300000004,
+              "vm_seconds": 0.014653,
+              "steps": 336839
+            }
+          },
+          {
+            "checked": {
+              "transactions": {
+                "steps": 111062,
+                "vm_seconds": 0.007033
+              },
+              "state": {
+                "steps": 225777,
+                "vm_seconds": 0.007991
+              },
+              "wall_seconds": 0.036598458000000056,
+              "vm_seconds": 0.015024,
+              "steps": 336839
+            },
+            "standard": {
+              "transactions": {
+                "steps": 4034582,
+                "vm_seconds": 0.041254
+              },
+              "state": {
+                "steps": 5415582,
+                "vm_seconds": 0.046128
+              },
+              "wall_seconds": 0.11652816700000002,
+              "vm_seconds": 0.087382,
+              "steps": 9450164
+            }
+          },
+          {
+            "standard": {
+              "transactions": {
+                "steps": 4034582,
+                "vm_seconds": 0.039749
+              },
+              "state": {
+                "steps": 5415582,
+                "vm_seconds": 0.04801
+              },
+              "wall_seconds": 0.11543499999999995,
+              "vm_seconds": 0.087759,
+              "steps": 9450164
+            },
+            "checked": {
+              "transactions": {
+                "steps": 111062,
+                "vm_seconds": 0.007039
+              },
+              "state": {
+                "steps": 225777,
+                "vm_seconds": 0.007695
+              },
+              "wall_seconds": 0.035220291999999986,
+              "vm_seconds": 0.014734,
+              "steps": 336839
+            }
+          },
+          {
+            "checked": {
+              "transactions": {
+                "steps": 111062,
+                "vm_seconds": 0.006965
+              },
+              "state": {
+                "steps": 225777,
+                "vm_seconds": 0.007807
+              },
+              "wall_seconds": 0.03495991599999981,
+              "vm_seconds": 0.014772,
+              "steps": 336839
+            },
+            "standard": {
+              "transactions": {
+                "steps": 4034582,
+                "vm_seconds": 0.041454
+              },
+              "state": {
+                "steps": 5415582,
+                "vm_seconds": 0.046101
+              },
+              "wall_seconds": 0.11496537500000015,
+              "vm_seconds": 0.087555,
+              "steps": 9450164
+            }
+          },
+          {
+            "standard": {
+              "transactions": {
+                "steps": 4034582,
+                "vm_seconds": 0.04022
+              },
+              "state": {
+                "steps": 5415582,
+                "vm_seconds": 0.04679
+              },
+              "wall_seconds": 0.11548187500000018,
+              "vm_seconds": 0.08701,
+              "steps": 9450164
+            },
+            "checked": {
+              "transactions": {
+                "steps": 111062,
+                "vm_seconds": 0.007066
+              },
+              "state": {
+                "steps": 225777,
+                "vm_seconds": 0.008169
+              },
+              "wall_seconds": 0.03591233299999996,
+              "vm_seconds": 0.015234999999999999,
+              "steps": 336839
+            }
+          },
+          {
+            "checked": {
+              "transactions": {
+                "steps": 111062,
+                "vm_seconds": 0.007062
+              },
+              "state": {
+                "steps": 225777,
+                "vm_seconds": 0.007848
+              },
+              "wall_seconds": 0.0350542920000001,
+              "vm_seconds": 0.01491,
+              "steps": 336839
+            },
+            "standard": {
+              "transactions": {
+                "steps": 4034582,
+                "vm_seconds": 0.040241
+              },
+              "state": {
+                "steps": 5415582,
+                "vm_seconds": 0.047255
+              },
+              "wall_seconds": 0.11472895800000016,
+              "vm_seconds": 0.08749599999999999,
+              "steps": 9450164
+            }
+          },
+          {
+            "standard": {
+              "transactions": {
+                "steps": 4034582,
+                "vm_seconds": 0.040038
+              },
+              "state": {
+                "steps": 5415582,
+                "vm_seconds": 0.047312
+              },
+              "wall_seconds": 0.11443679099999993,
+              "vm_seconds": 0.08735,
+              "steps": 9450164
+            },
+            "checked": {
+              "transactions": {
+                "steps": 111062,
+                "vm_seconds": 0.006997
+              },
+              "state": {
+                "steps": 225777,
+                "vm_seconds": 0.008413
+              },
+              "wall_seconds": 0.03591208300000015,
+              "vm_seconds": 0.01541,
+              "steps": 336839
+            }
+          },
+          {
+            "checked": {
+              "transactions": {
+                "steps": 111062,
+                "vm_seconds": 0.007057
+              },
+              "state": {
+                "steps": 225777,
+                "vm_seconds": 0.007998
+              },
+              "wall_seconds": 0.03481404099999996,
+              "vm_seconds": 0.015054999999999999,
+              "steps": 336839
+            },
+            "standard": {
+              "transactions": {
+                "steps": 4034582,
+                "vm_seconds": 0.041272
+              },
+              "state": {
+                "steps": 5415582,
+                "vm_seconds": 0.048012
+              },
+              "wall_seconds": 0.11812804199999993,
+              "vm_seconds": 0.089284,
+              "steps": 9450164
+            }
+          },
+          {
+            "standard": {
+              "transactions": {
+                "steps": 4034582,
+                "vm_seconds": 0.039558
+              },
+              "state": {
+                "steps": 5415582,
+                "vm_seconds": 0.046342
+              },
+              "wall_seconds": 0.11384345899999992,
+              "vm_seconds": 0.0859,
+              "steps": 9450164
+            },
+            "checked": {
+              "transactions": {
+                "steps": 111062,
+                "vm_seconds": 0.007081
+              },
+              "state": {
+                "steps": 225777,
+                "vm_seconds": 0.007679
+              },
+              "wall_seconds": 0.035676916999999975,
+              "vm_seconds": 0.014759999999999999,
+              "steps": 336839
+            }
+          },
+          {
+            "checked": {
+              "transactions": {
+                "steps": 111062,
+                "vm_seconds": 0.006998
+              },
+              "state": {
+                "steps": 225777,
+                "vm_seconds": 0.00753
+              },
+              "wall_seconds": 0.03536387500000027,
+              "vm_seconds": 0.014528,
+              "steps": 336839
+            },
+            "standard": {
+              "transactions": {
+                "steps": 4034582,
+                "vm_seconds": 0.040744
+              },
+              "state": {
+                "steps": 5415582,
+                "vm_seconds": 0.045385
+              },
+              "wall_seconds": 0.11240820899999981,
+              "vm_seconds": 0.08612900000000001,
+              "steps": 9450164
+            }
+          },
+          {
+            "standard": {
+              "transactions": {
+                "steps": 4034582,
+                "vm_seconds": 0.039546
+              },
+              "state": {
+                "steps": 5415582,
+                "vm_seconds": 0.046136
+              },
+              "wall_seconds": 0.1123741250000001,
+              "vm_seconds": 0.08568200000000001,
+              "steps": 9450164
+            },
+            "checked": {
+              "transactions": {
+                "steps": 111062,
+                "vm_seconds": 0.007067
+              },
+              "state": {
+                "steps": 225777,
+                "vm_seconds": 0.007755
+              },
+              "wall_seconds": 0.035756249999999934,
+              "vm_seconds": 0.014822,
+              "steps": 336839
+            }
+          }
+        ]
+      },
+      "state": {
+        "runner_output": "layout=perseverance_blake2s_bytes steps=225777 elapsed_s=0.007818 public_bytes=110 blake3_instances=0 span_instances=67 span_input_bytes=849119",
+        "input_bytes": 423640,
+        "public_hex": "5053544300010002002001000001e71cf415c53dd781c98af62e2f7c8809fb08fd45e62e968540f1f06fcc81b9b576158aaea1d5f26a0470a9dc7e73c39b906f50471fa68b6f4e4c284dbb0bddc57edc6a9285afa974cd0c4f7a372bcb045ce6c39484578705b0ec5eef5095167d",
+        "sha256": {
+          "checked_program": "09b370720fb664aed85a1c484cb5a9c446848189047c32158a1aad98e669ab7a",
+          "standard_program": "83806d89441696ef9a92db0ab13c2069d964594f78319908c75bf0211054eb3f",
+          "input": "aa7f3d0795f456fce2f576b468edd80311f6befecd8a32d891e1122be4667b51",
+          "expected_output": "070a9b81168442c6adcc2e0b5effb5a233007bbe9259bfece54880a6031612e3",
+          "hash_records": "801761297aa64a8120db640775cdb5d6546ecea2210271fc681194bda7ec0982",
+          "byte_op_records": "3c13b8926760614d47146ef67d45454b6aed4c849da87fd797f6a758c239198a"
+        },
+        "independent_checks": [
+          "67 valid digests over 849119 bytes"
+        ]
+      },
+      "declarations": {
+        "runner_output": "layout=perseverance_blake2s_byte_ops steps=110129 elapsed_s=0.012564 public_bytes=94 blake3_instances=0 span_instances=5 span_input_bytes=841513",
+        "input_bytes": 606828,
+        "public_hex": "50535443000100020020010000013fce87e51029f01b9b44f1c8c15f07c8e5e53ac23c1b4e51f6925a0ec258369845df7124d988220844d6d67b98d859ae76158aaea1d5f26a0470a9dc7e73c39b906f50471fa68b6f4e4c284dbb0bddc5",
+        "sha256": {
+          "checked_program": "77ca373b401feec8d39953d488367971b3895534b19c87560c311cfdefc62008",
+          "standard_program": "72a4eb5642ee2a12ca15f05a45d69afa2bf9da3954cf7bed35adcd4c19eb57b0",
+          "input": "e5b93143900bbc9a5618ab44ac39e3aceda80c79d7b1762d9d54b8da23a26398",
+          "expected_output": "763df0d15a758730e2c5feafff42c3928489f87dff7436f5e9a54ba9925ccc23",
+          "hash_records": "6b3ba11fcee846f2a534fff08e0a1f296b7b9e60dc4ddafe5a815ad85958665e",
+          "byte_op_records": "8a948b1511c01895596739a9c24572222eecb4478f9b73e93afb172ec9cfdd44"
+        },
+        "independent_checks": [
+          "verified rates=1787 equality_pairs=1",
+          "5 valid digests over 841513 bytes",
+          "rejected 10 altered transcripts"
+        ],
+        "semantic_controls": [
+          "original",
+          "fresh pins for reordered rows",
+          "stale writes pin",
+          "signed source id",
+          "signed compiled id",
+          "first signed source byte",
+          "last signed source byte",
+          "class key",
+          "Sierra byte",
+          "CASM byte",
+          "alias key",
+          "alias source tag",
+          "alias compiled id",
+          "two signed declarations with interleaved rows",
+          "missing index",
+          "duplicate class write",
+          "class removal",
+          "reused rows"
+        ],
+        "malformed_cell_controls": [
+          "rejected offset=38 mutation=missing: Failed to compute operand op1 at 10:38",
+          "rejected offset=38 mutation=256: Range-check builtin: value 340282366920938463463374607431768211456 at 3:105 is out of range [0, 2^128)",
+          "rejected offset=38 mutation=pointer: Range-check builtin: found non-int value at 3:104",
+          "rejected offset=468 mutation=missing: Byte hash requires an assigned u8 at 10:468",
+          "rejected offset=468 mutation=256: Byte hash requires an assigned u8 at 10:468",
+          "rejected offset=468 mutation=pointer: Byte hash requires an assigned u8 at 10:468",
+          "rejected offset=469 mutation=missing: Byte hash requires an assigned u8 at 10:469",
+          "rejected offset=469 mutation=256: Byte hash requires an assigned u8 at 10:469",
+          "rejected offset=469 mutation=pointer: Byte hash requires an assigned u8 at 10:469",
+          "rejected offset=186100 mutation=missing: Byte hash requires an assigned u8 at 10:186100",
+          "rejected offset=186100 mutation=256: Byte hash requires an assigned u8 at 10:186100",
+          "rejected offset=186100 mutation=pointer: Byte hash requires an assigned u8 at 10:186100",
+          "rejected offset=606827 mutation=missing: Byte hash span exceeds assigned segment extent",
+          "rejected offset=606827 mutation=256: Byte hash requires an assigned u8 at 10:606827",
+          "rejected offset=606827 mutation=pointer: Byte hash requires an assigned u8 at 10:606827"
+        ],
+        "previous_checked_program_sha256": "16dd2269dc5590b468b49f307e8d8e7d768514ec461860db309d39d634a4c366",
+        "previous_checked_vs_current": {
+          "median_paired_ratios": {
+            "vm_seconds": 1.353779972914841,
+            "cold_seconds": 1.259010989155872,
+            "steps": 10.379881775009308
+          },
+          "runs": {
+            "software": [
+              {
+                "vm_seconds": 0.016912,
+                "cold_seconds": 0.024548208000000002,
+                "steps": 1143126,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.017003,
+                "cold_seconds": 0.023873209000000003,
+                "steps": 1143126,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.017116,
+                "cold_seconds": 0.02371975,
+                "steps": 1143126,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.016832,
+                "cold_seconds": 0.023660208000000002,
+                "steps": 1143126,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.016533,
+                "cold_seconds": 0.023662917000000002,
+                "steps": 1143126,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.017292,
+                "cold_seconds": 0.024273375,
+                "steps": 1143126,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.016674,
+                "cold_seconds": 0.023676250000000003,
+                "steps": 1143126,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.017162,
+                "cold_seconds": 0.024792583,
+                "steps": 1143126,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.016586,
+                "cold_seconds": 0.023294125000000002,
+                "steps": 1143126,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.016814,
+                "cold_seconds": 0.023849541000000002,
+                "steps": 1143126,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.016994,
+                "cold_seconds": 0.024021375,
+                "steps": 1143126,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.017307,
+                "cold_seconds": 0.024129459000000002,
+                "steps": 1143126,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.016857,
+                "cold_seconds": 0.023894041,
+                "steps": 1143126,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.018574,
+                "cold_seconds": 0.026115875,
+                "steps": 1143126,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.01747,
+                "cold_seconds": 0.02511375,
+                "steps": 1143126,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              }
+            ],
+            "experimental": [
+              {
+                "vm_seconds": 0.012397,
+                "cold_seconds": 0.018707,
+                "steps": 110129,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.012546,
+                "cold_seconds": 0.018961875,
+                "steps": 110129,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.011958,
+                "cold_seconds": 0.0187405,
+                "steps": 110129,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.01239,
+                "cold_seconds": 0.019475208,
+                "steps": 110129,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.01257,
+                "cold_seconds": 0.01953625,
+                "steps": 110129,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.012359,
+                "cold_seconds": 0.018784833,
+                "steps": 110129,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.012515,
+                "cold_seconds": 0.019213958,
+                "steps": 110129,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.012749,
+                "cold_seconds": 0.019387625000000002,
+                "steps": 110129,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.012661,
+                "cold_seconds": 0.019287125000000002,
+                "steps": 110129,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.01253,
+                "cold_seconds": 0.018921959000000002,
+                "steps": 110129,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.012553,
+                "cold_seconds": 0.019334208000000002,
+                "steps": 110129,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.012512,
+                "cold_seconds": 0.019234167,
+                "steps": 110129,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.012549,
+                "cold_seconds": 0.018911292,
+                "steps": 110129,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.012091,
+                "cold_seconds": 0.019050208000000003,
+                "steps": 110129,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              },
+              {
+                "vm_seconds": 0.014319,
+                "cold_seconds": 0.021303417,
+                "steps": 110129,
+                "spans": 5,
+                "bytes_hashed_in_spans": 841513
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}
