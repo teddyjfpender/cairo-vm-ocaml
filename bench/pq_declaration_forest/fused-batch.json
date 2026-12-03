@@ -1,0 +1,2108 @@
+{
+  "vm": {
+    "bytes": 5530120,
+    "sha256": "a2d21f0b4327b73acce9918a48af62269a23aab69dd0daae67efd6bee9e7786c"
+  },
+  "cases": {
+    "blake2s-compact": {
+      "reordered_program": {
+        "bytes": 191846,
+        "sha256": "915b6acca1e66585392c8eb07c0a151cc22ce9556b731a2acae9e33adfadef5e"
+      },
+      "original_program": {
+        "bytes": 189910,
+        "sha256": "11b3dbd060e6b608b87c718ce3cad6b6f8a82e96df912de865e11f531533343d"
+      },
+      "private": {
+        "bytes": 424792,
+        "sha256": "efcfe3848175e4ea4777a7f9d75f0ad6a1566287b02b484adbec412e423927bd"
+      },
+      "public": {
+        "bytes": 346,
+        "sha256": "7a5e8d4f0c1bcc6307d0cd13dc831ad60219221c2030b4387b4df410297ed565"
+      },
+      "physical": {
+        "blake": {
+          "bytes": 1271013,
+          "sha256": "0cc30814b023f1e67300e8aea8e5a7d2854c51224ce25a3d2d2d6d8dec7df51c"
+        },
+        "byte_ops": {
+          "bytes": 10,
+          "sha256": "7eef6bf7386c64fd2915b6dd408adf1a3a939a8f37443d18935cf6ba328d231c"
+        },
+        "memory": {
+          "bytes": 18559680,
+          "sha256": "501e403d017cd41742cb1a0fbe0218aa8a3cba9fb2a6a073e583692ff61ed624"
+        },
+        "pcs": {
+          "bytes": 20832,
+          "sha256": "3c04747bc8c81cfd4bf6b47b7fcae457d01e9e9efbe8112476d6c373813fdac5"
+        },
+        "resources": {
+          "bytes": 575882,
+          "sha256": "0500a82f2ede61c789a1c626211fb86b066d806f81c01bedede8a55650b19846"
+        },
+        "sha3": {
+          "bytes": 185983,
+          "sha256": "f3123be59989dd1a52044dd67da5825e59bb09e4e8ddd564adf88eb1a2777f96"
+        },
+        "trace": {
+          "bytes": 846288,
+          "sha256": "b67aa38b4e7469ba52379751c7bb0a37d45146635c62b502aad918eb4510b535"
+        }
+      },
+      "paired": [
+        {
+          "original": {
+            "vm_ms": 3.0869999999999997,
+            "process_ms": 8.135125,
+            "steps": 35248,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "scalar": {
+            "vm_ms": 3.0599999999999996,
+            "process_ms": 7.622833,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 2.746,
+            "process_ms": 7.252458,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          }
+        },
+        {
+          "original": {
+            "vm_ms": 3.045,
+            "process_ms": 7.660042,
+            "steps": 35248,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 2.735,
+            "process_ms": 7.330291,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "scalar": {
+            "vm_ms": 3.0829999999999997,
+            "process_ms": 7.5405,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "scalar": {
+            "vm_ms": 3.166,
+            "process_ms": 8.580417,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "original": {
+            "vm_ms": 3.061,
+            "process_ms": 7.898208,
+            "steps": 35248,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 2.6879999999999997,
+            "process_ms": 7.432792,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          }
+        },
+        {
+          "scalar": {
+            "vm_ms": 3.064,
+            "process_ms": 7.669792,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 2.798,
+            "process_ms": 7.837916,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "original": {
+            "vm_ms": 3.2230000000000003,
+            "process_ms": 7.711167,
+            "steps": 35248,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "simd": {
+            "vm_ms": 2.6510000000000002,
+            "process_ms": 7.3195,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "original": {
+            "vm_ms": 3.061,
+            "process_ms": 7.559042,
+            "steps": 35248,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "scalar": {
+            "vm_ms": 2.8930000000000002,
+            "process_ms": 7.263125,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "simd": {
+            "vm_ms": 2.697,
+            "process_ms": 7.297916,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "scalar": {
+            "vm_ms": 2.9619999999999997,
+            "process_ms": 8.456625,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "original": {
+            "vm_ms": 3.153,
+            "process_ms": 8.534875,
+            "steps": 35248,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "original": {
+            "vm_ms": 2.786,
+            "process_ms": 8.966583,
+            "steps": 35248,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "scalar": {
+            "vm_ms": 3.043,
+            "process_ms": 8.813,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 2.787,
+            "process_ms": 7.86,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          }
+        },
+        {
+          "original": {
+            "vm_ms": 3.036,
+            "process_ms": 7.86875,
+            "steps": 35248,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 2.777,
+            "process_ms": 7.346708,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "scalar": {
+            "vm_ms": 3.141,
+            "process_ms": 7.951792,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "scalar": {
+            "vm_ms": 3.16,
+            "process_ms": 8.603708,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "original": {
+            "vm_ms": 3.13,
+            "process_ms": 8.440833,
+            "steps": 35248,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 2.71,
+            "process_ms": 8.116709,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          }
+        },
+        {
+          "scalar": {
+            "vm_ms": 3.002,
+            "process_ms": 8.184208,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 2.747,
+            "process_ms": 8.056667,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "original": {
+            "vm_ms": 3.074,
+            "process_ms": 8.245583,
+            "steps": 35248,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "simd": {
+            "vm_ms": 2.828,
+            "process_ms": 8.375916,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "original": {
+            "vm_ms": 3.2560000000000002,
+            "process_ms": 9.038208,
+            "steps": 35248,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "scalar": {
+            "vm_ms": 3.398,
+            "process_ms": 9.550708,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "simd": {
+            "vm_ms": 2.7680000000000002,
+            "process_ms": 8.367792,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "scalar": {
+            "vm_ms": 3.1069999999999998,
+            "process_ms": 8.639375,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "original": {
+            "vm_ms": 3.19,
+            "process_ms": 8.774041,
+            "steps": 35248,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "original": {
+            "vm_ms": 3.1310000000000002,
+            "process_ms": 8.773625,
+            "steps": 35248,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "scalar": {
+            "vm_ms": 3.1879999999999997,
+            "process_ms": 8.880125,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 2.81,
+            "process_ms": 8.480417,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          }
+        },
+        {
+          "original": {
+            "vm_ms": 3.564,
+            "process_ms": 9.424333,
+            "steps": 35248,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 2.783,
+            "process_ms": 8.631458,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "scalar": {
+            "vm_ms": 3.337,
+            "process_ms": 9.50775,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "scalar": {
+            "vm_ms": 3.189,
+            "process_ms": 9.738083,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "original": {
+            "vm_ms": 3.1679999999999997,
+            "process_ms": 10.363167,
+            "steps": 35248,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 2.8440000000000003,
+            "process_ms": 9.7675,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          }
+        },
+        {
+          "scalar": {
+            "vm_ms": 5.316000000000001,
+            "process_ms": 12.051625,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 2.7950000000000004,
+            "process_ms": 8.149416,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "original": {
+            "vm_ms": 2.989,
+            "process_ms": 7.892167,
+            "steps": 35248,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "simd": {
+            "vm_ms": 2.974,
+            "process_ms": 9.46175,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "original": {
+            "vm_ms": 3.185,
+            "process_ms": 11.614666,
+            "steps": 35248,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "scalar": {
+            "vm_ms": 3.2529999999999997,
+            "process_ms": 10.35175,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "simd": {
+            "vm_ms": 3.392,
+            "process_ms": 10.924916,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "scalar": {
+            "vm_ms": 3.251,
+            "process_ms": 10.129041,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "original": {
+            "vm_ms": 4.053,
+            "process_ms": 11.91675,
+            "steps": 35248,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "original": {
+            "vm_ms": 3.176,
+            "process_ms": 8.78875,
+            "steps": 35248,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "scalar": {
+            "vm_ms": 3.176,
+            "process_ms": 8.62325,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 2.805,
+            "process_ms": 9.223584,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          }
+        },
+        {
+          "original": {
+            "vm_ms": 3.196,
+            "process_ms": 9.212333,
+            "steps": 35248,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 2.854,
+            "process_ms": 9.108917,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "scalar": {
+            "vm_ms": 3.402,
+            "process_ms": 9.114666,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "scalar": {
+            "vm_ms": 3.6380000000000003,
+            "process_ms": 10.717625,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "original": {
+            "vm_ms": 3.186,
+            "process_ms": 9.100417,
+            "steps": 35248,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 2.8310000000000004,
+            "process_ms": 10.387916,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          }
+        },
+        {
+          "scalar": {
+            "vm_ms": 3.641,
+            "process_ms": 11.422583,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 3.648,
+            "process_ms": 12.481291,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "original": {
+            "vm_ms": 3.7889999999999997,
+            "process_ms": 11.443166,
+            "steps": 35248,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "simd": {
+            "vm_ms": 2.848,
+            "process_ms": 9.373833,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "original": {
+            "vm_ms": 3.191,
+            "process_ms": 10.121791,
+            "steps": 35248,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "scalar": {
+            "vm_ms": 4.207,
+            "process_ms": 13.836833,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "simd": {
+            "vm_ms": 2.8089999999999997,
+            "process_ms": 8.637792,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "scalar": {
+            "vm_ms": 3.178,
+            "process_ms": 9.054167,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "original": {
+            "vm_ms": 3.22,
+            "process_ms": 10.660875,
+            "steps": 35248,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "original": {
+            "vm_ms": 3.2079999999999997,
+            "process_ms": 10.196042,
+            "steps": 35248,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "scalar": {
+            "vm_ms": 3.191,
+            "process_ms": 11.95575,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 2.862,
+            "process_ms": 12.360833,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          }
+        },
+        {
+          "original": {
+            "vm_ms": 3.136,
+            "process_ms": 9.56575,
+            "steps": 35248,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 2.846,
+            "process_ms": 8.487208,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "scalar": {
+            "vm_ms": 3.0860000000000003,
+            "process_ms": 8.459333,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "scalar": {
+            "vm_ms": 3.249,
+            "process_ms": 8.624791,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "original": {
+            "vm_ms": 2.991,
+            "process_ms": 8.18125,
+            "steps": 35248,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 2.69,
+            "process_ms": 7.623542,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          }
+        },
+        {
+          "scalar": {
+            "vm_ms": 3.1740000000000004,
+            "process_ms": 8.733792,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 2.954,
+            "process_ms": 8.228,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "original": {
+            "vm_ms": 2.976,
+            "process_ms": 8.419583,
+            "steps": 35248,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "simd": {
+            "vm_ms": 2.817,
+            "process_ms": 8.360875,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "original": {
+            "vm_ms": 3.1470000000000002,
+            "process_ms": 8.25775,
+            "steps": 35248,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "scalar": {
+            "vm_ms": 3.13,
+            "process_ms": 8.211416,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "simd": {
+            "vm_ms": 2.702,
+            "process_ms": 7.443042,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "scalar": {
+            "vm_ms": 3.159,
+            "process_ms": 8.484875,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "original": {
+            "vm_ms": 3.124,
+            "process_ms": 8.043542,
+            "steps": 35248,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "original": {
+            "vm_ms": 3.144,
+            "process_ms": 8.275583,
+            "steps": 35248,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "scalar": {
+            "vm_ms": 3.1449999999999996,
+            "process_ms": 8.16775,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 2.493,
+            "process_ms": 7.300041,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          }
+        },
+        {
+          "original": {
+            "vm_ms": 3.074,
+            "process_ms": 8.1035,
+            "steps": 35248,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 2.8649999999999998,
+            "process_ms": 7.919125,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "scalar": {
+            "vm_ms": 3.1,
+            "process_ms": 7.865167,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "scalar": {
+            "vm_ms": 3.1670000000000003,
+            "process_ms": 8.16975,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "original": {
+            "vm_ms": 3.109,
+            "process_ms": 8.32525,
+            "steps": 35248,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 2.748,
+            "process_ms": 7.844709,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          }
+        },
+        {
+          "scalar": {
+            "vm_ms": 3.1510000000000002,
+            "process_ms": 8.2775,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 2.85,
+            "process_ms": 8.113167,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "original": {
+            "vm_ms": 3.214,
+            "process_ms": 8.252959,
+            "steps": 35248,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "simd": {
+            "vm_ms": 2.624,
+            "process_ms": 7.313083,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "original": {
+            "vm_ms": 3.093,
+            "process_ms": 8.106208,
+            "steps": 35248,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "scalar": {
+            "vm_ms": 2.942,
+            "process_ms": 7.849916,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "simd": {
+            "vm_ms": 2.7230000000000003,
+            "process_ms": 8.068791,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "scalar": {
+            "vm_ms": 3.128,
+            "process_ms": 8.174708,
+            "steps": 35262,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "original": {
+            "vm_ms": 3.101,
+            "process_ms": 8.008875,
+            "steps": 35248,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        }
+      ],
+      "summary": {
+        "vm_ms": {
+          "original": 3.14,
+          "scalar": 3.1630000000000003,
+          "simd": 2.7965,
+          "paired_ratio": 1.1248552931914488,
+          "wins": 34
+        },
+        "process_ms": {
+          "original": 8.430208,
+          "scalar": 8.613479,
+          "simd": 8.133062500000001,
+          "paired_ratio": 1.0442837418787523,
+          "wins": 26
+        }
+      }
+    },
+    "blake3-compact": {
+      "reordered_program": {
+        "bytes": 191842,
+        "sha256": "ebc09652b5ab8ff1ac7515723d01363e2455f4f5db882e9fc75593a6dafc49d9"
+      },
+      "original_program": {
+        "bytes": 189906,
+        "sha256": "45802dc089c8ac0e38520b248905538ca03b096c8972b833ab4ebfac1a65439e"
+      },
+      "private": {
+        "bytes": 424214,
+        "sha256": "905bab1da18c238b6f6431ed6d1bfe1373cf9c12c9da24bac4393b7efb1aa944"
+      },
+      "public": {
+        "bytes": 346,
+        "sha256": "7cc08b69b820973dc17ea060161b55f2e03bc42d2b9e8bdc34cbc7414693e5d3"
+      },
+      "physical": {
+        "blake": {
+          "bytes": 1269663,
+          "sha256": "a6965bb1341ed1ae54238d39f53d03d440fe88019b8245d34873903bbbacbd8b"
+        },
+        "byte_ops": {
+          "bytes": 10,
+          "sha256": "7eef6bf7386c64fd2915b6dd408adf1a3a939a8f37443d18935cf6ba328d231c"
+        },
+        "memory": {
+          "bytes": 18438080,
+          "sha256": "e35a47f2082fbb89e7f87b24b2042430984ad8e1ce02fbfa2046aad97c0362c3"
+        },
+        "pcs": {
+          "bytes": 20750,
+          "sha256": "5ff095c2ce62314cc7c0cfa87db8bd10f5e523ce8f2fe6b5348e77f986441208"
+        },
+        "resources": {
+          "bytes": 573832,
+          "sha256": "55f3e04ee122100a31be67523e38dce1c02e6e7d882c83f199f6288b3a45c44d"
+        },
+        "sha3": {
+          "bytes": 185983,
+          "sha256": "914055194ba0d0432b659a519252293bc174cd13b098656bc0d3deb7ffc1f5a8"
+        },
+        "trace": {
+          "bytes": 782256,
+          "sha256": "b3351d1f3a8bfd16f32cdb9f6818fc38bd9a749e6b6e880a6044c69950f75e8d"
+        }
+      }
+    },
+    "blake2s-signed": {
+      "reordered_program": {
+        "bytes": 193880,
+        "sha256": "9f2428479b34b113c8c99687cc707038370eff3e47b27f9fb6b1c7a9ce49535f"
+      },
+      "original_program": {
+        "bytes": 191868,
+        "sha256": "c9b56857f0b93d6acbb0966f15c1c93cf9b72a08bd2a5ac75ea4f795082d95f9"
+      },
+      "private": {
+        "bytes": 610246,
+        "sha256": "390e4f4f3be427e713862236d259bef99ff98c2684014c552a75f8ecaaf73780"
+      },
+      "public": {
+        "bytes": 346,
+        "sha256": "7a5e8d4f0c1bcc6307d0cd13dc831ad60219221c2030b4387b4df410297ed565"
+      },
+      "physical": {
+        "blake": {
+          "bytes": 1271013,
+          "sha256": "c67c3ebacd4e68a955d6d16644a239b43c76dbabcdb3e0c1ea2d41761580294d"
+        },
+        "byte_ops": {
+          "bytes": 371091,
+          "sha256": "b70bca634b818a404c8be37cc5eb90c7c8c7fe62ddccc44f5275ea7bcbe58468"
+        },
+        "memory": {
+          "bytes": 25886600,
+          "sha256": "6db9c0eac47f9a5760803287e5b02bb2ebebd4805fb348db0e0f354daf3d6ddc"
+        },
+        "pcs": {
+          "bytes": 21098,
+          "sha256": "3c78e4fd932263031eff78d6d8d849b58fe8ff3ff5f57c304a5236b45670bd6e"
+        },
+        "resources": {
+          "bytes": 1099709,
+          "sha256": "cc336f98f030421eab47f2ba54e8020318967063db1e56b18fe239eab6d7ed4b"
+        },
+        "sha3": {
+          "bytes": 185983,
+          "sha256": "f6ac15d7153cdf6bc36dd44d86fc6a7e7ec7f76c1a4107b30d8633999205ec67"
+        },
+        "trace": {
+          "bytes": 790320,
+          "sha256": "99ec5656b29f832d75cb036237730c486457b71a3affa22d71e0898173cea365"
+        }
+      },
+      "paired": [
+        {
+          "original": {
+            "vm_ms": 3.579,
+            "process_ms": 9.642042,
+            "steps": 32916,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "scalar": {
+            "vm_ms": 3.575,
+            "process_ms": 10.103791,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 2.911,
+            "process_ms": 8.854125,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          }
+        },
+        {
+          "original": {
+            "vm_ms": 3.4619999999999997,
+            "process_ms": 9.049334,
+            "steps": 32916,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 2.938,
+            "process_ms": 8.55625,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "scalar": {
+            "vm_ms": 3.457,
+            "process_ms": 8.789625,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "scalar": {
+            "vm_ms": 3.4589999999999996,
+            "process_ms": 8.64475,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "original": {
+            "vm_ms": 3.555,
+            "process_ms": 9.169625,
+            "steps": 32916,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 2.944,
+            "process_ms": 8.594333,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          }
+        },
+        {
+          "scalar": {
+            "vm_ms": 3.509,
+            "process_ms": 8.785917,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 2.895,
+            "process_ms": 8.212417,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "original": {
+            "vm_ms": 3.483,
+            "process_ms": 8.775375,
+            "steps": 32916,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "simd": {
+            "vm_ms": 2.979,
+            "process_ms": 8.314542,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "original": {
+            "vm_ms": 3.506,
+            "process_ms": 8.998292,
+            "steps": 32916,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "scalar": {
+            "vm_ms": 3.433,
+            "process_ms": 8.725833,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "simd": {
+            "vm_ms": 2.903,
+            "process_ms": 8.381,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "scalar": {
+            "vm_ms": 3.6380000000000003,
+            "process_ms": 9.153959,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "original": {
+            "vm_ms": 3.4949999999999997,
+            "process_ms": 8.878,
+            "steps": 32916,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "original": {
+            "vm_ms": 3.489,
+            "process_ms": 8.699458,
+            "steps": 32916,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "scalar": {
+            "vm_ms": 3.573,
+            "process_ms": 8.977916,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 2.985,
+            "process_ms": 8.255625,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          }
+        },
+        {
+          "original": {
+            "vm_ms": 3.505,
+            "process_ms": 9.249667,
+            "steps": 32916,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 2.922,
+            "process_ms": 8.519917,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "scalar": {
+            "vm_ms": 3.5860000000000003,
+            "process_ms": 8.799791,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "scalar": {
+            "vm_ms": 3.468,
+            "process_ms": 9.449166,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "original": {
+            "vm_ms": 3.721,
+            "process_ms": 9.404333,
+            "steps": 32916,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 2.8579999999999997,
+            "process_ms": 8.016709,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          }
+        },
+        {
+          "scalar": {
+            "vm_ms": 3.6380000000000003,
+            "process_ms": 8.976667,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 2.996,
+            "process_ms": 8.425167,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "original": {
+            "vm_ms": 3.6380000000000003,
+            "process_ms": 9.21275,
+            "steps": 32916,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "simd": {
+            "vm_ms": 2.847,
+            "process_ms": 8.622625,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "original": {
+            "vm_ms": 3.508,
+            "process_ms": 8.820333,
+            "steps": 32916,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "scalar": {
+            "vm_ms": 3.3310000000000004,
+            "process_ms": 8.798,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "simd": {
+            "vm_ms": 2.994,
+            "process_ms": 8.322,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "scalar": {
+            "vm_ms": 3.6310000000000002,
+            "process_ms": 8.899541,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "original": {
+            "vm_ms": 3.35,
+            "process_ms": 8.558375,
+            "steps": 32916,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "original": {
+            "vm_ms": 3.59,
+            "process_ms": 9.254458,
+            "steps": 32916,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "scalar": {
+            "vm_ms": 3.679,
+            "process_ms": 9.185,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 3.193,
+            "process_ms": 8.799333,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          }
+        },
+        {
+          "original": {
+            "vm_ms": 3.49,
+            "process_ms": 9.115959,
+            "steps": 32916,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 3.068,
+            "process_ms": 8.515125,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "scalar": {
+            "vm_ms": 3.554,
+            "process_ms": 8.64875,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "scalar": {
+            "vm_ms": 3.669,
+            "process_ms": 8.863,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "original": {
+            "vm_ms": 3.732,
+            "process_ms": 9.129292,
+            "steps": 32916,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 2.988,
+            "process_ms": 8.445583,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          }
+        },
+        {
+          "scalar": {
+            "vm_ms": 3.702,
+            "process_ms": 8.9455,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 3.093,
+            "process_ms": 8.164792,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "original": {
+            "vm_ms": 3.378,
+            "process_ms": 8.398625,
+            "steps": 32916,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "simd": {
+            "vm_ms": 3.16,
+            "process_ms": 8.586292,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "original": {
+            "vm_ms": 3.686,
+            "process_ms": 8.822917,
+            "steps": 32916,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "scalar": {
+            "vm_ms": 3.563,
+            "process_ms": 8.813125,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "simd": {
+            "vm_ms": 3.148,
+            "process_ms": 8.290916,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "scalar": {
+            "vm_ms": 3.4880000000000004,
+            "process_ms": 9.024417,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "original": {
+            "vm_ms": 3.738,
+            "process_ms": 9.478834,
+            "steps": 32916,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "original": {
+            "vm_ms": 3.575,
+            "process_ms": 8.731417,
+            "steps": 32916,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "scalar": {
+            "vm_ms": 3.513,
+            "process_ms": 8.741417,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 2.936,
+            "process_ms": 8.460667,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          }
+        },
+        {
+          "original": {
+            "vm_ms": 3.6350000000000002,
+            "process_ms": 8.663417,
+            "steps": 32916,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 2.994,
+            "process_ms": 8.097542,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "scalar": {
+            "vm_ms": 3.797,
+            "process_ms": 9.427875,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "scalar": {
+            "vm_ms": 3.529,
+            "process_ms": 8.817958,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "original": {
+            "vm_ms": 3.729,
+            "process_ms": 8.819,
+            "steps": 32916,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 2.8930000000000002,
+            "process_ms": 7.981333,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          }
+        },
+        {
+          "scalar": {
+            "vm_ms": 3.422,
+            "process_ms": 8.655458,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 2.983,
+            "process_ms": 8.063917,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "original": {
+            "vm_ms": 3.578,
+            "process_ms": 9.207417,
+            "steps": 32916,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "simd": {
+            "vm_ms": 2.938,
+            "process_ms": 8.558209,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "original": {
+            "vm_ms": 3.4880000000000004,
+            "process_ms": 9.016791,
+            "steps": 32916,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "scalar": {
+            "vm_ms": 3.685,
+            "process_ms": 9.531041,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "simd": {
+            "vm_ms": 2.99,
+            "process_ms": 8.372625,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "scalar": {
+            "vm_ms": 3.625,
+            "process_ms": 9.692,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "original": {
+            "vm_ms": 3.421,
+            "process_ms": 8.651167,
+            "steps": 32916,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "original": {
+            "vm_ms": 3.574,
+            "process_ms": 9.081458,
+            "steps": 32916,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "scalar": {
+            "vm_ms": 3.3289999999999997,
+            "process_ms": 8.721167,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 2.81,
+            "process_ms": 8.485333,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          }
+        },
+        {
+          "original": {
+            "vm_ms": 3.559,
+            "process_ms": 9.259083,
+            "steps": 32916,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 3.177,
+            "process_ms": 9.072667,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "scalar": {
+            "vm_ms": 3.781,
+            "process_ms": 9.637541,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "scalar": {
+            "vm_ms": 3.599,
+            "process_ms": 9.039916,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "original": {
+            "vm_ms": 3.7439999999999998,
+            "process_ms": 9.291458,
+            "steps": 32916,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 3.092,
+            "process_ms": 8.691542,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          }
+        },
+        {
+          "scalar": {
+            "vm_ms": 3.506,
+            "process_ms": 8.715042,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 3.012,
+            "process_ms": 11.102333,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "original": {
+            "vm_ms": 3.702,
+            "process_ms": 11.066875,
+            "steps": 32916,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "simd": {
+            "vm_ms": 2.999,
+            "process_ms": 11.268041,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "original": {
+            "vm_ms": 3.6719999999999997,
+            "process_ms": 10.530917,
+            "steps": 32916,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "scalar": {
+            "vm_ms": 3.6319999999999997,
+            "process_ms": 9.893334,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "simd": {
+            "vm_ms": 2.957,
+            "process_ms": 9.224833,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "scalar": {
+            "vm_ms": 3.617,
+            "process_ms": 9.1775,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "original": {
+            "vm_ms": 3.473,
+            "process_ms": 9.0655,
+            "steps": 32916,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "original": {
+            "vm_ms": 3.5370000000000004,
+            "process_ms": 8.811792,
+            "steps": 32916,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "scalar": {
+            "vm_ms": 3.543,
+            "process_ms": 9.248875,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 2.906,
+            "process_ms": 8.875542,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          }
+        },
+        {
+          "original": {
+            "vm_ms": 3.7239999999999998,
+            "process_ms": 9.725042,
+            "steps": 32916,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 2.969,
+            "process_ms": 8.835834,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "scalar": {
+            "vm_ms": 3.7590000000000003,
+            "process_ms": 9.120583,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "scalar": {
+            "vm_ms": 3.588,
+            "process_ms": 9.105167,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "original": {
+            "vm_ms": 3.781,
+            "process_ms": 9.52925,
+            "steps": 32916,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 3.0260000000000002,
+            "process_ms": 8.952291,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          }
+        },
+        {
+          "scalar": {
+            "vm_ms": 3.897,
+            "process_ms": 9.343958,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "simd": {
+            "vm_ms": 3.068,
+            "process_ms": 8.97075,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "original": {
+            "vm_ms": 3.9029999999999996,
+            "process_ms": 9.632166,
+            "steps": 32916,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "simd": {
+            "vm_ms": 3.3289999999999997,
+            "process_ms": 8.867041,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "original": {
+            "vm_ms": 3.656,
+            "process_ms": 9.22625,
+            "steps": 32916,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "scalar": {
+            "vm_ms": 3.6380000000000003,
+            "process_ms": 9.351459,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        },
+        {
+          "simd": {
+            "vm_ms": 3.176,
+            "process_ms": 9.474375,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 1
+          },
+          "scalar": {
+            "vm_ms": 3.79,
+            "process_ms": 9.976375,
+            "steps": 32930,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          },
+          "original": {
+            "vm_ms": 3.574,
+            "process_ms": 9.8085,
+            "steps": 32916,
+            "spans": 58,
+            "hashed_bytes": 1268693,
+            "batches": 0
+          }
+        }
+      ],
+      "summary": {
+        "vm_ms": {
+          "original": 3.5745,
+          "scalar": 3.587,
+          "simd": 2.9865,
+          "paired_ratio": 1.1969405709439536,
+          "wins": 36
+        },
+        "process_ms": {
+          "original": 9.1226255,
+          "scalar": 9.0011665,
+          "simd": 8.538083499999999,
+          "paired_ratio": 1.0494453808000537,
+          "wins": 33
+        }
+      }
+    },
+    "blake3-signed": {
+      "reordered_program": {
+        "bytes": 193876,
+        "sha256": "e760185dfd270e42e26bb00f8ec581068746bb865f2b341830f90f9c914133c2"
+      },
+      "original_program": {
+        "bytes": 191864,
+        "sha256": "4220dc3500d7ed960ac411c36170e1866b4e9200fd5c0f792c7a9d375fb248ca"
+      },
+      "private": {
+        "bytes": 609668,
+        "sha256": "9819f4c74aff2a513f8bdcfb8e6e5c050a5253b3d8105adc8b8419e193d8b17b"
+      },
+      "public": {
+        "bytes": 346,
+        "sha256": "7cc08b69b820973dc17ea060161b55f2e03bc42d2b9e8bdc34cbc7414693e5d3"
+      },
+      "physical": {
+        "blake": {
+          "bytes": 1269663,
+          "sha256": "d6666cf51f022dc2e3e5d4d63ec46dd5923db480019527f135fd4d0e0563be05"
+        },
+        "byte_ops": {
+          "bytes": 371091,
+          "sha256": "70841481534dbc291e9269650a3967b6837e36492b9d6eb05de884d16e683d07"
+        },
+        "memory": {
+          "bytes": 25765000,
+          "sha256": "de8b5603de3181c5ebff87b7b3f0218e08f62249dbb6ebcae5eca646f1b539da"
+        },
+        "pcs": {
+          "bytes": 21016,
+          "sha256": "33c76bdf1af193c09d3baffa50326d09693573e82dd5fc119b9afc7c8b381e20"
+        },
+        "resources": {
+          "bytes": 1097653,
+          "sha256": "d5da2223c761f6952c6adde7653656423448064a1e9df6890e5db593061e0461"
+        },
+        "sha3": {
+          "bytes": 185983,
+          "sha256": "38db249d89c0bf8d8c56fd334720321443458c88e9e1efa5bfc440a53824788f"
+        },
+        "trace": {
+          "bytes": 726288,
+          "sha256": "f519030276cdb0701847c2f9dcf2e858a9b47365e36824d9b7255453480f170e"
+        }
+      }
+    }
+  }
+}

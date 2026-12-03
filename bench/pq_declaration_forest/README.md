@@ -126,3 +126,40 @@ a future hole, a later-filled byte, insufficient budget, a nonshared pointer,
 repeat deductions and BLAKE3 isolation. The format of proof claims remains
 one per ordinary scalar span. A proof for the specific reordered Cairo
 artifact requires its own program identity.
+
+### Combined signed declaration on the SHA3-384 runtime
+
+The same batch was also measured inside the combined transaction, class-state
+and declaration-linking program. Its 346 public bytes match the separate
+142-byte transaction, 110-byte state and 94-byte declaration-join statements.
+The compact encoding carries only one copy of the attached Sierra bytes.
+
+| BLAKE2s representation | Input bytes | Cairo steps, scalar and SIMD | VM ms, scalar → SIMD | Whole process ms, scalar → SIMD |
+| --- | ---: | ---: | ---: | ---: |
+| Compact | 424,792 | 35,262 | 3.163 → 2.797 | 8.613 → 8.133 |
+| Full signed input | 610,246 | 32,930 | 3.587 → 2.987 | 9.001 → 8.538 |
+
+Each row includes 36 interleaved triples, alternating the original scalar
+program, the reordered scalar program, and the identical reordered program
+with batch deduction. On the compact input the paired median speedups were
+1.125× for VM execution and 1.044× for the complete process. SIMD won 34 of
+36 VM comparisons and 26 of 36 process comparisons. The full signed case
+gave 1.197× and 1.049×, with 36 and 33 wins respectively. This uses packed
+programs and byte-segment input on the integrated runtime. The preceding
+state-only experiment used JSON loading and a different input loader.
+
+The physical gate compares SHA-256 for relocated memory, trace, resource
+counters and watched ranges, PCs, BLAKE claim bytes, SHA3 transcript and the
+byte-ops record in both modes for both suites and representations. Each
+matched exactly. The combined BLAKE2s program emits 58 independent BLAKE
+claims covering 1,268,693 bytes and executes one four-message batch. The
+BLAKE3 control executes zero batches. The signed and compact rejection gate
+checked 28 malformed cases across both suites. These are execution and
+artifact measurements; no proof timings are included.
+
+fused-batch.json retains the 72 paired triples, program and witness pins,
+and physical artifact fingerprints. Reproduce with fused_batch.py followed
+by the combined declaration's check.py. Supply the integrated audit
+executable, packed reordered-program directory, original signed/compact
+programs and reference witnesses directory, a fresh artifact directory, and
+the desired receipt path.
