@@ -2,6 +2,7 @@
    validation of the source span and recording the input/output relation. */
 #include "pq_hash_kernels.h"
 #include <caml/mlvalues.h>
+#include <caml/bigarray.h>
 #include <stddef.h>
 #include <string.h>
 
@@ -79,4 +80,21 @@ CAMLprim value cvm_pq_byte_digest(value use_blake3, value input, value output) {
   for (unsigned i = 0; i < 32; ++i)
     Bytes_val(output)[i] = (uint8_t)(digest[i / 4] >> (8 * (i % 4)));
   return Val_unit;
+}
+
+/* A canonical byte has the VM cell encoding (byte << 2) | 1.
+   Keep relative offsets so the caller can name the first invalid Cairo cell. */
+CAMLprim value cvm_pq_copy_span(value seg, value offset, value size, value dest, value start) {
+  intnat off = Long_val(offset), len = Long_val(size), dst = Long_val(start);
+  intnat capacity = Caml_ba_array_val(seg)->dim[0];
+  intnat output_len = caml_string_length(dest);
+  if (off < 0 || dst < 0 || len < 0 || len > capacity - off || len > output_len - dst)
+    return Val_long(-2);
+  const uintnat *cells = Caml_ba_data_val(seg);
+  for (intnat i = 0; i < len; ++i) {
+    uintnat cell = cells[off + i];
+    if ((cell & ~(uintnat)0x3fc) != 1) return Val_long(i);
+    Bytes_val(dest)[dst + i] = (uint8_t)(cell >> 2);
+  }
+  return Val_long(-1);
 }

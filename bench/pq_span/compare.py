@@ -22,11 +22,16 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     for name in ("vm", "software", "experimental", "input", "expected"):
         cli.add_argument(name, type=Path)
+    cli.add_argument("--experimental-vm", type=Path, help="compare a second runner on the experimental program")
+    cli.add_argument("--pairs", type=int, default=15)
     args = cli.parse_args()
+    if args.pairs < 1:
+        cli.error("--pairs must be positive")
     runs = {name: [] for name in ("software", "experimental")}
-    for i in range(15):
+    for i in range(args.pairs):
         for name in runs if i % 2 == 0 else reversed(runs):
-            runs[name].append(measure(args.vm, getattr(args, name), args.input, args.expected))
+            vm = (args.experimental_vm or args.vm) if name == "experimental" else args.vm
+            runs[name].append(measure(vm, getattr(args, name), args.input, args.expected))
     ratios = {k: statistics.median(a[k] / b[k] for a, b in zip(runs["software"], runs["experimental"]))
               for k in ("vm_seconds", "cold_seconds", "steps")}
     print(json.dumps({"median_paired_ratios": ratios, "runs": runs}, indent=2))

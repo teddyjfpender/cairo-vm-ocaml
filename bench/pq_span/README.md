@@ -28,3 +28,9 @@ python3 bench/pq_span/check_records.py blake3 spans.bin
 ```
 
 Repeat with blake2s, and with the source and transactions entry points for declaration coverage. The independent record checker uses Python hashlib for BLAKE2s and the blake3 package for BLAKE3. The 131 calls in each transfer cover 14,690 bytes. The declaration state covers 848,355 bytes over 63 calls with BLAKE3 and 849,119 bytes over 67 calls with BLAKE2s. The four transaction calls in each suite cover 185,890 bytes.
+
+## Checked bulk byte extraction
+
+This branch copies checked byte cells from a bounded segment into the digest buffer in one native call per span. The scanner accepts exactly the VM's 256 canonical byte encodings and returns the offset of the first invalid cell. Pointer and extent checks, work charging, cache behavior, read tracking and secure finalization use the same implementation as the parent branch.
+
+Across 31 alternating pairs with both VMs built in the release profile, the large source identity ran 1.20× faster in both suites relative to commit 40aedd4. Declaration state execution improved 1.17× in each suite. The frozen transfer ratios were 1.005× for BLAKE2s and 1.012× for BLAKE3. Guest counts and output bytes were identical on all six comparisons. The [VM timings in seconds](scan-timings.json) include input loading and secure finalization. To repeat, pass the same span program for both program arguments of compare.py and add `--experimental-vm "$updated_vm" --pairs 31`.

@@ -2,6 +2,9 @@ open Errors
 open Felt
 open Vm
 
+external copy_span : Segment.seg -> int -> int -> bytes -> int -> int =
+  "cvm_pq_copy_span" [@@noalloc]
+
 let max_instances = 65536
 let max_message = 16 * 1024 * 1024
 let max_work = 256 * 1024 * 1024
@@ -32,12 +35,10 @@ let digest vm (b : Builtin.builtin) inst =
     vm.pq_byte_work <- vm.pq_byte_work + charge;
     let data = Bytes.create length in
     let copy seg off length dst =
-      for i = 0 to length - 1 do
-        let byte = read vm seg (off + i) in
-        if not (is_small byte) || small_val byte < 0 || small_val byte > 255 then
-          fail "Byte hash requires an assigned u8 at %d:%d" seg (off + i);
-        Bytes.set data (dst + i) (Char.chr (small_val byte))
-      done in
+      match copy_span vm.segs.(seg) off length data dst with
+      | -1 -> ()
+      | -2 -> fail "Byte hash span exceeds buffer bounds"
+      | index -> fail "Byte hash requires an assigned u8 at %d:%d" seg (off + index) in
     copy s0 o0 l0 0;
     copy s1 o1 l1 l0;
     let mark seg off length =

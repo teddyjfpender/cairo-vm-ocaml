@@ -76,6 +76,22 @@ let run_suite kind =
   let start = Felt.reloc large 0 in
   record start half start half 13;
   rejected "combined message exceeds" (fun () -> at 13 0);
+  (* Bad tags in either span must report the first offending address, even
+     when a native scanner has already validated a long prefix. *)
+  let payload = segment (String.make 1025 'a') in
+  let invalid_codes = [Felt.of_int (-1); Felt.of_int 256; Felt.reloc payload 0] in
+  List.iteri (fun i invalid ->
+    let seg = Vm.add_segment vm in
+    for j = 0 to 513 do
+      Vm.write vm seg j (if j = 511 || j = 513 then invalid else Felt.of_int 255)
+    done;
+    let pos = Felt.reloc seg 3 in
+    let first = 30 + 2*i in
+    record pos 511 (Felt.reloc payload 0) 1025 first;
+    record (Felt.reloc payload 1) 1024 pos 511 (first + 1);
+    let error = Printf.sprintf "assigned u8 at %d:511" seg in
+    rejected error (fun () -> at first 0);
+    rejected error (fun () -> at (first + 1) 0)) invalid_codes;
   let current_charge = vm.pq_byte_work in
   record (Felt.reloc sparse 0) 3 suffix 0 14;
   vm.pq_byte_work <- Pq_byte_span.max_work;
