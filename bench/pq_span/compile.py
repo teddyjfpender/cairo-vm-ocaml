@@ -5,6 +5,7 @@ import shutil
 import subprocess
 import transactions
 import envelope
+import empty_rom
 
 
 def main():
@@ -16,7 +17,10 @@ def main():
     parser.add_argument("out", type=Path)
     parser.add_argument("--compiler", default="cairo-compile")
     parser.add_argument("--checked-envelope", action="store_true")
+    parser.add_argument("--empty-byte-rom", choices=["full", "partial"])
     args = parser.parse_args()
+    if args.empty_byte_rom and args.case != "state":
+        parser.error("--empty-byte-rom requires the state program")
     if args.checked_envelope and args.case != "transactions":
         parser.error("--checked-envelope requires the transactions program")
     here = Path(__file__).resolve().parent
@@ -35,8 +39,13 @@ def main():
     short = frame.index("    // All native node frames")
     context = frame.index("    assert_nn_le(kind - 1, 3);", short)
     imports = "from span import span_digest\nfrom pstc.byte_ops import unpack\n"
-    (out / "pq_os/frame.cairo").write_text(imports + frame[:short] + frame[context:start]
-                                          + (here / "frame_digest.cairo").read_text() + "\n" + frame[end:])
+    frame = (imports + frame[:short] + frame[context:start]
+             + (here / "frame_digest.cairo").read_text() + "\n" + frame[end:])
+    if args.empty_byte_rom:
+        frame = empty_rom.adapt(frame, args.bindings / "pq_base/empty_table.cairo", out, suite, args.empty_byte_rom == "partial")
+        frame = frame.replace("from pq_base.empty_table import entries",
+                              "from empty_bytes import entries as byte_entries\nfrom suite import SUITE")
+    (out / "pq_os/frame.cairo").write_text(frame)
     # Materialize fixed-width node bytes with the same 32 Cairo equalities.
     # Keep the general copy for all other sizes.
     node_paths = (args.bindings.resolve(), product / "cairo",
