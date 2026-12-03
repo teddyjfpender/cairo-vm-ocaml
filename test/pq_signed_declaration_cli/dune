@@ -4,3 +4,12 @@
   (run python3 %{dep:check.py}
        %{exe:../../bin/pq/check_blake2s.exe} %{exe:../../bin/pq/check_blake3.exe}
        %{dep:fixtures.json} %{dep:compact.zip} %{dep:../../bench/pq_declaration_forest/declarations.zip})))
+
+(rule
+ (alias runtest)
+ (deps ../../bench/pq_declaration_session/frames.py)
+ (action
+  (setenv PYTHONPATH ../../bench/pq_declaration_session
+   (run python3 %{dep:check_session.py}
+        %{exe:../../bin/pq/check_blake2s.exe} %{exe:../../bin/pq/check_blake3.exe}
+        %{dep:fixtures.json} %{dep:compact.zip} %{dep:../../bench/pq_declaration_forest/declarations.zip}))))

@@ -1,6 +1,6 @@
 (library
  (name pq_state_cli)
- (modules pq_state_cli)
+ (modules pq_state_cli pq_session)
  (libraries cairovm yojson))
 
 (executables
