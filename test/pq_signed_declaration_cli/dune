@@ -1,0 +1,6 @@
+(rule
+ (alias runtest)
+ (action
+  (run python3 %{dep:check.py}
+       %{exe:../../bin/pq/check_blake2s.exe} %{exe:../../bin/pq/check_blake3.exe}
+       %{dep:fixtures.json} %{dep:compact.zip} %{dep:../../bench/pq_declaration_forest/declarations.zip})))
