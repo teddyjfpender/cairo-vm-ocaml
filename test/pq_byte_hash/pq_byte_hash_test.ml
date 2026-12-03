@@ -30,4 +30,21 @@ let random_inputs () =
   if Digest.(to_hex (string (Buffer.contents transcript))) <> "40360fa72c35bd09e8be61eef594a79e" then
     failwith "random digest transcript mismatch"
 
-let () = official (); random_inputs ()
+let batch_vectors () =
+  let cases = Array.of_list Vectors.cases in
+  Array.iteri (fun start _ ->
+    let expected = Array.init 4 (fun i -> cases.((start+i) mod Array.length cases)) in
+    let pairs = Array.mapi (fun i (n,_,_) ->
+      let data = Bytes.init n (fun j -> Char.chr (j mod 251)) in
+      let cut = match i with 0 -> 0 | 1 -> n | 2 -> n / 2 | _ -> min 63 n in
+      Bytes.sub data 0 cut, Bytes.sub data cut (n-cut)) expected in
+    let actual = Pq_blake2s_batch.digest pairs in
+    Array.iteri (fun i (n,_,want) ->
+      if hex actual.(i) <> want then failwith (Printf.sprintf "batch vector length %d" n)) expected)
+    cases;
+  List.iter (fun count ->
+    match Pq_blake2s_batch.digest (Array.make count (Bytes.empty,Bytes.empty)) with
+    | exception Invalid_argument _ -> ()
+    | _ -> failwith "invalid batch size accepted") [0;1;3;5]
+
+let () = official (); random_inputs (); batch_vectors ()
