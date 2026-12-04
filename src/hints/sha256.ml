@@ -16,7 +16,7 @@ let k =
 
 let iv = [| 0x6A09E667; 0xBB67AE85; 0x3C6EF372; 0xA54FF53A; 0x510E527F; 0x9B05688C; 0x1F83D9AB; 0x5BE0CD19 |]
 
-let compress (state : int array) (words : int array) =
+let portable_compress (state : int array) (words : int array) =
   let w = Array.make 64 0 in
   Array.blit words 0 w 0 16;
   for i = 16 to 63 do
@@ -40,6 +40,15 @@ let compress (state : int array) (words : int array) =
   done;
   let out = [| !a; !b; !c; !d; !e; !f; !g; !h |] in
   Array.mapi (fun i v -> (state.(i) + v) land m32) out
+
+external native_available : unit -> bool = "cvm_sha256_available" [@@noalloc]
+external native_compress : int array -> int array -> int array -> bool = "cvm_sha256_block" [@@noalloc]
+
+let compress =
+  if native_available () then fun state words ->
+    let out = Array.make 8 0 in
+    if native_compress state words out then out else portable_compress state words
+  else portable_compress
 
 (* Padded SHA-256 of a whole message (sha2::Sha256::digest). *)
 let digest (msg : string) : string =

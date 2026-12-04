@@ -1,0 +1,3 @@
+(test
+ (name sha256_syscall)
+ (libraries cairovm))

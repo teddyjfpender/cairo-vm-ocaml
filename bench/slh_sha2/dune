@@ -1,0 +1,3 @@
+(executables
+ (names measure fixture)
+ (libraries cairovm unix))

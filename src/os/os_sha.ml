@@ -19,11 +19,22 @@ let compress kind state message =
 
 let process vm kind state input =
   if not (Felt.is_reloc state && Felt.is_reloc input) then fail "Expected SHA state and input pointers";
-  let read p len = Array.init len (fun i -> z_at vm p i) in
-  let result = compress kind (read state 8) (read input 16) in
-  let ptr = Felt.reloc (Vm.add_temp_segment vm) 0 in
-  write_arg vm ptr (Array.to_list (Array.map Felt.of_z result));
-  ptr
+  match kind with
+  | Sha256 ->
+      let read_words p n = Array.init n (fun i ->
+        let v = int_at vm p i in
+        if Felt.is_small v && Felt.small_val v >= 0 && Felt.small_val v <= 0xffffffff
+        then Felt.small_val v else u32 (Felt.to_z v)) in
+      let result = Sha256.compress (read_words state 8) (read_words input 16) in
+      let seg = Vm.add_temp_segment vm in
+      Array.iteri (fun i w -> Vm.write_checked vm seg i (Felt.small w)) result;
+      Felt.reloc seg 0
+  | Sha512 ->
+      let read p len = Array.init len (fun i -> z_at vm p i) in
+      let result = compress kind (read state 8) (read input 16) in
+      let ptr = Felt.reloc (Vm.add_temp_segment vm) 0 in
+      write_arg vm ptr (Array.to_list (Array.map Felt.of_z result));
+      ptr
 
 let register reg =
   let relocate c vm =
