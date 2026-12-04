@@ -177,3 +177,9 @@ the compact statement. At level 3 the median elapsed times from launching the
 decoder to verifier process exit were 40.52 and 41.19 ms respectively over
 five runs, including local file output. A narrower SHA-256 trace targets the
 dominant cost while retaining the query count used for these measurements.
+
+The same size profile compares each trace column across the complete 100-query
+opening. On both fixtures all 7,728 columns were distinct and none was
+constant. Transposing the 3,091,200 raw value bytes to column-major order
+and applying zstd level 3 produced 3,091,282 bytes on each fixture.
+Dictionary encoding repeated columns therefore offers no reduction here.

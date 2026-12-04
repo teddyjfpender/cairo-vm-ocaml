@@ -347,6 +347,18 @@ fn main() {
         );
         if std::env::var_os("SLH_PROOF_SIZE_PROFILE").is_some() {
             let queries = &proof.opening_proof.input_openings;
+            let trace_rows = &queries[0].opened_values;
+            let mut distinct_columns = std::collections::HashSet::new();
+            let mut constant_columns = 0;
+            for column in 0..NUM_SHA256_COLS {
+                let values: Vec<_> = trace_rows.iter().map(|row| row[0][column]).collect();
+                if values.iter().all(|&v| v == values[0]) {
+                    constant_columns += 1;
+                }
+                distinct_columns.insert(values);
+            }
+            println!("queried_trace_columns={} distinct_columns={} constant_columns={}",
+                NUM_SHA256_COLS, distinct_columns.len(), constant_columns);
             for (batch, opening) in queries.iter().enumerate() {
                 println!("batch={batch} queries={} row_bytes={} authentication_bytes={}",
                     opening.opened_values.len(),
