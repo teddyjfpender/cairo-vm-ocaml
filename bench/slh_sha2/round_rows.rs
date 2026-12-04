@@ -1,8 +1,9 @@
 //! Witness layout experiment for four rows of sixteen SHA-256 rounds.
 //! Indices identify the original witness cells so every carried value can
 //! be compared with its source before new transition constraints are written.
+use p3_air::utils::pack_bits_le;
 use p3_air::{Air, AirBuilder, BaseAir, WindowAccess, check_constraints};
-use p3_field::Field;
+use p3_field::{Field, PrimeCharacteristicRing};
 use p3_matrix::dense::RowMajorMatrix;
 use p3_sha256_air::{NUM_SHA256_COLS, Sha256Cols};
 use std::borrow::Borrow;
@@ -80,10 +81,13 @@ impl<F: Field> BaseAir<F> for CarryAir {
         WIDTH
     }
     fn num_periodic_columns(&self) -> usize {
-        1
+        2
     }
     fn periodic_columns(&self) -> Cow<'_, [Vec<F>]> {
-        Cow::Owned(vec![vec![F::ONE, F::ONE, F::ONE, F::ZERO]])
+        Cow::Owned(vec![
+            vec![F::ONE, F::ONE, F::ONE, F::ZERO],
+            vec![F::ONE, F::ZERO, F::ZERO, F::ZERO],
+        ])
     }
 }
 
@@ -95,6 +99,35 @@ where
         let main = builder.main();
         let current = main.current_slice();
         let next = main.next_slice();
+        let first: AB::Expr = builder.periodic_values()[1].into();
+        let last = AB::Expr::ONE - builder.periodic_values()[0].into();
+        let pack = |offset: usize| {
+            pack_bits_le::<AB::Expr, _, _>(current[offset..offset + 16].iter().copied())
+        };
+        for word in 0..8 {
+            let base = INPUT + (word / 4) * CHAIN + (3 - word % 4) * 32;
+            let tail = base + 16 * 32;
+            let output = WIDTH - 256 + word * 32;
+            for bit in 0..32 {
+                builder.when(first.clone()).assert_bool(current[base + bit]);
+                builder.when(last.clone()).assert_bool(current[tail + bit]);
+                builder
+                    .when(last.clone())
+                    .assert_bool(current[output + bit]);
+            }
+            for limb in 0..2 {
+                builder
+                    .when(first.clone())
+                    .assert_eq(current[2 * word + limb], pack(base + 16 * limb));
+            }
+            // Low and full differences must encode a single modular-add carry.
+            let low = pack(output) - current[2 * word] - pack(tail);
+            let high = pack(output + 16) - current[2 * word + 1] - pack(tail + 16);
+            let full = low.clone() + high.mul_2exp_u64(16);
+            let mut finalize = builder.when(last.clone());
+            finalize.assert_zero(low.clone() * (low + AB::Expr::from_u32(1 << 16)));
+            finalize.assert_zero(full.clone() * (full + AB::Expr::ONE.mul_2exp_u64(32)));
+        }
         let mut link = builder.when(builder.periodic_values()[0]);
         for i in 0..INPUT {
             link.assert_eq(current[i], next[i]);
@@ -149,6 +182,27 @@ mod tests {
     use super::*;
     use p3_baby_bear::BabyBear;
     use p3_field::PrimeCharacteristicRing;
+
+    #[test]
+    fn final_feed_forward_wraps_and_rejects_changed_limbs() {
+        let mut trace = RowMajorMatrix::new(vec![BabyBear::ZERO; 4 * WIDTH], WIDTH);
+        // H0 = 0xffffffff, final a = 1, output H0 = 0.
+        for phase in 0..4 {
+            trace.values[phase * WIDTH..phase * WIDTH + 2].fill(BabyBear::from_u32(65535));
+        }
+        let initial = INPUT + 3 * 32;
+        trace.values[initial..initial + 32].fill(BabyBear::ONE);
+        trace.values[3 * WIDTH + initial + 16 * 32] = BabyBear::ONE;
+        check_constraints(&CarryAir, &trace, &[]);
+        for cell in [initial, initial + 16, 4 * WIDTH - 256, 4 * WIDTH - 256 + 16] {
+            let before = trace.values[cell];
+            trace.values[cell] = BabyBear::ONE - before;
+            assert!(
+                std::panic::catch_unwind(|| check_constraints(&CarryAir, &trace, &[])).is_err()
+            );
+            trace.values[cell] = before;
+        }
+    }
 
     #[test]
     fn rejects_broken_carries_at_each_internal_boundary() {
