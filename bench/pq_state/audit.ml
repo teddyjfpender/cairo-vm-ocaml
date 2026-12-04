@@ -36,14 +36,19 @@ let verify_instances run export =
       count
 
 let () =
-  let profile = match Array.length Sys.argv with
-    | 5 -> None
-    | 6 | 7 -> Some Sys.argv.(5)
-    | _ -> failwith "usage: audit PROGRAM INPUT EXPECTED MAX_STEPS [PC_COUNTS [BLAKE3_WORDS]]" in
-  let program = Program.load_file Sys.argv.(1) in
-  let data = read_bounded Sys.argv.(2) (8 * 1024 * 1024 + 1024) in
-  let expected = read_bounded Sys.argv.(3) 1024 in
-  let steps = int_of_string Sys.argv.(4) in
+  (* Authenticated image transcripts publish the complete checked word table.
+     The historical state-audit invocation retains its 1 KiB public limit. *)
+  let first = if Array.length Sys.argv > 1 && Sys.argv.(1) = "--image-transcript" then 2 else 1 in
+  let arg i = Sys.argv.(first + i) in
+  let count = Array.length Sys.argv - first in
+  let profile = match count with
+    | 4 -> None
+    | 5 | 6 -> Some (arg 4)
+    | _ -> failwith "usage: audit [--image-transcript] PROGRAM INPUT EXPECTED MAX_STEPS [PC_COUNTS [BLAKE3_WORDS]]" in
+  let program = Program.load_file (arg 0) in
+  let data = read_bounded (arg 1) (8 * 1024 * 1024 + 1024) in
+  let expected = read_bounded (arg 2) (if first = 2 then 128 * 1024 else 1024) in
+  let steps = int_of_string (arg 3) in
   if steps <= 0 then invalid_arg "step limit must be positive";
   let reg, compile_hint = Hints.extend () in
   let loaded = ref false in
@@ -63,7 +68,7 @@ let () =
   if not !loaded then failwith "PSTC input was not consumed";
   Finalize.end_run r ~secure:true ~allow_missing:false;
   let elapsed = Unix.gettimeofday () -. start in
-  let export = if Array.length Sys.argv = 7 then Some Sys.argv.(6) else None in
+  let export = if count = 6 then Some (arg 5) else None in
   let instances = verify_instances r export in
   let output = Artifacts.output_lines r |> List.map (fun s -> Char.chr (int_of_string s)) in
   if String.of_seq (List.to_seq output) <> expected then failwith "public statement mismatch";
