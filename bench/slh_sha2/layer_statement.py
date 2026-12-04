@@ -22,8 +22,10 @@ def sha(data):
 digest = sha(r + seed + sha(r + pk + bytes(2) + message) + bytes(4))
 tree = int.from_bytes(digest[20:28], "big") & ((1 << 54) - 1)
 leaf = int.from_bytes(digest[28:30], "big") & 511
-def fors_hash(kind, height, index, body):
+fors_calls = []
+def fors_hash(kind, height, index, body, side=None):
     addr = struct.pack(">BQBIII", 0, tree, kind, leaf, height, index)
+    fors_calls.append((kind, height, addr + body, side))
     return sha(seed + bytes(48) + addr + body)[:16]
 
 roots = []
@@ -36,8 +38,9 @@ for i in range(14):
         pos += 16
         sibling = signature[pos:pos+16]
         pair = sibling + node if index % 2 else node + sibling
+        side = index % 2
         index //= 2
-        node = fors_hash(3, height, index, pair)
+        node = fors_hash(3, height, index, pair, side)
     roots.append(node)
 layer_message = int.from_bytes(fors_hash(4, 0, 0, b"".join(roots)), "big")
 digits = [int(c, 16) for c in f"{layer_message:032x}"]
@@ -58,6 +61,23 @@ if sys.argv[2:] in (["--records"], ["--statement"], ["--records-all"], ["--state
     state = sha2_compress_function(IV, compute_message_schedule(struct.unpack(">16I", prefix)))
     midstate = struct.pack(">8I", *state)
     print((prefix + struct.pack(">8I", *IV) + midstate).hex())
+    for kind, height, body, side in fors_calls:
+        padded = body + bytes([128]) + bytes((-len(body)-9) % 64) + ((64+len(body))*8).to_bytes(8, "big")
+        chaining = state
+        for pos in range(0, len(padded), 64):
+            block = padded[pos:pos+64]
+            input_state = struct.pack(">8I", *chaining)
+            chaining = sha2_compress_function(chaining, compute_message_schedule(struct.unpack(">16I", block)))
+            output_state = struct.pack(">8I", *chaining)
+            if statement_only and side is not None:
+                start = 22 + 16 * side
+                block = block[:start] + bytes(16) + block[start+16:]
+            if statement_only and pos:
+                input_state = bytes(32)
+            if statement_only and (pos+64 < len(padded) or (kind == 3 and height < 12)):
+                output_state = bytes(32)
+            print((block + input_state + output_state).hex())
+        assert struct.pack(">8I", *chaining) == sha(prefix + body)
     for layer in range(layers):
         ends = []
         for index, digit in enumerate(digits):

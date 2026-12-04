@@ -28,7 +28,8 @@ impl BoundCompression {
         let mut incoming = None;
         let mut blocks_left = 0;
         let mut endpoints = [None; 35];
-        let mut leaf_offset = 0;
+        let mut leaf_offset = None;
+        let mut fors_roots = Vec::new();
         let mut incoming_state = false;
         for (index, row) in records.iter().enumerate() {
             // Row zero initializes the seed. Every WOTS chain runs through step 14.
@@ -47,7 +48,7 @@ impl BoundCompression {
                     }
                 }
                 blocks_left = 10;
-                leaf_offset = 11 + 8 * ((row[3] >> 16) & 1) as usize;
+                leaf_offset = Some(11 + 8 * ((row[3] >> 16) & 1) as usize);
             }
             if index != 0 && blocks_left == 0 && address_type == 0 && row[5] >> 16 == 14 {
                 let chain = (row[4] >> 16) as usize;
@@ -57,16 +58,30 @@ impl BoundCompression {
                 }
                 assert!(endpoints[chain].replace(bytes).is_none());
             }
+            if index != 0 && blocks_left == 0 && address_type == 3 && row[4] >> 16 == 12 {
+                fors_roots.extend(row[24..28].iter().flat_map(|w| w.to_be_bytes()));
+            }
+            if index != 0 && blocks_left == 0 && address_type == 4 {
+                let body: Vec<_> = records[index..index + 4]
+                    .iter()
+                    .flat_map(|r| r[..16].iter().flat_map(|w| w.to_be_bytes()))
+                    .collect();
+                assert_eq!(fors_roots.len(), 14 * 16);
+                assert_eq!(&body[22..246], fors_roots.as_slice());
+                blocks_left = 4;
+                leaf_offset = None;
+            }
             let forward_state = blocks_left > 1;
             let next_offset = if blocks_left > 0 {
                 blocks_left -= 1;
-                (blocks_left == 0).then_some(leaf_offset)
+                if blocks_left == 0 { leaf_offset } else { None }
             } else {
                 match (index, address_type) {
                     (0, _) => None,
                     (_, 0) if row[5] >> 16 < 14 => Some(11),
                     (_, 2) if row[4] >> 16 < 9 => Some(11 + 8 * ((row[5] >> 16) & 1) as usize),
-                    (_, 0 | 2) => None,
+                    (_, 3) if row[4] >> 16 < 12 => Some(11 + 8 * ((row[5] >> 16) & 1) as usize),
+                    (_, 0 | 2 | 3) => None,
                     _ => panic!("unexpected SHA2 address type"),
                 }
             };
@@ -264,7 +279,7 @@ fn main() {
     let interior = air
         .fixed
         .iter()
-        .position(|row| row[64] == 1 && row[65] == 1)
+        .position(|row| row[64] == 1 && row[65] == 1 && (row[5] & 255) == 0)
         .unwrap();
     let path_right = air.fixed.iter().position(|row| row[66] == 1).unwrap();
     let path_left = records
@@ -273,7 +288,13 @@ fn main() {
         .position(|(record, row)| (record[2] >> 16) & 255 == 2 && row[64] == 1)
         .unwrap();
     let chained_state = air.fixed.iter().position(|row| row[68] == 1).unwrap();
+    let fors_child = air
+        .fixed
+        .iter()
+        .position(|row| (row[5] & 255) == 3 && row[64] == 1)
+        .unwrap();
     for (row, word) in [
+        (fors_child, 6),
         (interior, 6),
         (path_left, 6),
         (path_right, 10),
