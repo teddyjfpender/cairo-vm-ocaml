@@ -35,28 +35,7 @@ let verify_instances run export =
       (match export with None -> check None | Some path -> Out_channel.with_open_bin path (fun oc -> check (Some oc)));
       count
 
-let () =
-  (* Authenticated image transcripts publish the complete checked word table.
-     The historical state-audit invocation retains its 1 KiB public limit. *)
-  let collect = Array.length Sys.argv > 1 && Sys.argv.(1) = "--collect-guest" in
-  let first = if collect || (Array.length Sys.argv > 1 && Sys.argv.(1) = "--image-transcript") then 2 else 1 in
-  let arg i = Sys.argv.(first + i) in
-  let count = Array.length Sys.argv - first in
-  let output_limit = if collect then begin
-    if count <> 5 then invalid_arg "--collect-guest PROGRAM INPUT OUTPUT MAX_STEPS MAX_OUTPUT";
-    let n = int_of_string (arg 4) in
-    if n < 0 || n > 128 * 1024 then invalid_arg "guest output bound";
-    n
-  end else if first = 2 then 128 * 1024 else 1024 in
-  let profile = if collect then None else match count with
-    | 4 -> None
-    | 5 | 6 -> Some (arg 4)
-    | _ -> failwith "usage: audit [--image-transcript] PROGRAM INPUT EXPECTED MAX_STEPS [PC_COUNTS [BLAKE3_WORDS]]" in
-  let program = Program.load_file (arg 0) in
-  let data = read_bounded (arg 1) (if collect then 128 * 1024 else 8 * 1024 * 1024 + 1024) in
-  let expected = if collect then None else Some (read_bounded (arg 2) output_limit) in
-  let steps = int_of_string (arg 3) in
-  if steps <= 0 then invalid_arg "step limit must be positive";
+let execute (program : Program.t) ~data ~expected ~steps ~collect ~profile ~export ~output_limit ~output_path =
   let reg, compile_hint = Hints.extend () in
   let loaded = ref false in
   reg input_hint (fun ctx vm ->
@@ -75,7 +54,7 @@ let () =
   if not !loaded then failwith "PSTC input was not consumed";
   Finalize.end_run r ~secure:true ~allow_missing:false;
   let elapsed = Unix.gettimeofday () -. start in
-  let export = if count = 6 then Some (arg 5) else None in
+
   let instances = verify_instances r export in
   let output = if collect then begin
     let segment = List.find (fun b -> b.Builtin.kind = Output) r.vm.builtins in
@@ -101,7 +80,7 @@ let () =
       Array.iteri (fun pc n -> if n <> 0 then Printf.fprintf oc "%d %d\n" pc n) counts)) profile;
   if collect then begin
     let holes = Resources.memory_holes r in
-    Out_channel.with_open_bin (arg 2) (fun oc -> output_string oc output);
+    Out_channel.with_open_bin output_path (fun oc -> output_string oc output);
     Printf.printf "n_memory_holes=%d" holes;
     List.iter (fun b ->
       Printf.printf " %s_builtin=%d" (Builtin.bname b.Builtin.kind) (Resources.used_instances r b))
@@ -110,3 +89,55 @@ let () =
   end;
   Printf.printf "layout=%s steps=%d elapsed_s=%.6f public_bytes=%d blake3_instances=%d\n"
     layout r.vm.steps elapsed (String.length output) instances
+
+let single () =
+  (* Authenticated image transcripts publish the complete checked word table.
+     The historical state-audit invocation retains its 1 KiB public limit. *)
+  let collect = Array.length Sys.argv > 1 && Sys.argv.(1) = "--collect-guest" in
+  let first = if collect || (Array.length Sys.argv > 1 && Sys.argv.(1) = "--image-transcript") then 2 else 1 in
+  let arg i = Sys.argv.(first + i) in
+  let count = Array.length Sys.argv - first in
+  let output_limit = if collect then begin
+    if count <> 5 then invalid_arg "--collect-guest PROGRAM INPUT OUTPUT MAX_STEPS MAX_OUTPUT";
+    let n = int_of_string (arg 4) in
+    if n < 0 || n > 128 * 1024 then invalid_arg "guest output bound";
+    n
+  end else if first = 2 then 128 * 1024 else 1024 in
+  let profile = if collect then None else match count with
+    | 4 -> None
+    | 5 | 6 -> Some (arg 4)
+    | _ -> failwith "usage: audit [--image-transcript] PROGRAM INPUT EXPECTED MAX_STEPS [PC_COUNTS [BLAKE3_WORDS]]" in
+  let program = Program.load_file (arg 0) in
+  let data = read_bounded (arg 1) (if collect then 128 * 1024 else 8 * 1024 * 1024 + 1024) in
+  let expected = if collect then None else Some (read_bounded (arg 2) output_limit) in
+  let steps = int_of_string (arg 3) in
+  if steps <= 0 then invalid_arg "step limit must be positive";
+  let export = if count = 6 then Some (arg 5) else None in
+  execute program ~data ~expected ~steps ~collect ~profile ~export ~output_limit ~output_path:(arg 2)
+
+(* The host owns the private working directory and serializes requests. Only
+   immutable program data survives between executions. End a faulty worker
+   so a partial receipt can never be consumed by the next caller. *)
+let serve_guest program_path =
+  let program = Program.load_file program_path in
+  let rec loop () =
+    match input_line stdin with
+    | exception End_of_file -> ()
+    | line ->
+        (match String.split_on_char ' ' line with
+        | [limit; bound] ->
+            let steps = int_of_string limit and output_limit = int_of_string bound in
+            if steps <= 0 || output_limit < 0 || output_limit > 128 * 1024 then
+              invalid_arg "guest request bounds";
+            let data = read_bounded "input" (128 * 1024) in
+            execute program ~data ~expected:None ~steps ~collect:true ~profile:None
+              ~export:None ~output_limit ~output_path:"output";
+            flush stdout
+        | _ -> invalid_arg "guest request");
+        loop ()
+  in loop ()
+
+let () =
+  if Array.length Sys.argv = 3 && Sys.argv.(1) = "--serve-guest" then
+    serve_guest Sys.argv.(2)
+  else single ()
