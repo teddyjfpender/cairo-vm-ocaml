@@ -31,9 +31,71 @@ impl BoundCompression {
         let mut leaf_offset = None;
         let mut fors_roots = Vec::new();
         let mut incoming_state = false;
+        // Two two-block hashes follow seed initialization. Bind the inner
+        // output, R and public seed to the outer MGF1 block.
+        assert_eq!(&records[2][24..32], &records[3][8..16]);
+        assert_eq!(&records[1][..4], &records[3][..4]);
+        assert_eq!(&records[1][4..8], &records[0][..4]);
+        assert_eq!(&records[0][..4], &records[3][4..8]);
+        assert_eq!(&records[1][16..24], &records[0][16..24]);
+        assert_eq!(&records[3][16..24], &records[0][16..24]);
+        let block_bytes = |index: usize| -> Vec<u8> {
+            records[index][..16]
+                .iter()
+                .flat_map(|w| w.to_be_bytes())
+                .collect()
+        };
+        let inner_start = block_bytes(1);
+        let inner_end = block_bytes(2);
+        assert_eq!(&inner_start[48..50], &[0, 0]);
+        assert_eq!(inner_end[18], 128);
+        assert!(inner_end[19..56].iter().all(|b| *b == 0));
+        assert_eq!(&inner_end[56..], &656u64.to_be_bytes());
+        let outer_end = block_bytes(4);
+        assert_eq!(&outer_end[..5], &[0, 0, 0, 0, 128]);
+        assert!(outer_end[5..56].iter().all(|b| *b == 0));
+        assert_eq!(&outer_end[56..], &544u64.to_be_bytes());
+        let last = records.last().unwrap();
+        if last[0] >> 24 == 6 {
+            assert_eq!(
+                &last[24..28],
+                &records[1][8..12],
+                "public key root mismatch"
+            );
+        }
+        let digest: Vec<_> = records[4][24..32]
+            .iter()
+            .flat_map(|w| w.to_be_bytes())
+            .collect();
+        let tree = u64::from_be_bytes(digest[20..28].try_into().unwrap()) & ((1 << 54) - 1);
+        let leaf = u16::from_be_bytes(digest[28..30].try_into().unwrap()) & 511;
+        for i in 0..14 {
+            let pos = 12 * i / 8;
+            let bits = u16::from_be_bytes(digest[pos..pos + 2].try_into().unwrap());
+            let mut idx = 4096 * i + ((bits >> (if i % 2 == 0 { 4 } else { 0 })) & 4095) as usize;
+            for height in 0..13 {
+                let row = &records[5 + 13 * i + height];
+                let block: Vec<_> = row[..16].iter().flat_map(|w| w.to_be_bytes()).collect();
+                assert_eq!(block[0], 0);
+                assert_eq!(&block[1..9], &tree.to_be_bytes());
+                assert_eq!(block[9], 3);
+                assert_eq!(&block[10..14], &u32::from(leaf).to_be_bytes());
+                assert_eq!(&block[14..18], &(height as u32).to_be_bytes());
+                assert_eq!(&block[18..22], &(idx as u32).to_be_bytes());
+                idx >>= 1;
+            }
+        }
         for (index, row) in records.iter().enumerate() {
             // Row zero initializes the seed. Every WOTS chain runs through step 14.
-            let address_type = (row[2] >> 16) & 255;
+            let address_type = if (1..=4).contains(&index) {
+                255
+            } else {
+                (row[2] >> 16) & 255
+            };
+            if index == 1 || index == 3 {
+                blocks_left = 2;
+                leaf_offset = None;
+            }
             if index != 0 && blocks_left == 0 && address_type == 1 {
                 // Chain ends and aggregation blocks are verifier-owned constants.
                 // Cross-check their bytes before committing the fixed table.

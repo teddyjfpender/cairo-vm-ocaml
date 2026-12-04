@@ -61,6 +61,19 @@ if sys.argv[2:] in (["--records"], ["--statement"], ["--records-all"], ["--state
     state = sha2_compress_function(IV, compute_message_schedule(struct.unpack(">16I", prefix)))
     midstate = struct.pack(">8I", *state)
     print((prefix + struct.pack(">8I", *IV) + midstate).hex())
+    inner = r + pk + bytes(2) + message
+    for body in (inner, r + seed + sha(inner) + bytes(4)):
+        padded = body + bytes([128]) + bytes((-len(body)-9) % 64) + (len(body)*8).to_bytes(8, "big")
+        assert len(padded) == 128
+        chaining = IV
+        for pos in (0, 64):
+            block = padded[pos:pos+64]
+            before = struct.pack(">8I", *chaining)
+            chaining = sha2_compress_function(chaining, compute_message_schedule(struct.unpack(">16I", block)))
+            after = struct.pack(">8I", *chaining)
+            print((block + (bytes(32) if statement_only and pos else before)
+                   + (bytes(32) if statement_only and not pos else after)).hex())
+        assert after == sha(body)
     for kind, height, body, side in fors_calls:
         padded = body + bytes([128]) + bytes((-len(body)-9) % 64) + ((64+len(body))*8).to_bytes(8, "big")
         chaining = state
