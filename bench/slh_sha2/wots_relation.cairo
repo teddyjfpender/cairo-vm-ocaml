@@ -33,3 +33,14 @@ func chain{range_check_ptr}(rec: felt*, state: felt*, node: felt*, address: felt
     return chain(rec + 32, state, rec + 24, address, step + 1);
 }
 
+
+// Write base-16 digits most significant first and accumulate the WOTS checksum.
+func nibbles{range_check_ptr}(value: felt, end: felt*, count: felt, checksum: felt) -> (sum: felt) {
+    if (count == 0) {
+        assert value = 0;
+        return (checksum,);
+    }
+    let (q, digit) = unsigned_div_rem(value, 16);
+    assert [end - 1] = digit;
+    return nibbles(q, end - 1, count - 1, checksum + 15 - digit);
+}

@@ -1,6 +1,6 @@
 """Emit a fixed Cairo statement for layer zero of the SHA2-128s devnet run.
 
-Use fixture.exe VECTORS records | python layer_statement.py VECTORS > layer.cairo.
+Use python layer_statement.py VECTORS > layer.cairo.
 Compile with --cairo_path bench/slh_sha2. Expected endpoints use hashlib.
 """
 import hashlib
@@ -9,23 +9,42 @@ import sys
 from pathlib import Path
 
 vectors = Path(sys.argv[1])
-seed = (vectors / "run.pub.der").read_bytes()[-32:-16]
+pk = (vectors / "run.pub.der").read_bytes()[-32:]
+seed = pk[:16]
 signature = (vectors / "run.sig.bin").read_bytes()
 assert len(signature) == 7856
-digits = []
-first = None
-for line in sys.stdin:
-    if line.startswith("chain "):
-        _, layer, index, digit = line.split()
-        if int(layer):
-            break
-        assert int(index) == len(digits)
-        digits.append(int(digit))
-    elif first is None:
-        first = bytes.fromhex(line)
-assert len(digits) == 35 and first is not None
-address = bytearray(first[:22])
-state = struct.unpack(">8I", first[64:96])
+# Independently recover the first WOTS message from the signature's FORS paths.
+message = (vectors / "run.msg.bin").read_bytes()
+r = signature[:16]
+def sha(data):
+    return hashlib.sha256(data).digest()
+
+digest = sha(r + seed + sha(r + pk + bytes(2) + message) + bytes(4))
+tree = int.from_bytes(digest[20:28], "big") & ((1 << 54) - 1)
+leaf = int.from_bytes(digest[28:30], "big") & 511
+def fors_hash(kind, height, index, body):
+    addr = struct.pack(">BQBIII", 0, tree, kind, leaf, height, index)
+    return sha(seed + bytes(48) + addr + body)[:16]
+
+roots = []
+for i in range(14):
+    index = i * 4096 + ((int.from_bytes(digest[12*i//8:12*i//8+2], "big")
+                          >> (4 if i % 2 == 0 else 0)) & 4095)
+    pos = 16 * (1 + 13 * i)
+    node = fors_hash(3, 0, index, signature[pos:pos+16])
+    for height in range(1, 13):
+        pos += 16
+        sibling = signature[pos:pos+16]
+        pair = sibling + node if index % 2 else node + sibling
+        index //= 2
+        node = fors_hash(3, height, index, pair)
+    roots.append(node)
+layer_message = int.from_bytes(fors_hash(4, 0, 0, b"".join(roots)), "big")
+digits = [int(c, 16) for c in f"{layer_message:032x}"]
+checksum = sum(15 - d for d in digits)
+digits.extend(int(c, 16) for c in f"{checksum:03x}")
+address = bytearray(struct.pack(">BQBIII", 0, tree, 0, leaf, 0, 0))
+
 def literal(words):
     return "cast(new (" + ", ".join(map(str, words)) + "), felt*)"
 
@@ -33,12 +52,22 @@ print("""%builtins range_check bitwise
 from starkware.cairo.common.alloc import alloc
 from starkware.cairo.common.cairo_builtins import BitwiseBuiltin
 from starkware.cairo.common.cairo_sha256.sha256_utils import finalize_sha256
-from wots_relation import chain
+from wots_relation import chain, nibbles
 func main{range_check_ptr, bitwise_ptr: BitwiseBuiltin*}() {
     alloc_locals;
     let (local start) = alloc();
-    let cursor = start;""")
-print("    local state: felt* =", literal(state) + ";")
+    let (local starts) = alloc();
+    let cursor = start + 32;""")
+iv = (0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19)
+for i, word in enumerate((*struct.unpack(">16I", seed + bytes(48)), *iv)):
+    print(f"    assert start[{i}] = {word};")
+print("""    %{
+        from starkware.cairo.common.cairo_sha256.sha256_utils import compute_message_schedule, sha2_compress_function
+        segments.write_arg(ids.start + 24, sha2_compress_function(memory.get_range(ids.start + 16, 8), compute_message_schedule(memory.get_range(ids.start, 16))))
+    %}
+    let state = start + 24;""")
+print(f"    let (checksum) = nibbles({layer_message}, starts + 32, 32, 0);")
+print("    nibbles(checksum, starts + 35, 3, 0);")
 for index, digit in enumerate(digits):
     assert 0 <= digit <= 15
     offset = 16 * (1 + 14 * 13 + index)
@@ -47,7 +76,7 @@ for index, digit in enumerate(digits):
     address[18:22] = bytes(4)
     print("    tempvar addr =", literal(struct.unpack(">5I", address[:20])) + ";")
     print("    tempvar node =", literal(struct.unpack(">4I", node)) + ";")
-    print(f"    let (local cursor{index}, endpoint) = chain(cursor, state, node, addr, {digit});")
+    print(f"    let (local cursor{index}, endpoint) = chain(cursor, state, node, addr, starts[{index}]);")
     for step in range(digit, 15):
         address[18:22] = step.to_bytes(4, "big")
         node = hashlib.sha256(seed + bytes(48) + address + node).digest()[:16]
