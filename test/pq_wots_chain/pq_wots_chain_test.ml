@@ -53,9 +53,9 @@ let () =
     Felt.reloc seg 0 in
   let seed = String.make 16 's' and addr = String.make 22 'a' in
   let seed_ptr = input seed and addr_ptr = input addr in
-  let record lane nodes count =
+  let record ?(key=seed_ptr) lane nodes count =
     List.iteri (fun i v -> Vm.write vm b.base (20*lane+i) v)
-      [seed_ptr; addr_ptr; nodes; Felt.of_int count] in
+      [key; addr_ptr; nodes; Felt.of_int count] in
   let get lane i = Deduce.deduce_builtin vm b b.base (20*lane+4+i) in
   List.iteri (fun lane n ->
     let nodes = String.init (16*n) (fun i -> Char.chr (i land 255)) in
@@ -68,7 +68,14 @@ let () =
   record 4 (input "") 3;
   reject (fun () -> get 4 0);
   record 5 (input "short") 2;
-  reject (fun () -> get 5 0)
+  reject (fun () -> get 5 0);
+  let nodes = String.make 16 'n' in
+  List.iteri (fun i key ->
+    let lane = 6 + i in
+    record ~key:(input key) lane (input nodes) 1;
+    let expected = Sha256.digest (key ^ String.make 48 '\000' ^ addr ^ nodes) in
+    for j = 0 to 15 do assert (get lane j = Felt.of_int (String.get_uint8 expected j)) done
+  ) [String.make 16 't'; seed]
 
 let () =
   let vm = (Runner.initialize config program).vm in

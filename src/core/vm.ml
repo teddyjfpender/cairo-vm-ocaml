@@ -45,6 +45,7 @@ type vm = {
   mutable rules : Felt.t array; (* temp index -> destination relocatable *)
   mutable relocating : bool;
   mutable pq_byte_work : int;
+  mutable slh_seed_state : (string * int array) option;
   mutable pq_blake2s_batches : int;
   mutable allow_pq_blake2s_batch : bool;
   mutable had_temp : bool;
@@ -88,7 +89,7 @@ let create ~trace =
     ntsegs = 0;
     rules = [||];
     relocating = false;
-    pq_byte_work = 0; pq_blake2s_batches = 0; allow_pq_blake2s_batch = true; had_temp = false;
+    slh_seed_state = None; pq_byte_work = 0; pq_blake2s_batches = 0; allow_pq_blake2s_batch = true; had_temp = false;
   }
 
 let watch_segment vm seg length =

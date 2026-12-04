@@ -289,3 +289,12 @@ Construction is one run at eight workers. Verification is the median of
 three fresh invocations. Both verifiers rejected dropping the second wallet,
 reversing their order, or substituting the first wallet for the second.
 Sizes exclude the two compact sidecars, which are needed in either case.
+
+On the two pinned wallet Invoke frames, retaining the SHA-256 midstate for
+the last validated public seed in each VM reduced checked-combined verification
+from 562.65 to 505.90 µs (BLAKE2s) and from 558.40 to 502.95 µs (BLAKE3).
+These are medians of six release process means of 200 verifications each.
+Baseline and candidate ran in alternating order on the same host against
+identical frames. Both binaries passed the altered digest, key and signature
+cases. The work limit still charges for the seed block on every instance.
+The measurement covers the in-memory equation with checked hash builtins.

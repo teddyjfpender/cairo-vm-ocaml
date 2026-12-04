@@ -30,6 +30,20 @@ let input vm pointer length =
   Pq_byte_span.mark vm seg off size;
   Bytes.unsafe_to_string bytes
 
+(* Validate the seed bytes in VM memory for every instance. Only the pure
+   compression result is reusable, including across the two builtin kinds. *)
+let seed_state vm seed =
+  match vm.Vm.slh_seed_state with
+  | Some (previous, state) when String.equal seed previous -> state
+  | _ ->
+      let words = Array.make 16 0 in
+      for i = 0 to 3 do
+        words.(i) <- Option.get (Int32.unsigned_to_int (String.get_int32_be seed (4*i)))
+      done;
+      let state = Sha256.compress Sha256.iv words in
+      vm.slh_seed_state <- Some (seed, state);
+      state
+
 let run vm (b : Builtin.builtin) inst =
   let read i = Vm.read vm b.base (inst + i) in
   let seed = read 0 and address = read 1 and node = read 2 and first = read 3 in
@@ -40,10 +54,9 @@ let run vm (b : Builtin.builtin) inst =
     let work = (16 - digit) * 64 in
     if inst / 20 >= Pq_byte_span.max_instances ||
        work > Pq_byte_span.max_work - vm.pq_byte_work then Errors.fail "WOTS+ work limit";
-    let prefix = input vm seed 16 ^ String.make 48 '\000' in
+    let seed = input vm seed 16 in
     let address = input vm address 22 and node = input vm node 16 in
-    let state = Sha256.compress Sha256.iv (Array.init 16 (fun i ->
-      Option.get (Int32.unsigned_to_int (String.get_int32_be prefix (4*i))))) in
+    let state = seed_state vm seed in
     let out = Bytes.create 16 in
     if not (fused state address node digit out) then portable_chain state address node digit out;
     vm.pq_byte_work <- vm.pq_byte_work + work;
@@ -66,14 +79,13 @@ let thash vm (b : Builtin.builtin) inst =
     let work = 64 * (1 + (length + 9 + 63) / 64) in
     if inst / 20 >= Pq_byte_span.max_instances ||
        work > Pq_byte_span.max_work - vm.pq_byte_work then Errors.fail "SLH hash work limit";
-    let prefix = input vm seed 16 ^ String.make 48 '\000' in
+    let seed = input vm seed 16 in
     let body = input vm address 22 ^ input vm nodes (16*n) in
     let out = Bytes.create 16 in
     if Sha256.native_available () then begin
-      let state = Sha256.compress Sha256.iv (Array.init 16 (fun i ->
-      Option.get (Int32.unsigned_to_int (String.get_int32_be prefix (4*i))))) in
+      let state = seed_state vm seed in
       if not (seeded_hash state body out) then Errors.fail "Invalid seeded hash state"
-    end else Bytes.blit_string (Sha256.digest (prefix ^ body)) 0 out 0 16;
+    end else Bytes.blit_string (Sha256.digest (seed ^ String.make 48 '\000' ^ body)) 0 out 0 16;
     vm.pq_byte_work <- vm.pq_byte_work + work;
     Some (Array.init 16 (fun i -> Felt.of_int (Bytes.get_uint8 out i)))
   end
