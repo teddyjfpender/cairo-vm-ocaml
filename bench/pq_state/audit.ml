@@ -118,7 +118,7 @@ let single () =
 (* The host owns the private working directory and serializes requests. Only
    immutable program data survives between executions. End a faulty worker
    so a partial receipt can never be consumed by the next caller. *)
-let serve_guest program_path =
+let serve ~collect program_path =
   let program = Program.load_file program_path in
   let rec loop () =
     match input_line stdin with
@@ -127,10 +127,12 @@ let serve_guest program_path =
         (match String.split_on_char ' ' line with
         | [limit; bound] ->
             let steps = int_of_string limit and output_limit = int_of_string bound in
-            if steps <= 0 || output_limit < 0 || output_limit > 128 * 1024 then
-              invalid_arg "guest request bounds";
-            let data = read_bounded "input" (128 * 1024) in
-            execute program ~data ~expected:None ~steps ~collect:true ~profile:None
+            let maximum = if collect then 128 * 1024 else 1024 in
+            if steps <= 0 || output_limit < 0 || output_limit > maximum then
+              invalid_arg "audit request bounds";
+            let data = read_bounded "input" (if collect then 128 * 1024 else 8 * 1024 * 1024 + 1024) in
+            let expected = if collect then None else Some (read_bounded "public" output_limit) in
+            execute program ~data ~expected ~steps ~collect ~profile:None
               ~export:None ~output_limit ~output_path:"output";
             flush stdout
         | _ -> invalid_arg "guest request");
@@ -138,6 +140,7 @@ let serve_guest program_path =
   in loop ()
 
 let () =
-  if Array.length Sys.argv = 3 && Sys.argv.(1) = "--serve-guest" then
-    serve_guest Sys.argv.(2)
-  else single ()
+  match Array.to_list Sys.argv with
+  | [_; "--serve-guest"; program] -> serve ~collect:true program
+  | [_; "--serve-statement"; program] -> serve ~collect:false program
+  | _ -> single ()
