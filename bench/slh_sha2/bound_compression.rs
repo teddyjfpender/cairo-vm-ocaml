@@ -161,6 +161,7 @@ fn main() {
             3,
         );
     let fri = FriParameters::new_benchmark(ExtensionMmcs::<F, Challenge, _>::new(mmcs.clone()));
+    let generation = Instant::now();
     let trace = generate_trace_rows::<F>(
         records
             .iter()
@@ -168,6 +169,8 @@ fn main() {
             .collect(),
         fri.log_blowup,
     );
+    assert_eq!(trace.values.len(), height * NUM_SHA256_COLS);
+    let generation = generation.elapsed();
     let challenger = SerializingChallenger32::<F, HashChallenger<u8, _, 32>>::from_hasher(
         vec![],
         Keccak256Hash {},
@@ -186,7 +189,7 @@ fn main() {
     let begin = Instant::now();
     verify_with_preprocessed(&config, &air, &proof, &[], Some(&vk)).unwrap();
     println!(
-        "records={count} width={NUM_SHA256_COLS} rows={height} setup={setup:?} prove={proved:?} verify={:?}",
+        "records={count} width={NUM_SHA256_COLS} rows={height} trace={generation:?} setup={setup:?} prove={proved:?} verify={:?}",
         begin.elapsed()
     );
     // Both compressed rows remain individually valid. The new input disagrees

@@ -48,8 +48,9 @@ address = bytearray(struct.pack(">BQBIII", 0, tree, 0, leaf, 0, 0))
 # Emit a verifier-owned compression table for the external proof benchmark.
 # Include the seed initialization row, then reconstruct each address, starting
 # node and endpoint from the signed fixture independently of the OxCairo trace.
-if sys.argv[2:] in (["--records"], ["--statement"]):
-    statement_only = sys.argv[2] == "--statement"
+if sys.argv[2:] in (["--records"], ["--statement"], ["--records-all"], ["--statement-all"]):
+    statement_only = sys.argv[2].startswith("--statement")
+    layers = 7 if sys.argv[2].endswith("-all") else 1
     from starkware.cairo.common.cairo_sha256.sha256_utils import (
         IV, compute_message_schedule, sha2_compress_function,
     )
@@ -57,23 +58,44 @@ if sys.argv[2:] in (["--records"], ["--statement"]):
     state = sha2_compress_function(IV, compute_message_schedule(struct.unpack(">16I", prefix)))
     midstate = struct.pack(">8I", *state)
     print((prefix + struct.pack(">8I", *IV) + midstate).hex())
-    for index, digit in enumerate(digits):
-        offset = 16 * (1 + 14 * 13 + index)
-        node = signature[offset:offset + 16]
-        for step in range(digit, 15):
-            addr = struct.pack(">BQBIII", 0, tree, 0, leaf, index, step)
-            body = addr + node
-            digest = sha(prefix + body)
-            block = body + bytes([128]) + bytes(17) + (816).to_bytes(8, "big")
-            public_block = block
-            public_output = digest
-            if statement_only:
-                if step != digit:
-                    public_block = block[:22] + bytes(16) + block[38:]
-                if step != 14:
-                    public_output = bytes(32)
-            print((public_block + midstate + public_output).hex())
-            node = digest[:16]
+    for layer in range(layers):
+        ends = []
+        for index, digit in enumerate(digits):
+            offset = 16 * (1 + 14 * 13 + layer * 44 + index)
+            node = signature[offset:offset + 16]
+            for step in range(digit, 15):
+                addr = struct.pack(">BQBIII", layer, tree, 0, leaf, index, step)
+                body = addr + node
+                digest = sha(prefix + body)
+                block = body + bytes([128]) + bytes(17) + (816).to_bytes(8, "big")
+                public_block = block
+                public_output = digest
+                if statement_only:
+                    if step != digit:
+                        public_block = block[:22] + bytes(16) + block[38:]
+                    if step != 14:
+                        public_output = bytes(32)
+                print((public_block + midstate + public_output).hex())
+                node = digest[:16]
+            ends.append(node)
+        # Compress all 35 endpoints into the WOTS public key, then follow
+        # the nine authenticated siblings to obtain the next layer message.
+        addr = struct.pack(">BQBIII", layer, tree, 1, leaf, 0, 0)
+        node = sha(prefix + addr + b"".join(ends))[:16]
+        for height in range(1, 10):
+            offset = 16 * (1 + 14 * 13 + layer * 44 + 35 + height - 1)
+            sibling = signature[offset:offset + 16]
+            pair = sibling + node if leaf & 1 else node + sibling
+            leaf //= 2
+            addr = struct.pack(">BQBIII", layer, tree, 2, 0, height, leaf)
+            node = sha(prefix + addr + pair)[:16]
+        digits = [int(c, 16) for c in node.hex()]
+        checksum = sum(15 - d for d in digits)
+        digits.extend(int(c, 16) for c in f"{checksum:03x}")
+        leaf = tree & 511
+        tree >>= 9
+    if layers == 7 and node != pk[16:]:
+        raise ValueError("hypertree root does not match fixture public key")
     sys.exit(0)
 
 def literal(words):
