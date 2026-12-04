@@ -38,16 +38,23 @@ let verify_instances run export =
 let () =
   (* Authenticated image transcripts publish the complete checked word table.
      The historical state-audit invocation retains its 1 KiB public limit. *)
-  let first = if Array.length Sys.argv > 1 && Sys.argv.(1) = "--image-transcript" then 2 else 1 in
+  let collect = Array.length Sys.argv > 1 && Sys.argv.(1) = "--collect-guest" in
+  let first = if collect || (Array.length Sys.argv > 1 && Sys.argv.(1) = "--image-transcript") then 2 else 1 in
   let arg i = Sys.argv.(first + i) in
   let count = Array.length Sys.argv - first in
-  let profile = match count with
+  let output_limit = if collect then begin
+    if count <> 5 then invalid_arg "--collect-guest PROGRAM INPUT OUTPUT MAX_STEPS MAX_OUTPUT";
+    let n = int_of_string (arg 4) in
+    if n < 0 || n > 128 * 1024 then invalid_arg "guest output bound";
+    n
+  end else if first = 2 then 128 * 1024 else 1024 in
+  let profile = if collect then None else match count with
     | 4 -> None
     | 5 | 6 -> Some (arg 4)
     | _ -> failwith "usage: audit [--image-transcript] PROGRAM INPUT EXPECTED MAX_STEPS [PC_COUNTS [BLAKE3_WORDS]]" in
   let program = Program.load_file (arg 0) in
-  let data = read_bounded (arg 1) (8 * 1024 * 1024 + 1024) in
-  let expected = read_bounded (arg 2) (if first = 2 then 128 * 1024 else 1024) in
+  let data = read_bounded (arg 1) (if collect then 128 * 1024 else 8 * 1024 * 1024 + 1024) in
+  let expected = if collect then None else Some (read_bounded (arg 2) output_limit) in
   let steps = int_of_string (arg 3) in
   if steps <= 0 then invalid_arg "step limit must be positive";
   let reg, compile_hint = Hints.extend () in
@@ -60,7 +67,7 @@ let () =
     Hintrt.set_val vm ctx "input" (Felt.reloc seg 0);
     Hintrt.set_val vm ctx "input_size" (Felt.of_int (String.length data)));
   let layout = if List.mem "blake3" program.builtins then "perseverance_blake3" else "all_cairo" in
-  let config = { Cairo_run.default_config with layout; trace = Option.is_some profile } in
+  let config = { Cairo_run.default_config with layout; trace = collect || Option.is_some profile } in
   let r = Runner.initialize ~compile_hint config program in
   let start = Unix.gettimeofday () in
   Cpu.run ~stop:(r.end_seg, 0) ~steps r.vm r.hints;
@@ -70,8 +77,17 @@ let () =
   let elapsed = Unix.gettimeofday () -. start in
   let export = if count = 6 then Some (arg 5) else None in
   let instances = verify_instances r export in
-  let output = Artifacts.output_lines r |> List.map (fun s -> Char.chr (int_of_string s)) in
-  if String.of_seq (List.to_seq output) <> expected then failwith "public statement mismatch";
+  let output = if collect then begin
+    let segment = List.find (fun b -> b.Builtin.kind = Output) r.vm.builtins in
+    if segment.stop_ptr > output_limit then failwith "public output exceeds bound";
+    String.init segment.stop_ptr (fun i ->
+      let value = Vm.read r.vm segment.base i in
+      if value = Felt.empty || not (Felt.is_felt value) then failwith "guest output is not a felt";
+      Char.chr (Felt.to_nat value))
+  end else begin
+    Artifacts.output_lines r |> List.map (fun s -> Char.chr (int_of_string s)) |> List.to_seq |> String.of_seq
+  end in
+  Option.iter (fun bytes -> if bytes <> output then failwith "public statement mismatch") expected;
   Option.iter (fun path ->
     let counts = Array.make (Array.length program.data) 0 in
     let cursor = ref 0 in
@@ -83,5 +99,14 @@ let () =
     done;
     Out_channel.with_open_text path (fun oc ->
       Array.iteri (fun pc n -> if n <> 0 then Printf.fprintf oc "%d %d\n" pc n) counts)) profile;
+  if collect then begin
+    let holes = Resources.memory_holes r in
+    Out_channel.with_open_bin (arg 2) (fun oc -> output_string oc output);
+    Printf.printf "n_memory_holes=%d" holes;
+    List.iter (fun b ->
+      Printf.printf " %s_builtin=%d" (Builtin.bname b.Builtin.kind) (Resources.used_instances r b))
+      r.vm.builtins;
+    print_newline ()
+  end;
   Printf.printf "layout=%s steps=%d elapsed_s=%.6f public_bytes=%d blake3_instances=%d\n"
-    layout r.vm.steps elapsed (String.length expected) instances
+    layout r.vm.steps elapsed (String.length output) instances
