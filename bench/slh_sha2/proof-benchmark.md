@@ -89,3 +89,13 @@ build `bench/slh_sha2/fixture.exe` with `dune build --profile release` and
 `fixture.exe "$VECTORS" checked-syscall test/pq_blake3_vm/empty.json`.
 The interval covers in-memory signature verification. Transaction admission,
 gas metering and proof construction are outside the interval.
+
+On an AArch64 target compiled with SHA2 instructions enabled and OpenSSL
+disabled, the same interleaved checked-syscall comparison gave the following
+medians. Both builds included the public-seed reuse above. The candidate used
+Arm SHA2 instructions for arbitrary-state compression and fused WOTS+ chains.
+
+| Signed fixture | OCaml compression µs | Arm SHA2 µs | Speedup |
+| --- | ---: | ---: | ---: |
+| BLAKE2s | 1,440.7 | 405.2 | 3.56× |
+| BLAKE3 | 1,418.0 | 406.6 | 3.49× |

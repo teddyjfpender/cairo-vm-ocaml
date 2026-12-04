@@ -6,6 +6,9 @@ val iv : int array
 val compress : int array -> int array -> int array
 (** [compress state block]: the state after one 16-word block. *)
 
+val portable_compress : int array -> int array -> int array
+(** OCaml reference compression for checking accelerated implementations. *)
+
 val digest : string -> string
 (** The 32-byte SHA-256 digest of a message. *)
 

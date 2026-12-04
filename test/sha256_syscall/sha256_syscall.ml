@@ -61,3 +61,11 @@ let () =
       reject state address node 0 (Bytes.create 15)
     done
   end
+
+let () =
+  let rng = Random.State.make [|256; 512|] in
+  let word _ = Int64.to_int (Int64.logand (Random.State.bits64 rng) 0xffffffffL) in
+  for _case = 1 to 128 do
+    let state = Array.init 8 word and block = Array.init 16 word in
+    assert (Sha256.compress state block = Sha256.portable_compress state block)
+  done
