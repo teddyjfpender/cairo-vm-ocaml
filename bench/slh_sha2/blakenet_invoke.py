@@ -12,6 +12,8 @@ parser.add_argument("fixture", type=Path, help="built bench/slh_sha2/fixture.exe
 parser.add_argument("--openssl", default="openssl")
 parser.add_argument("--signed-fixtures", type=Path,
                     help="directory containing the two signed wallet Invoke fixtures and wallet-public.bin")
+parser.add_argument("--checked-program", type=Path,
+                    help="compiled Cairo program for the checked-combined VM layout")
 args = parser.parse_args()
 sys.path.insert(0, str(args.wallet.resolve()))
 import sdk
@@ -50,16 +52,28 @@ def check_digest(folder, suite, digest, other):
     msg.write_bytes(digest)
     wots, fixed, layers = compression_profile(args.fixture, folder)
     print(f"{suite} SHA-256 blocks: WOTS chains={wots}, other={fixed}, total={wots+fixed}, layers={layers}")
-    for mode in ("original", "native"):
-        command = [args.fixture.resolve(), folder, mode]
-        msg.write_bytes(digest)
+    modes = [("original",), ("native",)]
+    if args.checked_program:
+        modes.append(("checked-combined", args.checked_program.resolve()))
+    public = folder / "run.pub.der"
+    signature = folder / "run.sig.bin"
+    for mode in modes:
+        command = [args.fixture.resolve(), folder, *mode]
         result = subprocess.run(command, check=True, capture_output=True, text=True)
-        print(suite, mode, result.stdout.strip())
-        for changed in (other, bytes([digest[0] ^ 0x80]) + digest[1:]):
-            msg.write_bytes(changed)
-            failure = subprocess.run(command, capture_output=True, text=True)
-            if failure.returncode == 0 or "fixture signature rejected" not in failure.stderr:
-                raise RuntimeError("expected rejection of altered Invoke digest")
+        print(suite, mode[0], result.stdout.strip())
+        for path, index in ((msg, 0), (public, -32), (public, -1), (signature, -1)):
+            original = path.read_bytes()
+            altered = bytearray(original)
+            altered[index] ^= 0x80
+            mutations = (other, altered) if path == msg else (altered,)
+            try:
+                for changed in mutations:
+                    path.write_bytes(changed)
+                    failure = subprocess.run(command, capture_output=True, text=True)
+                    if failure.returncode == 0 or "fixture signature rejected" not in failure.stderr:
+                        raise RuntimeError(f"{suite} {mode[0]} failed rejection check for {path.name}")
+            finally:
+                path.write_bytes(original)
 
 
 with tempfile.TemporaryDirectory() as tmp:
