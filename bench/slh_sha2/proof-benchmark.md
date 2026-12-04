@@ -207,3 +207,26 @@ constraint checker. The focused `rejects_broken_carries_at_each_internal_boundar
 test rejected separate changes in each of the four carried regions at all
 three boundaries. This checks continuity within a compression; the complete
 narrow SHA and signature-binding proof is still pending.
+
+### Signed proofs with sixteen rounds per row
+
+Use `prove-rounds` in place of `prove` with the full statement and records,
+then `verify-rounds` in place of `verify-compact` with the compact sidecar.
+Both paths use the benchmark FRI configuration above. The prover builds the
+original witness, projects it, and proves the four-row layout. The standalone
+verifier reconstructs its fixed table from the raw signed inputs and sidecar.
+The constraints bind the first group's block and initial state, the last
+group's output, and the state or truncated-node links to the next compression.
+
+| Signed fixture | Wide proof bytes | Narrow proof bytes | Narrow prove | Standalone verification |
+| --- | ---: | ---: | ---: | ---: |
+| BLAKE3 | 3,514,594 | 1,489,565 | 1.508 s | 28.95 ms |
+| BLAKE2s | 3,511,267 | 1,490,950 | 1.517 s | 28.13 ms |
+
+Prove measures one proof construction call per fixture. Verification is the
+median of three invocations including input reads and fixed-table setup.
+Peak process RSS for generation, proving and verification together was
+1,497,661,440 bytes on BLAKE3 and 1,497,497,600 bytes on BLAKE2s.
+On each suite standalone verification rejected individual bit changes to
+proof, sidecar, public key, signing digest and signature. These experimental
+parameters and constraints have no independent security qualification.

@@ -262,8 +262,9 @@ where
                 builder.assert_eq(limbs(10)[limb], pack_bits_le::<AB::Expr, _, _>(majority));
             }
             let packed = |base| std::array::from_fn(|j| pack(base + 16 * j));
-            let constants =
-                std::array::from_fn(|j: usize| builder.periodic_values()[2 * t + j].into());
+            let constants = std::array::from_fn(|j: usize| {
+                builder.periodic_values()[builder.periodic_values().len() - 32 + 2 * t + j].into()
+            });
             p3_air::utils::add3(
                 builder,
                 limbs(4),
@@ -304,6 +305,100 @@ where
             }
         }
     }
+}
+
+pub struct BoundRounds(pub super::BoundCompression);
+
+impl<F: Field> BaseAir<F> for BoundRounds {
+    fn width(&self) -> usize {
+        WIDTH
+    }
+    fn num_periodic_columns(&self) -> usize {
+        34
+    }
+    fn periodic_columns(&self) -> Cow<'_, [Vec<F>]> {
+        let mut columns = <CarryAir as BaseAir<F>>::periodic_columns(&CarryAir).into_owned();
+        columns.extend(<RoundAir as BaseAir<F>>::periodic_columns(&RoundAir).into_owned());
+        Cow::Owned(columns)
+    }
+    fn preprocessed_width(&self) -> usize {
+        70
+    }
+    fn preprocessed_next_row_columns(&self) -> Vec<usize> {
+        vec![]
+    }
+    fn preprocessed_trace(&self) -> Option<RowMajorMatrix<F>> {
+        let values = self
+            .0
+            .fixed
+            .iter()
+            .flat_map(|row| (0..4).flat_map(move |_| row.iter().map(|v| F::from_u32(*v))))
+            .collect();
+        Some(RowMajorMatrix::new(values, 70))
+    }
+}
+
+impl<AB: AirBuilder> Air<AB> for BoundRounds
+where
+    AB::F: Field,
+{
+    fn eval(&self, builder: &mut AB) {
+        CarryAir.eval(builder);
+        RoundAir.eval(builder);
+        let main = builder.main();
+        let row = main.current_slice();
+        let next = main.next_slice();
+        let fixed = builder.preprocessed().current_slice().to_vec();
+        let first: AB::Expr = builder.periodic_values()[1].into();
+        let last = AB::Expr::ONE - builder.periodic_values()[0].into();
+        let block = INPUT + 2 * CHAIN + SCHEDULE;
+        let out = WIDTH - 256;
+        let pack = |cells: &[AB::Var], offset: usize| {
+            pack_bits_le::<AB::Expr, _, _>(cells[offset..offset + 16].iter().copied())
+        };
+        for half in 0..32 {
+            let mut pin = first.clone();
+            let wire = half ^ 1;
+            if (11..27).contains(&wire) {
+                pin *= AB::Expr::ONE - fixed[if wire < 19 { 64 } else { 66 }].into();
+            }
+            builder
+                .when(pin)
+                .assert_eq(pack(row, block + 16 * half), fixed[half]);
+        }
+        for half in 0..16 {
+            builder
+                .when(first.clone() * (AB::Expr::ONE - fixed[68].into()))
+                .assert_eq(row[half], fixed[32 + half]);
+            let digest = pack(row, out + 16 * half);
+            builder
+                .when(
+                    last.clone()
+                        * (AB::Expr::ONE - fixed[65].into() - fixed[67].into() - fixed[69].into()),
+                )
+                .assert_eq(digest.clone(), fixed[48 + half]);
+            builder
+                .when(last.clone() * fixed[69])
+                .assert_eq(digest, next[half]);
+        }
+        for half in 0..8 {
+            for (offset, flag) in [(11, 65), (19, 67)] {
+                builder.when(last.clone() * fixed[flag]).assert_eq(
+                    pack(row, out + 16 * (half ^ 1)),
+                    pack(next, block + 16 * ((offset + half) ^ 1)),
+                );
+            }
+        }
+    }
+}
+
+pub fn project<T: Field>(wide: &[T]) -> RowMajorMatrix<T> {
+    let map: Vec<_> = projection().into_iter().flatten().collect();
+    let mut values = Vec::with_capacity(wide.len() / NUM_SHA256_COLS * 4 * WIDTH);
+    for row in wide.chunks_exact(NUM_SHA256_COLS) {
+        values.extend(map.iter().map(|index| index.map_or(T::ZERO, |i| row[i])));
+    }
+    RowMajorMatrix::new(values, WIDTH)
 }
 
 pub fn check<T: Field + Default>(trace: &[T]) {

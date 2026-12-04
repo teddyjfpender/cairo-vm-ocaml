@@ -290,7 +290,7 @@ fn main() {
     let started = Instant::now();
     let mut args = std::env::args().skip(1);
     let mode = args.next().expect("expected prove or verify");
-    assert!(matches!(mode.as_str(), "prove" | "verify" | "verify-compact"));
+    assert!(matches!(mode.as_str(), "prove" | "verify" | "verify-compact" | "prove-rounds" | "verify-rounds"));
     let proof_file = args.next().expect("expected proof file");
     let path = args
         .next()
@@ -301,7 +301,7 @@ fn main() {
         3,
         "expected raw public key, message and signature files"
     );
-    let statement = if mode == "verify-compact" {
+    let statement = if mode == "verify-compact" || mode == "verify-rounds" {
         let outputs = account_binding::compact_outputs(&std::fs::read(path).unwrap());
         account_binding::reconstruct(&outputs, &inputs[0], &inputs[1], &inputs[2])
     } else {
@@ -332,6 +332,29 @@ fn main() {
         TwoAdicFriPcs::new(p3_dft::Radix2Bowers, mmcs, fri),
         challenger,
     );
+    if mode.ends_with("-rounds") {
+        let air = round_rows::BoundRounds(air);
+        let bits = height.ilog2() as usize + 2;
+        let (data, vk) = setup_preprocessed(&config,&air,bits).unwrap().unwrap();
+        if mode == "prove-rounds" {
+            let mut records = read_records(io::stdin().lock());
+            assert_eq!(records.len(), count);
+            records.resize(height,records[0]);
+            let wide = generate_trace_rows::<F>(records.iter().map(|r| r[..24].try_into().unwrap()).collect(),0);
+            let trace = round_rows::project(&wide.values);
+            drop(wide);
+            let begin = Instant::now();
+            let proof = prove_with_preprocessed(&config,&air,trace,&[],Some(&data)).unwrap();
+            println!("rounds_prove={:?}",begin.elapsed());
+            std::fs::write(&proof_file,postcard::to_allocvec(&proof).unwrap()).unwrap();
+        }
+        let encoded = std::fs::read(proof_file).unwrap();
+        let (proof,tail) = postcard::take_from_bytes(&encoded).unwrap();
+        assert!(tail.is_empty());
+        verify_with_preprocessed(&config,&air,&proof,&[],Some(&vk)).unwrap();
+        println!("rounds_bytes={} total={:?}",encoded.len(),started.elapsed());
+        return;
+    }
     let begin = Instant::now();
     let bits = height.ilog2() as usize;
     let (data, vk) = setup_preprocessed(&config, &air, bits).unwrap().unwrap();
