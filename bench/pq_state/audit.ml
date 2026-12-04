@@ -73,6 +73,7 @@ let () =
   if steps <= 0 then invalid_arg "step limit must be positive";
   let reg, compile_hint = Hints.extend () in
   let artifacts = Sys.getenv_opt "OXCAIRO_AUDIT_ARTIFACTS" in
+  let resources_path = Sys.getenv_opt "OXCAIRO_AUDIT_RESOURCES" in
   let scalar_input = Sys.getenv_opt "OXCAIRO_AUDIT_SCALAR_INPUT" = Some "1" in
   let input_segment = ref (-1) in
   reg Pq_input.hint (fun ctx vm ->
@@ -95,7 +96,7 @@ let () =
     else if List.mem "blake2s_bytes" program.builtins then "perseverance_blake2s_bytes"
     else if List.mem "blake3" program.builtins then "perseverance_blake3"
     else "all_cairo" in
-  let config = { Cairo_run.default_config with layout; trace = Option.is_some profile || Option.is_some artifacts } in
+  let config = { Cairo_run.default_config with layout; trace = Option.is_some profile || Option.is_some artifacts || Option.is_some resources_path } in
   let r = Runner.initialize ~compile_hint config program in
   r.vm.allow_pq_blake2s_batch <- Sys.getenv_opt "OXC_PQ_AUDIT_SCALAR" <> Some "1";
   let start = Unix.gettimeofday () in
@@ -120,6 +121,14 @@ let () =
   if Array.length Sys.argv = 9 then Byte_ops_wire.write r !input_segment Sys.argv.(8);
   let output = Artifacts.output_lines r |> List.map (fun s -> Char.chr (int_of_string s)) in
   if String.of_seq (List.to_seq output) <> expected then failwith "public statement mismatch";
+  Option.iter (fun path ->
+    let counters = List.filter_map (fun b ->
+      let count = Resources.used_instances r b in
+      if count = 0 then None else Some (Builtin.bname b.Builtin.kind ^ "_builtin", `Int count)) r.vm.builtins in
+    Yojson.Safe.to_file path (`Assoc [
+      "n_steps", `Int r.vm.steps;
+      "n_memory_holes", `Int (Resources.memory_holes r);
+      "builtin_instance_counter", `Assoc counters])) resources_path;
   Option.iter (fun path ->
     let counts = Array.make (Array.length program.data) 0 in
     let cursor = ref 0 in
