@@ -129,3 +129,11 @@ measured 411.5 and 413.4 µs respectively. Each median covers three batches
 of 200 valid verifications. The candidate still allocates two VMs and
 validates the same Cairo byte cells during deduction. The comparison
 isolates host input construction across both descriptors.
+
+The execution-only `perseverance_slh_sha2` layout composes both descriptors
+in one VM with a shared work limit. On the same bulk-loaded wallet fixtures,
+`checked-combined` reduced median in-memory verification from 407.4 to
+369.4 µs for BLAKE3 and from 402.6 to 375.2 µs for BLAKE2s versus
+`checked-bulk`. Both modes ran three interleaved batches of 200 verifications.
+The combined mode shares the input segment and seed pointer across both
+builtins. The benchmark exercises descriptor deduction from the host.

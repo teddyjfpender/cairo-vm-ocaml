@@ -47,18 +47,21 @@ external fused_chain : int array -> string -> string -> int -> bytes -> bool
 
 external native_thash : int array -> string -> bytes -> bool = "cvm_slh_sha2_thash" [@@noalloc]
 
-let checked_hash ?(bulk=false) program seed layout builtin =
+let checked_hashes ~bulk program seed layout builtins =
   let open Cairovm in
   let vm = (Runner.initialize {Cairo_run.default_config with layout}
-    {program with builtins=[builtin]}).vm in
-  let b = List.hd vm.builtins and storage = Vm.add_segment vm in
-  let offset = ref 0 and record = ref 0 in
+    {program with builtins}).vm in
+  let storage = Vm.add_segment vm in
+  let offset = ref 0 in
   let input s =
     let start = !offset in
     String.iter (fun c -> Vm.write vm storage !offset (Felt.of_int (Char.code c)); incr offset) s;
     Felt.reloc storage start in
   let input = if bulk then Vm.append_bytes vm storage else input in
   let seed_ptr = input seed in
+  fun builtin ->
+  let b = List.find (fun b -> Builtin.bname b.Builtin.kind = builtin) vm.builtins in
+  let record = ref 0 in
   fun address node digit ->
     let inputs = [seed_ptr; input address; input node; Felt.of_int digit] in
     let start = !record in
@@ -75,10 +78,18 @@ let verify pk msg sigbytes =
   let compress = if Array.length Sys.argv > 2 && List.mem Sys.argv.(2) ["syscall"; "checked-syscall"] then syscall_compressor () else Sha.compress in
   let seed_state = compress Sha.iv (words (seed ^ String.make 48 '\000') 0) in
   let mode = if Array.length Sys.argv > 2 then Sys.argv.(2) else "original" in
-  let checked = if List.mem mode ["checked"; "checked-syscall"; "checked-all"; "checked-bulk"] then
-    Some (checked_hash ~bulk:(mode = "checked-bulk") (Lazy.force checked_program) seed "perseverance_wots_chain" "pq_wots_chain") else None in
-  let thash = if mode = "checked-all" || mode = "checked-bulk" then begin
-    let hash = checked_hash ~bulk:(mode = "checked-bulk") (Lazy.force checked_program) seed "perseverance_slh_thash" "pq_slh_thash" in
+  let combined = mode = "checked-combined" in
+  let bulk = combined || mode = "checked-bulk" in
+  let chain_name = "pq_wots_chain" and hash_name = "pq_slh_thash" in
+  let shared = lazy (checked_hashes ~bulk (Lazy.force checked_program) seed
+    "perseverance_slh_sha2" [chain_name; hash_name]) in
+  let acquire layout name =
+    if combined then (Lazy.force shared) name
+    else checked_hashes ~bulk (Lazy.force checked_program) seed layout [name] name in
+  let checked = if combined || List.mem mode ["checked"; "checked-syscall"; "checked-all"; "checked-bulk"] then
+    Some (acquire "perseverance_wots_chain" chain_name) else None in
+  let thash = if combined || List.mem mode ["checked-all"; "checked-bulk"] then begin
+    let hash = acquire "perseverance_slh_thash" hash_name in
     fun body ->
       let length = String.length body - 22 in
       hash (String.sub body 0 22) (String.sub body 22 length) (length / 16)

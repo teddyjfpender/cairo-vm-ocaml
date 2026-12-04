@@ -82,3 +82,21 @@ let () =
   reject (fun () -> Vm.write vm seg 4 (Felt.of_int 1));
   List.iter (fun s -> reject (fun () -> Vm.append_bytes vm s bytes))
     [0; 1; -1; (List.hd vm.builtins).base; vm.nsegs]
+
+let () =
+  let program = {program with builtins=["pq_wots_chain"; "pq_slh_thash"]} in
+  let config = {config with layout="perseverance_slh_sha2"} in
+  reject (fun () -> Runner.initialize ~proof:true config program);
+  reject (fun () -> Runner.initialize {config with layout="starknet"} program);
+  reject (fun () -> Runner.initialize {config with secure_run=false} program);
+  let vm = (Runner.initialize config program).vm in
+  let ptr = Felt.reloc (Vm.add_byte_segment vm (String.make 22 'x')) 0 in
+  let descriptor kind last =
+    let b = List.find (fun b -> b.Builtin.kind = kind) vm.builtins in
+    List.iteri (fun i v -> Vm.write vm b.base i v) [ptr; ptr; ptr; Felt.of_int last];
+    fun () -> Deduce.deduce_builtin vm b b.base 4 in
+  let chain = descriptor Builtin.Wots_chain 15 and thash = descriptor Builtin.Slh_thash 1 in
+  vm.pq_byte_work <- Pq_byte_span.max_work - 128;
+  assert (chain () = Felt.of_int (Char.code 'x'));
+  reject thash;
+  assert (vm.pq_byte_work = Pq_byte_span.max_work - 64)

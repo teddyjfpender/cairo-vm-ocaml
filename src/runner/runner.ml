@@ -4,6 +4,7 @@ open Vm
 open Cpu
 
 let layout_builtins = function
+  | "perseverance_slh_sha2" -> Some [Output; Range_check; Wots_chain; Slh_thash]
   | "perseverance_slh_thash" -> Some [Output; Range_check; Slh_thash]
   | "perseverance_wots_chain" -> Some [Output; Range_check; Wots_chain]
   | "perseverance_blake3_path" -> Some [Output; Range_check; Blake3_bytes; Path_ops]
@@ -115,11 +116,12 @@ let initialize ?image ?(compile_hint = Hints.compile) ?layout_def ?(proof = fals
   let experimental =
     match cfg.layout with
     | "perseverance_slh_thash" -> Some Slh_thash
-    | "perseverance_wots_chain" -> Some Wots_chain
+    | "perseverance_slh_sha2" | "perseverance_wots_chain" -> Some Wots_chain
     | "perseverance_blake3" -> Some Blake3
     | "perseverance_blake3_path" | "perseverance_blake3_bytes" | "perseverance_blake3_byte_ops" | "perseverance_blake3_envelope" -> Some Blake3_bytes
     | "perseverance_blake2s_path" | "perseverance_blake2s_bytes" | "perseverance_blake2s_byte_ops" | "perseverance_blake2s_envelope" -> Some Blake2s_bytes
     | _ -> None in
+  let slh = cfg.layout = "perseverance_slh_sha2" in
   let path_ops = List.mem cfg.layout ["perseverance_blake2s_path";"perseverance_blake3_path"] in
   let envelope = List.mem cfg.layout ["perseverance_blake3_envelope"; "perseverance_blake2s_envelope"] in
   let byte_ops = envelope || List.mem cfg.layout ["perseverance_blake3_byte_ops"; "perseverance_blake2s_byte_ops"] in
@@ -130,12 +132,12 @@ let initialize ?image ?(compile_hint = Hints.compile) ?layout_def ?(proof = fals
     | None, None -> ()
   end;
   List.iter (fun k ->
-    let allowed = Some k = experimental || (k = Path_ops && path_ops) || (k = Byte_ops && byte_ops) || (k = Sha3_384_bytes && envelope) in
+    let allowed = Some k = experimental || (slh && k = Slh_thash) || (k = Path_ops && path_ops) || (k = Byte_ops && byte_ops) || (k = Sha3_384_bytes && envelope) in
     if is_experimental k && (not allowed || not cfg.secure_run) then
       if k = Blake3 then fail "BLAKE3 requires the secure perseverance_blake3 execution layout"
       else fail "%s requires the secure perseverance_%s execution layout" (bname k) (bname k))
     prog_builtins;
-  let order = match experimental with None -> all_builtins | Some k -> all_builtins @ (if envelope then [k; Byte_ops; Sha3_384_bytes] else if path_ops then [k; Path_ops] else if byte_ops then [k; Byte_ops] else [k]) in
+  let order = match experimental with None -> all_builtins | Some k -> all_builtins @ (if slh then [Wots_chain; Slh_thash] else if envelope then [k; Byte_ops; Sha3_384_bytes] else if path_ops then [k; Path_ops] else if byte_ops then [k; Byte_ops] else [k]) in
   if not (is_subsequence prog_builtins order) then fail "Disordered builtins";
   let layout_kinds, layout_def =
     if proof then begin
