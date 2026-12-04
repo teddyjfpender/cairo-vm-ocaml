@@ -256,3 +256,17 @@ eight-worker BLAKE3 time to quotient-domain trace and preprocessing
 evaluations (187 ms), trace commitment (105 ms), constraint evaluation
 (65 ms), openings (19 ms), and quotient commitment (4 ms). The same stages
 took 188, 104, 64, 19 and 4 ms on BLAKE2s. Times exclude witness generation.
+
+The opt-in `prove-rounds-4x` and `verify-rounds-4x` pair commits a
+fourfold low-degree extension, matching the quotient domain. The standard
+rounds pair uses a twofold extension. Both retain 100 FRI queries. With
+eight workers, three interleaved runs per configuration gave these medians:
+
+| Fixture | Prove, 2× → 4× | Peak process RSS, 2× → 4× | Proof bytes, 2× → 4× |
+| --- | ---: | ---: | ---: |
+| BLAKE3 | 404 → 298 ms | 1.395 → 1.018 GB | 1,489,565 → 1,530,012 |
+| BLAKE2s | 401 → 297 ms | 1.392 → 1.017 GB | 1,490,950 → 1,532,182 |
+
+The verifier selects the same explicit mode used to produce its proof.
+This benchmark varies a protocol parameter and does not establish deployment
+security or node acceptance.

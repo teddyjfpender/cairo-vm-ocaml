@@ -290,7 +290,7 @@ fn main() {
     let started = Instant::now();
     let mut args = std::env::args().skip(1);
     let mode = args.next().expect("expected prove or verify");
-    assert!(matches!(mode.as_str(), "prove" | "verify" | "verify-compact" | "prove-rounds" | "verify-rounds"));
+    assert!(matches!(mode.as_str(), "prove" | "verify" | "verify-compact" | "prove-rounds" | "verify-rounds" | "prove-rounds-4x" | "verify-rounds-4x"));
     let proof_file = args.next().expect("expected proof file");
     let path = args
         .next()
@@ -301,7 +301,7 @@ fn main() {
         3,
         "expected raw public key, message and signature files"
     );
-    let statement = if mode == "verify-compact" || mode == "verify-rounds" {
+    let statement = if mode == "verify-compact" || mode.starts_with("verify-rounds") {
         let outputs = account_binding::compact_outputs(&std::fs::read(path).unwrap());
         account_binding::reconstruct(&outputs, &inputs[0], &inputs[1], &inputs[2])
     } else {
@@ -322,7 +322,11 @@ fn main() {
             CompressionFunctionFromHasher::new(hash),
             3,
         );
-    let fri = FriParameters::new_benchmark(ExtensionMmcs::<F, Challenge, _>::new(mmcs.clone()));
+    let mut fri = FriParameters::new_benchmark(ExtensionMmcs::<F, Challenge, _>::new(mmcs.clone()));
+    // Compare committing four evaluations per trace row with the standard two.
+    if mode.ends_with("-4x") {
+        fri.log_blowup = 2;
+    }
     let blowup = fri.log_blowup;
     let challenger = SerializingChallenger32::<F, HashChallenger<u8, _, 32>>::from_hasher(
         vec![],
@@ -332,11 +336,11 @@ fn main() {
         TwoAdicFriPcs::new(p3_dft::Radix2Bowers, mmcs, fri),
         challenger,
     );
-    if mode.ends_with("-rounds") {
+    if mode.contains("-rounds") {
         let air = round_rows::BoundRounds(air);
         let bits = height.ilog2() as usize + 2;
         let (data, vk) = setup_preprocessed(&config,&air,bits).unwrap().unwrap();
-        if mode == "prove-rounds" {
+        if mode.starts_with("prove-rounds") {
             let records = read_records(io::stdin().lock());
             assert_eq!(records.len(), count);
             let generation = Instant::now();
