@@ -18,6 +18,7 @@ type bkind =
   | Sha3_384_bytes
   | Byte_ops
   | Path_ops
+  | Wots_chain
 
 val bname : bkind -> string
 (** cairo-vm's builtin name, without the [_builtin] suffix. *)

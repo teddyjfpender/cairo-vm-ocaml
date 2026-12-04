@@ -1,0 +1,35 @@
+open Cairovm
+
+let program = { (Program.load_file "../pq_blake3_vm/empty.json") with builtins=["pq_wots_chain"] }
+let config = { Cairo_run.default_config with layout="perseverance_wots_chain" }
+let reject f = match f () with
+  | exception Errors.Vm_error _ -> () | _ -> failwith "unexpected acceptance"
+
+let () =
+  reject (fun () -> Runner.initialize {config with layout="starknet"} program);
+  reject (fun () -> Runner.initialize {config with secure_run=false} program);
+  let vm = (Runner.initialize config program).vm in
+  let builtin = List.hd vm.builtins in
+  let input bytes =
+    let seg = Vm.add_segment vm in
+    String.iteri (fun i c -> Vm.write vm seg i (Felt.of_int (Char.code c))) bytes;
+    Felt.reloc seg 0 in
+  let seed = String.init 16 Char.chr and addr = String.make 22 'a' and node = String.make 16 'z' in
+  let seed_ptr = input seed and addr_ptr = input addr and node_ptr = input node in
+  let record lane digit =
+    List.iteri (fun i v -> Vm.write vm builtin.base (20*lane+i) v)
+      [seed_ptr; addr_ptr; node_ptr; Felt.of_int digit] in
+  let get lane n = Deduce.deduce_builtin vm builtin builtin.base (20*lane+4+n) in
+  for digit = 0 to 15 do
+    record digit digit;
+    let a = Bytes.of_string addr and expected = ref node in
+    for j = digit to 14 do
+      Bytes.set_int32_be a 18 (Int32.of_int j);
+      expected := String.sub (Sha256.digest (seed ^ String.make 48 '\000' ^ Bytes.to_string a ^ !expected)) 0 16
+    done;
+    let before = vm.pq_byte_work in
+    for i = 15 downto 0 do assert (get digit i = Felt.of_int (String.get_uint8 !expected i)) done;
+    assert (vm.pq_byte_work - before = (16-digit)*64)
+  done;
+  record 16 16;
+  reject (fun () -> get 16 0)

@@ -74,8 +74,10 @@ let rec deduce_builtin vm (b : builtin) seg off =
     if c <> Felt.empty then c
     else begin
       let inst = off - idx in
-      if b.kind = Path_ops then begin
-        match Pq_path_ops.run vm b inst (fun other off -> deduce_builtin vm other other.base off) with
+      if b.kind = Wots_chain || b.kind = Path_ops then begin
+        let result = if b.kind = Wots_chain then Pq_wots_chain.run vm b inst else
+          Pq_path_ops.run vm b inst (fun other off -> deduce_builtin vm other other.base off) in
+        match result with
         | None -> Felt.empty
         | Some words ->
             Array.iteri (fun i v -> cache_set b (inst+nin+i) v) words;
