@@ -292,27 +292,32 @@ fn main() {
     let mode = args.next().expect("expected prove or verify");
     assert!(matches!(mode.as_str(), "prove" | "verify" | "verify-compact" | "prove-rounds" | "verify-rounds" | "prove-rounds-4x" | "verify-rounds-4x"));
     let proof_file = args.next().expect("expected proof file");
-    let path = args
-        .next()
-        .expect("expected independently prepared verifier table");
-    let inputs: Vec<_> = args.map(|p| std::fs::read(p).unwrap()).collect();
-    assert_eq!(
-        inputs.len(),
-        3,
-        "expected raw public key, message and signature files"
-    );
-    let statement = if mode == "verify-compact" || mode.starts_with("verify-rounds") {
-        let outputs = account_binding::compact_outputs(&std::fs::read(path).unwrap());
-        account_binding::reconstruct(&outputs, &inputs[0], &inputs[1], &inputs[2])
-    } else {
-        let records = read_records(io::BufReader::new(std::fs::File::open(path).unwrap()));
-        account_binding::bind(&records, &inputs[0], &inputs[1], &inputs[2]);
-        records
-    };
-    let count = statement.len();
-    assert!(count > 0);
+    let files: Vec<_> = args.collect();
+    assert!(!files.is_empty() && files.len() % 4 == 0, "expected groups of statement, public key, message and signature files");
+    assert!(files.len() == 4 || mode.contains("-rounds"), "batching requires the round layout");
+    let mut fixed = Vec::new();
+    for group in files.chunks_exact(4) {
+        let pk = std::fs::read(&group[1]).unwrap();
+        let msg = std::fs::read(&group[2]).unwrap();
+        let sig = std::fs::read(&group[3]).unwrap();
+        let statement = if mode == "verify-compact" || mode.starts_with("verify-rounds") {
+            let outputs = account_binding::compact_outputs(&std::fs::read(&group[0]).unwrap());
+            account_binding::reconstruct(&outputs, &pk, &msg, &sig)
+        } else {
+            let records = read_records(io::BufReader::new(std::fs::File::open(&group[0]).unwrap()));
+            account_binding::bind(&records, &pk, &msg, &sig);
+            records
+        };
+        let mut table = BoundCompression::layer(&statement).fixed;
+        // Each wallet ends at its own public root with no outgoing link.
+        // Only the combined table receives power-of-two padding.
+        table.truncate(statement.len());
+        fixed.append(&mut table);
+    }
+    let count = fixed.len();
     let height = count.next_power_of_two().max(2);
-    let air = BoundCompression::layer(&statement);
+    fixed.resize(height, fixed[0]);
+    let air = BoundCompression { fixed };
 
     type Challenge = BinomialExtensionField<F, 4>;
     let hash = PaddingFreeSponge::<KeccakF, 25, 17, 4>::new(KeccakF {});

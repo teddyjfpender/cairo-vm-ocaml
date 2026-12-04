@@ -270,3 +270,22 @@ eight workers, three interleaved runs per configuration gave these medians:
 The verifier selects the same explicit mode used to produce its proof.
 This benchmark varies a protocol parameter and does not establish deployment
 security or node acceptance.
+
+### One proof for two wallet signatures
+
+The round modes accept repeated groups of statement, public key, digest and
+signature paths. Supply the witness-record streams in that same order when
+proving. Each group independently reconstructs its signature schedule and
+binds the final public root; padding begins after the last group. The fixture
+pair uses the BLAKE3 and BLAKE2s signing digests in that order as a signature
+workload, without constructing a block on either network.
+
+| Extension | Two standalone proof bytes | One joint proof | Joint prove | Joint verification |
+| --- | ---: | ---: | ---: | ---: |
+| 2× | 2,980,515 | 1,530,328 | 770 ms | 24.23 ms |
+| 4× | 3,062,194 | 1,578,034 | 588 ms | 30.06 ms |
+
+Construction is one run at eight workers. Verification is the median of
+three fresh invocations. Both verifiers rejected dropping the second wallet,
+reversing their order, or substituting the first wallet for the second.
+Sizes exclude the two compact sidecars, which are needed in either case.
