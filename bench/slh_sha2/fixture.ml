@@ -47,13 +47,36 @@ external fused_chain : int array -> string -> string -> int -> bytes -> bool
 
 external native_thash : int array -> string -> bytes -> bool = "cvm_slh_sha2_thash" [@@noalloc]
 
+let checked_chain program seed =
+  let open Cairovm in
+  let vm = (Runner.initialize {Cairo_run.default_config with layout="perseverance_wots_chain"}
+    {program with builtins=["pq_wots_chain"]}).vm in
+  let b = List.hd vm.builtins and storage = Vm.add_segment vm in
+  let offset = ref 0 and record = ref 0 in
+  let input s =
+    let start = !offset in
+    String.iter (fun c -> Vm.write vm storage !offset (Felt.of_int (Char.code c)); incr offset) s;
+    Felt.reloc storage start in
+  let seed_ptr = input seed in
+  fun address node digit ->
+    let inputs = [seed_ptr; input address; input node; Felt.of_int digit] in
+    let start = !record in
+    List.iteri (fun i v -> Vm.write vm b.base (start+i) v) inputs;
+    record := start + 20;
+    String.init 16 (fun i ->
+      Char.chr (Felt.small_val (Deduce.deduce_builtin vm b b.base (start+4+i))))
+
+let checked_program = lazy (Cairovm.Program.load_file Sys.argv.(3))
+
 let verify pk msg sigbytes =
   if String.length sigbytes <> 7856 || String.length msg <> 32 || String.length pk <> 32 then false else
   let seed = String.sub pk 0 16 and root = String.sub pk 16 16 in
-  let compress = if Array.length Sys.argv > 2 && Sys.argv.(2) = "syscall" then syscall_compressor () else Sha.compress in
+  let compress = if Array.length Sys.argv > 2 && List.mem Sys.argv.(2) ["syscall"; "checked-syscall"] then syscall_compressor () else Sha.compress in
   let seed_state = compress Sha.iv (words (seed ^ String.make 48 '\000') 0) in
   let mode = if Array.length Sys.argv > 2 then Sys.argv.(2) else "original" in
-  let thash = if mode = "native" then (fun body ->
+  let checked = if List.mem mode ["checked"; "checked-syscall"] then
+    Some (checked_chain (Lazy.force checked_program) seed) else None in
+  let thash = if mode = "native" || mode = "checked" then (fun body ->
     let out = Bytes.create 16 in
     if not (native_thash seed_state body out) then failwith "native SHA2 unavailable";
     Bytes.unsafe_to_string out) else hash16 compress seed_state in
@@ -88,7 +111,9 @@ let verify pk msg sigbytes =
     for i = 0 to 2 do digits.(32+i) <- (!sum lsr (8-4*i)) land 15 done;
     let ends = Array.mapi (fun i digit ->
       let value = ref (take ()) in
-      if mode = "fused" || mode = "native" then begin
+      match checked with
+      | Some chain -> chain (addr layer !tree 0 !leaf i 0) !value digit
+      | None -> if mode = "fused" || mode = "native" then begin
         let out = Bytes.create 16 in
         if not (fused_chain seed_state (addr layer !tree 0 !leaf i 0) !value digit out)
         then failwith "native SHA2 chain unavailable";
