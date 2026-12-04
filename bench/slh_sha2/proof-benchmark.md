@@ -49,3 +49,22 @@ blocks, 186 FORS blocks, 70 WOTS+ endpoint-list blocks and 63 XMSS path blocks.
 At 839,995 gas per block, those 324 blocks alone account for 272,158,380
 scheduled gas. A verifier targeting the current 100 million validation limit
 needs to cover the non-chain hashes as well.
+
+### Complete signed wallet fixtures
+
+The external benchmark produced and separately verified a proof on each wallet
+Invoke above. For each fixture, use the final 7,856 frame bytes as the raw
+signature and hash the frame excluding its final 7,870 bytes with the wallet
+suite to recover the signing digest. Use `wallet-public.bin` for the key.
+
+| Fixture | Trace rows | Proof bytes | Prove | Standalone verifier, median of three |
+| --- | ---: | ---: | ---: | ---: |
+| BLAKE2s | 4,096 | 3,511,267 | 580 ms | 37.73 ms |
+| BLAKE3 | 4,096 | 3,514,594 | 582 ms | 35.75 ms |
+
+Both standalone verification runs rejected a one-bit change to the raw signing
+digest with the original statement and proof. The trace width was 7,728 columns
+in both runs. Proving time covers the proof construction call. Standalone
+verification uses the separately supplied statement table and the upstream FRI
+benchmark parameters described above. At these sizes and latencies, carrying
+one such proof per Invoke would add substantial cost to acknowledgement.
