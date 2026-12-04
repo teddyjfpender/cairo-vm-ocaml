@@ -80,3 +80,27 @@ value cvm_slh_sha2_chain(value state, value address, value node, value start, va
     return Val_false;
 #endif
 }
+
+/* SHA2-128s truncated tweakable hash from an already compressed public seed.
+ * SHA256_Update/Final also handle the longer WOTS+ and FORS root lists. */
+value cvm_slh_sha2_thash(value state, value body, value out) {
+#ifdef OXC_HAVE_OPENSSL
+    if (Wosize_val(state) != 8 || caml_string_length(out) != 16) return Val_false;
+    SHA256_CTX ctx;
+    SHA256_Init(&ctx);
+    for (int i = 0; i < 8; ++i) {
+        uintnat w = Long_val(Field(state, i));
+        if (w > UINT32_MAX) return Val_false;
+        ctx.h[i] = (uint32_t)w;
+    }
+    ctx.Nl = 512;
+    unsigned char digest[SHA256_DIGEST_LENGTH];
+    SHA256_Update(&ctx, String_val(body), caml_string_length(body));
+    SHA256_Final(digest, &ctx);
+    memcpy(Bytes_val(out), digest, 16);
+    return Val_true;
+#else
+    (void)state; (void)body; (void)out;
+    return Val_false;
+#endif
+}
