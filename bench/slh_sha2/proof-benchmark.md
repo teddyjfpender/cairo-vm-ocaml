@@ -137,3 +137,25 @@ in one VM with a shared work limit. On the same bulk-loaded wallet fixtures,
 `checked-bulk`. Both modes ran three interleaved batches of 200 verifications.
 The combined mode shares the input segment and seed pointer across both
 builtins. The benchmark exercises descriptor deduction from the host.
+
+### Reconstructing the verifier table
+
+The verifier can reconstruct the table from the public key, message, signature
+and a sparse list of intermediate row outputs. Row indices are strictly
+increasing and omitted outputs are zero. The signature schedule supplies the
+block inputs and initial states. The verifier commits the reconstructed table
+and checks the original proof against it.
+
+Generate the sidecar with `python compact_statement.py statement.hex compact.bin`
+and replace `verify proof.bin statement.hex` with `verify-compact proof.bin compact.bin`
+in the verification command above. The same proof accepted both representations.
+
+| Fixture | Text table bytes | Compact bytes | Median compact verifier time |
+| --- | ---: | ---: | ---: |
+| BLAKE2s | 568,998 | 8,672 | 34.27 ms |
+| BLAKE3 | 553,578 | 8,604 | 32.66 ms |
+
+Times include setup and verification over three runs per fixture. On each,
+the verifier rejected individual bit changes to the sidecar, both public-key
+halves, the message and three signature positions. This reduces supplemental
+table transport; the roughly 3.5 MB proof remains the dominant payload.

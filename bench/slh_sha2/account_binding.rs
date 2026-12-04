@@ -21,16 +21,23 @@ fn padded(body: &[u8], prefix: usize) -> Vec<u8> {
     b
 }
 struct Rows<'a> {
-    rows: &'a [Record],
-    index: usize,
+    outputs: &'a [[u8; 32]],
+    records: Vec<Record>,
 }
 impl Rows<'_> {
     fn take(&mut self, block: &[u8], state: &[u8]) -> Vec<u8> {
-        let row = &self.rows[self.index];
-        assert_eq!(bytes(&row[..16]), block, "block {}", self.index);
-        assert_eq!(bytes(&row[16..24]), state, "state {}", self.index);
-        self.index += 1;
-        bytes(&row[24..])
+        let output = self.outputs[self.records.len()];
+        let mut row = [0; 32];
+        for (word, bytes) in row.iter_mut().zip(
+            block
+                .chunks_exact(4)
+                .chain(state.chunks_exact(4))
+                .chain(output.chunks_exact(4)),
+        ) {
+            *word = u32::from_be_bytes(bytes.try_into().unwrap());
+        }
+        self.records.push(row);
+        output.to_vec()
     }
     fn hash(&mut self, body: &[u8], prefix: usize, state: &[u8]) -> Vec<u8> {
         let mut out = Vec::new();
@@ -40,12 +47,17 @@ impl Rows<'_> {
         out
     }
 }
-pub fn bind(records: &[Record], pk: &[u8], message: &[u8], signature: &[u8]) {
+pub fn reconstruct(
+    outputs: &[[u8; 32]],
+    pk: &[u8],
+    message: &[u8],
+    signature: &[u8],
+) -> Vec<Record> {
     assert_eq!((pk.len(), message.len(), signature.len()), (32, 32, 7856));
     let mut sig = signature.chunks_exact(16);
     let mut tab = Rows {
-        rows: records,
-        index: 0,
+        outputs,
+        records: Vec::with_capacity(outputs.len()),
     };
     let iv = bytes(&[
         0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab,
@@ -117,5 +129,37 @@ pub fn bind(records: &[Record], pk: &[u8], message: &[u8], signature: &[u8]) {
     }
     assert_eq!(&msg[..16], &pk[16..]);
     assert!(sig.next().is_none());
-    assert_eq!(tab.index, records.len());
+    assert_eq!(tab.records.len(), outputs.len());
+    tab.records
+}
+
+pub fn bind(records: &[Record], pk: &[u8], message: &[u8], signature: &[u8]) {
+    let outputs: Vec<_> = records
+        .iter()
+        .map(|r| bytes(&r[24..]).try_into().unwrap())
+        .collect();
+    assert!(
+        reconstruct(&outputs, pk, message, signature) == records,
+        "statement mismatch"
+    );
+}
+
+// Big-endian row count followed by increasing (u16 row, 32-byte output) pairs.
+// All omitted outputs are zero. A SHA2-128s schedule has 324 fixed blocks and
+// at most 15 rounds in each of 35 chains in each of seven layers.
+pub fn compact_outputs(data: &[u8]) -> Vec<[u8; 32]> {
+    let (header, entries) = data.split_at(2);
+    let count = u16::from_be_bytes(header.try_into().unwrap()) as usize;
+    assert!((324..=324 + 7 * 35 * 15).contains(&count));
+    assert_eq!(entries.len() % 34, 0);
+    let mut outputs = vec![[0; 32]; count];
+    let mut previous = None;
+    for entry in entries.chunks_exact(34) {
+        let index = u16::from_be_bytes(entry[..2].try_into().unwrap()) as usize;
+        assert!(previous.is_none_or(|p| p < index) && index < count);
+        assert!(entry[2..].iter().any(|&b| b != 0));
+        outputs[index].copy_from_slice(&entry[2..]);
+        previous = Some(index);
+    }
+    outputs
 }

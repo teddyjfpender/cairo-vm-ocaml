@@ -289,19 +289,25 @@ fn main() {
     let started = Instant::now();
     let mut args = std::env::args().skip(1);
     let mode = args.next().expect("expected prove or verify");
-    assert!(mode == "prove" || mode == "verify");
+    assert!(matches!(mode.as_str(), "prove" | "verify" | "verify-compact"));
     let proof_file = args.next().expect("expected proof file");
     let path = args
         .next()
         .expect("expected independently prepared verifier table");
-    let statement = read_records(io::BufReader::new(std::fs::File::open(path).unwrap()));
     let inputs: Vec<_> = args.map(|p| std::fs::read(p).unwrap()).collect();
     assert_eq!(
         inputs.len(),
         3,
         "expected raw public key, message and signature files"
     );
-    account_binding::bind(&statement, &inputs[0], &inputs[1], &inputs[2]);
+    let statement = if mode == "verify-compact" {
+        let outputs = account_binding::compact_outputs(&std::fs::read(path).unwrap());
+        account_binding::reconstruct(&outputs, &inputs[0], &inputs[1], &inputs[2])
+    } else {
+        let records = read_records(io::BufReader::new(std::fs::File::open(path).unwrap()));
+        account_binding::bind(&records, &inputs[0], &inputs[1], &inputs[2]);
+        records
+    };
     let count = statement.len();
     assert!(count > 0);
     let height = count.next_power_of_two().max(2);
@@ -329,7 +335,7 @@ fn main() {
     let bits = height.ilog2() as usize;
     let (data, vk) = setup_preprocessed(&config, &air, bits).unwrap().unwrap();
     let setup = begin.elapsed();
-    if mode == "verify" {
+    if mode != "prove" {
         let encoded = std::fs::read(proof_file).unwrap();
         let (proof, tail) = postcard::take_from_bytes(&encoded).unwrap();
         assert!(tail.is_empty(), "trailing proof bytes");
