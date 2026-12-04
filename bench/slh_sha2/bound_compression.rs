@@ -1,4 +1,5 @@
 // Build as an example of p3-sha256-air at Plonky3 0d803737b681774186cd283b1fd2d8e493655c82.
+mod account_binding;
 use p3_air::utils::pack_bits_le;
 use p3_air::{Air, AirBuilder, BaseAir, WindowAccess};
 use p3_baby_bear::BabyBear as F;
@@ -290,6 +291,16 @@ fn main() {
         .nth(1)
         .expect("expected independently prepared verifier table");
     let statement = read_records(io::BufReader::new(std::fs::File::open(path).unwrap()));
+    let inputs: Vec<_> = std::env::args()
+        .skip(2)
+        .map(|p| std::fs::read(p).unwrap())
+        .collect();
+    assert_eq!(
+        inputs.len(),
+        3,
+        "expected raw public key, message and signature files"
+    );
+    account_binding::bind(&statement, &inputs[0], &inputs[1], &inputs[2]);
     let count = records.len();
     assert_eq!(count, statement.len());
     assert!(count > 0);
