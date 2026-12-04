@@ -22,3 +22,20 @@ Verifier time begins in main and includes local file reads, raw-input binding,
 table setup, proof decoding and verification. Statement generation, network
 transfer and process startup are outside this interval. The native OxCairo
 fixture benchmark measures warm signature verification with inputs in memory.
+
+To exercise the native verifier and the OCaml implementation on the same
+signed envelopes as the Perseverance Cairo reference, run the following
+from the OxCairo checkout with the wallet Python dependencies installed.
+
+```sh
+python bench/slh_sha2/blakenet_invoke.py \
+  ../perseverance/apps/wallet/perseverance _build/default/bench/slh_sha2/fixture.exe \
+  --signed-fixtures ../perseverance/domains/execution/pq-blockifier/tests/fixtures/slh-sha2-128s
+```
+
+Each mode checks the signed digest, a digest with its top bit flipped, the
+other suite's digest and a mutated signature. Times cover 200 warm in-memory
+verifications. Across nine local runs the median native times were 74.1 µs
+(BLAKE2s Invoke) and 72.7 µs (BLAKE3 Invoke). Replacing OpenSSL's update/final
+with a single explicitly padded compression for FORS leaves and Merkle parents
+gave 75.6 and 72.4 µs on the same inputs. The default code retains update/final.

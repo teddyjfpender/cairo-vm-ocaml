@@ -1,5 +1,6 @@
 """Test pure SHA2-128s over matched full-width wallet Invoke messages on both Blakenets."""
 import argparse
+import hashlib
 import subprocess
 import sys
 import tempfile
@@ -9,6 +10,8 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("wallet", type=Path, help="Perseverance directory containing sdk.py")
 parser.add_argument("fixture", type=Path, help="built bench/slh_sha2/fixture.exe")
 parser.add_argument("--openssl", default="openssl")
+parser.add_argument("--signed-fixtures", type=Path,
+                    help="directory containing the two signed wallet Invoke fixtures and wallet-public.bin")
 args = parser.parse_args()
 sys.path.insert(0, str(args.wallet.resolve()))
 import sdk
@@ -16,12 +19,43 @@ import sdk
 def run(*argv):
     return subprocess.run([args.openssl, *argv], check=True, capture_output=True)
 
+def check_digest(folder, suite, digest, other):
+    msg = folder / "run.msg.bin"
+    for mode in ("original", "native"):
+        command = [args.fixture.resolve(), folder, mode]
+        msg.write_bytes(digest)
+        result = subprocess.run(command, check=True, capture_output=True, text=True)
+        print(suite, mode, result.stdout.strip())
+        for changed in (other, bytes([digest[0] ^ 0x80]) + digest[1:]):
+            msg.write_bytes(changed)
+            failure = subprocess.run(command, capture_output=True, text=True)
+            if failure.returncode == 0 or "fixture signature rejected" not in failure.stderr:
+                raise RuntimeError("expected rejection of altered Invoke digest")
+
+
 with tempfile.TemporaryDirectory() as tmp:
     folder = Path(tmp)
     key = folder / "key.pem"
     public = folder / "run.pub.der"
     msg = folder / "run.msg.bin"
     signature = folder / "run.sig.bin"
+    if args.signed_fixtures:
+        from slh_wallet import SPKI_PREFIX, TAG
+        from blake3 import blake3
+
+        public.write_bytes(SPKI_PREFIX + sdk.fixed((args.signed_fixtures / "wallet-public.bin").read_bytes(), 32))
+        frames = {}
+        digests = {}
+        for suite in ("blake2s", "blake3"):
+            frame = (args.signed_fixtures / f"{suite}-invoke.bin").read_bytes()
+            if frame[-7870:-7856] != sdk.uint(7862, 8) + TAG:
+                raise ValueError("invalid tagged wallet fixture")
+            frames[suite] = frame
+            digests[suite] = (blake3 if suite == "blake3" else hashlib.blake2s)(frame[:-7870]).digest()
+        for suite, other in (("blake2s", "blake3"), ("blake3", "blake2s")):
+            signature.write_bytes(frames[suite][-7856:])
+            check_digest(folder, suite, digests[suite], digests[other])
+        sys.exit(0)
     run("genpkey", "-algorithm", "SLH-DSA-SHA2-128s", "-out", key)
     run("pkey", "-in", key, "-pubout", "-outform", "DER", "-out", public)
     env = sdk.Envelope(bytes(48), 23, 0, ((2, 31), (4, 11), (8, 23)), 0, [])
@@ -31,11 +65,4 @@ with tempfile.TemporaryDirectory() as tmp:
         run("pkeyutl", "-sign", "-rawin", "-inkey", key, "-in", msg, "-out", signature)
         run("pkeyutl", "-verify", "-rawin", "-pubin", "-keyform", "DER", "-inkey",
             public, "-in", msg, "-sigfile", signature)
-        command = [args.fixture.resolve(), folder, "native"]
-        result = subprocess.run(command, check=True, capture_output=True, text=True)
-        print(suite, result.stdout.strip())
-        for changed in (digests[1-index], bytes([digests[index][0] ^ 0x80]) + digests[index][1:]):
-            msg.write_bytes(changed)
-            failure = subprocess.run(command, capture_output=True, text=True)
-            if failure.returncode == 0 or "fixture signature rejected" not in failure.stderr:
-                raise RuntimeError("expected rejection of altered Invoke digest")
+        check_digest(folder, suite, digests[index], digests[1-index])
