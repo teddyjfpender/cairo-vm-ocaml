@@ -48,7 +48,8 @@ address = bytearray(struct.pack(">BQBIII", 0, tree, 0, leaf, 0, 0))
 # Emit a verifier-owned compression table for the external proof benchmark.
 # Include the seed initialization row, then reconstruct each address, starting
 # node and endpoint from the signed fixture independently of the OxCairo trace.
-if sys.argv[2:] == ["--records"]:
+if sys.argv[2:] in (["--records"], ["--statement"]):
+    statement_only = sys.argv[2] == "--statement"
     from starkware.cairo.common.cairo_sha256.sha256_utils import (
         IV, compute_message_schedule, sha2_compress_function,
     )
@@ -64,7 +65,14 @@ if sys.argv[2:] == ["--records"]:
             body = addr + node
             digest = sha(prefix + body)
             block = body + bytes([128]) + bytes(17) + (816).to_bytes(8, "big")
-            print((block + midstate + digest).hex())
+            public_block = block
+            public_output = digest
+            if statement_only:
+                if step != digit:
+                    public_block = block[:22] + bytes(16) + block[38:]
+                if step != 14:
+                    public_output = bytes(32)
+            print((public_block + midstate + public_output).hex())
             node = digest[:16]
     sys.exit(0)
 
