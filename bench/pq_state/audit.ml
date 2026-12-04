@@ -65,7 +65,9 @@ let () =
     | 6 | 7 | 8 | 9 -> Some Sys.argv.(5)
     | _ -> failwith "usage: audit PROGRAM INPUT EXPECTED MAX_STEPS [PC_COUNTS [BLAKE3_WORDS [SPAN_RECORDS [BYTE_OPS_RECORDS]]]]" in
   let program = Program.load_file Sys.argv.(1) in
-  let data = read_bounded Sys.argv.(2) (8 * 1024 * 1024 + 1024) in
+  (* The largest v3 join concatenates an 8 MiB signed payload, 4 MiB
+     of ordered writes, and two independent 32-bit lengths. *)
+  let data = read_bounded Sys.argv.(2) (12 * 1024 * 1024 + 8) in
   let expected = read_bounded Sys.argv.(3) 1024 in
   let steps = int_of_string Sys.argv.(4) in
   if steps <= 0 then invalid_arg "step limit must be positive";
