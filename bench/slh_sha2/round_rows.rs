@@ -197,6 +197,115 @@ where
     }
 }
 
+struct RoundAir;
+
+impl<F: Field> BaseAir<F> for RoundAir {
+    fn width(&self) -> usize {
+        WIDTH
+    }
+    fn num_periodic_columns(&self) -> usize {
+        32
+    }
+    fn periodic_columns(&self) -> Cow<'_, [Vec<F>]> {
+        Cow::Owned(
+            (0..32)
+                .map(|column| {
+                    (0..4)
+                        .map(|phase| {
+                            let k = p3_sha256_air::SHA256_K[phase * 16 + column / 2];
+                            F::from_u32((k >> (16 * (column % 2))) & 0xffff)
+                        })
+                        .collect()
+                })
+                .collect(),
+        )
+    }
+}
+
+impl<AB: AirBuilder> Air<AB> for RoundAir
+where
+    AB::F: Field,
+{
+    fn eval(&self, builder: &mut AB) {
+        let main = builder.main();
+        let row = main.current_slice();
+        let schedule = INPUT + 2 * CHAIN + SCHEDULE;
+        let pack =
+            |offset| pack_bits_le::<AB::Expr, _, _>(row[offset..offset + 16].iter().copied());
+        for t in 0..16 {
+            let a = INPUT + 32 * (t + 3);
+            let e = a + CHAIN;
+            let aux = schedule + SCHEDULE + 3 * 32 + t * 12;
+            let limbs = |offset: usize| -> &[AB::Var; 2] {
+                row[aux + offset..aux + offset + 2].try_into().unwrap()
+            };
+            for limb in 0..2 {
+                let bits = 16 * limb..16 * limb + 16;
+                for (base, rot, offset) in [(e, [6, 11, 25], 0), (a, [2, 13, 22], 8)] {
+                    let sigma = bits.clone().map(|i| {
+                        let [x, y, z] =
+                            rot.map(|r| -> AB::Expr { row[base + (i + r) % 32].into() });
+                        x.xor3(&y, &z)
+                    });
+                    builder.assert_eq(limbs(offset)[limb], pack_bits_le::<AB::Expr, _, _>(sigma));
+                }
+                let choose = bits.clone().map(|i| {
+                    let x: AB::Expr = row[e + i].into();
+                    x.clone() * row[e - 32 + i] + (AB::Expr::ONE - x) * row[e - 64 + i]
+                });
+                let majority = bits.map(|i| {
+                    let x: AB::Expr = row[a + i].into();
+                    let y: AB::Expr = row[a - 32 + i].into();
+                    x.clone() * y.clone() + x.xor(&y) * row[a - 64 + i]
+                });
+                builder.assert_eq(limbs(2)[limb], pack_bits_le::<AB::Expr, _, _>(choose));
+                builder.assert_eq(limbs(10)[limb], pack_bits_le::<AB::Expr, _, _>(majority));
+            }
+            let packed = |base| std::array::from_fn(|j| pack(base + 16 * j));
+            let constants =
+                std::array::from_fn(|j: usize| builder.periodic_values()[2 * t + j].into());
+            p3_air::utils::add3(
+                builder,
+                limbs(4),
+                limbs(0),
+                &limbs(2).map(Into::into),
+                &packed(e - 96),
+            );
+            p3_air::utils::add3(
+                builder,
+                limbs(6),
+                limbs(4),
+                &constants,
+                &packed(schedule + t * 32),
+            );
+            for base in [a, e] {
+                for &bit in &row[base + 32..base + 64] {
+                    builder.assert_bool(bit);
+                }
+                let diff = |j: usize| {
+                    let value = pack(base + 32 + 16 * j) - limbs(6)[j];
+                    if base == a {
+                        value - limbs(8)[j] - limbs(10)[j]
+                    } else {
+                        value - pack(a - 96 + 16 * j)
+                    }
+                };
+                let low = diff(0);
+                let full = low.clone() + diff(1).mul_2exp_u64(16);
+                for (delta, shift) in [(low, 16), (full, 32)] {
+                    let unit = AB::Expr::ONE.mul_2exp_u64(shift);
+                    let check = delta.clone() * (delta.clone() + unit.clone());
+                    builder.assert_zero(if base == a {
+                        check * (delta + unit.double())
+                    } else {
+                        check
+                    });
+                }
+            }
+        }
+    }
+}
+
 pub fn check<T: Field + Default>(trace: &[T]) {
     let groups = projection();
     let width = groups[0].len();
@@ -216,6 +325,7 @@ pub fn check<T: Field + Default>(trace: &[T]) {
             *dest = index.map_or_else(T::default, |i| original[i]);
         }
         check_constraints(&CarryAir, &projected, &[]);
+        check_constraints(&RoundAir, &projected, &[]);
         assert!(
             original
                 .iter()
@@ -235,6 +345,39 @@ mod tests {
     use super::*;
     use p3_baby_bear::BabyBear;
     use p3_field::PrimeCharacteristicRing;
+
+    #[test]
+    fn rejects_changed_round_auxiliaries_and_outputs() {
+        let input = std::array::from_fn(|i| (i as u32 + 1).wrapping_mul(0x9e3779b9));
+        let original = p3_sha256_air::generate_trace_rows::<BabyBear>(vec![input, input], 0);
+        let values = projection()
+            .into_iter()
+            .flatten()
+            .map(|i| i.map_or(BabyBear::ZERO, |index| original.values[index]))
+            .collect();
+        let mut trace = RowMajorMatrix::new(values, WIDTH);
+        check_constraints(&RoundAir, &trace, &[]);
+        let aux = INPUT + 2 * CHAIN + 2 * SCHEDULE + 3 * 32;
+        for phase in 0..4 {
+            for column in [
+                aux,
+                aux + 2,
+                aux + 4,
+                aux + 6,
+                aux + 8,
+                aux + 10,
+                INPUT + 4 * 32,
+                INPUT + CHAIN + 4 * 32,
+            ] {
+                let index = phase * WIDTH + column;
+                trace.values[index] += BabyBear::ONE;
+                assert!(
+                    std::panic::catch_unwind(|| check_constraints(&RoundAir, &trace, &[])).is_err()
+                );
+                trace.values[index] -= BabyBear::ONE;
+            }
+        }
+    }
 
     #[test]
     fn rejects_consistently_carried_wrong_schedule_word() {
