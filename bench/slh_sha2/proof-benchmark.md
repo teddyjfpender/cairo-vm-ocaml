@@ -68,3 +68,24 @@ in both runs. Proving time covers the proof construction call. Standalone
 verification uses the separately supplied statement table and the upstream FRI
 benchmark parameters described above. At these sizes and latencies, carrying
 one such proof per Invoke would add substantial cost to acknowledgement.
+
+### Portable checked wallet verification
+
+Release builds of the parent and commit `882290f` ran both signed wallet
+fixtures with OpenSSL disabled. For each suite the order was old, new, new,
+old, old, new. Each invocation checked the signature and rejected a one-bit
+signature change before timing 200 successful verifications. The median of
+three batches per build includes WOTS+ builtin memory access and the
+VM SHA-256 syscall memory interface for the remaining tweakable hashes.
+
+| Signed fixture | Old µs/verification | Reused seed midstate µs/verification | Speedup |
+| --- | ---: | ---: | ---: |
+| BLAKE3 | 2,594.1 | 1,541.6 | 1.68× |
+| BLAKE2s | 2,637.3 | 1,541.8 | 1.71× |
+
+To reproduce, prepare each fixture as above with its original signing digest,
+build `bench/slh_sha2/fixture.exe` with `dune build --profile release` and
+`OXC_OPENSSL` unset, then run
+`fixture.exe "$VECTORS" checked-syscall test/pq_blake3_vm/empty.json`.
+The interval covers in-memory signature verification. Transaction admission,
+gas metering and proof construction are outside the interval.
