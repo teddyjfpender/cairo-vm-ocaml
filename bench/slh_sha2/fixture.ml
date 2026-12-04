@@ -42,11 +42,15 @@ let addr layer tree kind a b c =
   List.iteri (fun i x -> Bytes.set_int32_be s (10+4*i) (Int32.of_int x)) [a;b;c];
   Bytes.unsafe_to_string s
 
+external fused_chain : int array -> string -> string -> int -> bytes -> bool
+  = "cvm_slh_sha2_chain" [@@noalloc]
+
 let verify pk msg sigbytes =
   if String.length sigbytes <> 7856 || String.length msg <> 32 || String.length pk <> 32 then false else
   let seed = String.sub pk 0 16 and root = String.sub pk 16 16 in
   let compress = if Array.length Sys.argv > 2 && Sys.argv.(2) = "syscall" then syscall_compressor () else Sha.compress in
-  let thash = hash16 compress (compress Sha.iv (words (seed ^ String.make 48 '\000') 0)) in
+  let seed_state = compress Sha.iv (words (seed ^ String.make 48 '\000') 0) in
+  let thash = hash16 compress seed_state in
   let pos = ref 0 in
   let take () = let n = String.sub sigbytes !pos 16 in pos := !pos + 16; n in
   let r = take () in
@@ -78,8 +82,14 @@ let verify pk msg sigbytes =
     for i = 0 to 2 do digits.(32+i) <- (!sum lsr (8-4*i)) land 15 done;
     let ends = Array.mapi (fun i digit ->
       let value = ref (take ()) in
+      if Array.length Sys.argv > 2 && Sys.argv.(2) = "fused" then begin
+        let out = Bytes.create 16 in
+        if not (fused_chain seed_state (addr layer !tree 0 !leaf i 0) !value digit out)
+        then failwith "native SHA2 chain unavailable";
+        Bytes.unsafe_to_string out
+      end else begin
       for j = digit to 14 do value := thash (addr layer !tree 0 !leaf i j ^ !value) done;
-      !value) digits in
+      !value end) digits in
     let pk = thash (addr layer !tree 1 !leaf 0 0 ^ String.concat "" (Array.to_list ends)) in
     node := climb layer 2 0 !leaf pk 9;
     leaf := Int64.to_int (Int64.logand !tree 511L);
