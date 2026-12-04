@@ -86,9 +86,21 @@ if sys.argv[2:] in (["--records"], ["--statement"], ["--records-all"], ["--state
             offset = 16 * (1 + 14 * 13 + layer * 44 + 35 + height - 1)
             sibling = signature[offset:offset + 16]
             pair = sibling + node if leaf & 1 else node + sibling
+            right_child = leaf & 1
             leaf //= 2
             addr = struct.pack(">BQBIII", layer, tree, 2, 0, height, leaf)
-            node = sha(prefix + addr + pair)[:16]
+            digest = sha(prefix + addr + pair)
+            body = addr + pair
+            block = body + bytes([128, 0]) + (944).to_bytes(8, "big")
+            output = digest
+            if statement_only:
+                if height > 1:
+                    start = 22 + 16 * right_child
+                    block = block[:start] + bytes(16) + block[start+16:]
+                if height < 9:
+                    output = bytes(32)
+            print((block + midstate + output).hex())
+            node = digest[:16]
         digits = [int(c, 16) for c in node.hex()]
         checksum = sum(15 - d for d in digits)
         digits.extend(int(c, 16) for c in f"{checksum:03x}")

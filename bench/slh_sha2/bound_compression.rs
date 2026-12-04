@@ -19,35 +19,44 @@ use std::io::{self, BufRead};
 use std::time::Instant;
 
 struct BoundCompression {
-    fixed: Vec<[u32; 66]>,
+    fixed: Vec<[u32; 68]>,
 }
 
 impl BoundCompression {
     fn layer(records: &[[u32; 32]]) -> Self {
         let mut fixed = Vec::new();
-        let mut continuation = false;
+        let mut incoming = None;
         for (index, row) in records.iter().enumerate() {
             // Row zero initializes the seed. Every WOTS chain runs through step 14.
-            let link_next = index != 0 && (row[5] >> 16) < 14;
-            let mut cells = [0; 66];
+            let address_type = (row[2] >> 16) & 255;
+            let next_offset = match (index, address_type) {
+                (0, _) => None,
+                (_, 0) if row[5] >> 16 < 14 => Some(11),
+                (_, 2) if row[4] >> 16 < 9 => Some(11 + 8 * ((row[5] >> 16) & 1) as usize),
+                (_, 0 | 2) => None,
+                _ => panic!("unexpected SHA2 address type"),
+            };
+            let mut cells = [0; 68];
             for (i, w) in row.iter().enumerate() {
                 cells[2 * i] = w & 65535;
                 cells[2 * i + 1] = w >> 16;
             }
-            if continuation {
-                for half in 11..19 {
+            if let Some(start) = incoming {
+                for half in start..start + 8 {
                     cells[half ^ 1] = 0;
                 }
             }
-            if link_next {
+            if next_offset.is_some() {
                 cells[48..64].fill(0);
             }
-            cells[64] = u32::from(continuation);
-            cells[65] = u32::from(link_next);
+            cells[64] = u32::from(incoming == Some(11));
+            cells[65] = u32::from(next_offset == Some(11));
+            cells[66] = u32::from(incoming == Some(19));
+            cells[67] = u32::from(next_offset == Some(19));
             fixed.push(cells);
-            continuation = link_next;
+            incoming = next_offset;
         }
-        assert!(!continuation, "incomplete WOTS chain");
+        assert!(incoming.is_none(), "incomplete WOTS chain");
         fixed.resize(records.len().next_power_of_two().max(2), fixed[0]);
         Self { fixed }
     }
@@ -57,7 +66,7 @@ impl<T: PrimeCharacteristicRing + Send + Sync> BaseAir<T> for BoundCompression {
         NUM_SHA256_COLS
     }
     fn preprocessed_width(&self) -> usize {
-        66
+        68
     }
     fn preprocessed_next_row_columns(&self) -> Vec<usize> {
         vec![]
@@ -69,7 +78,7 @@ impl<T: PrimeCharacteristicRing + Send + Sync> BaseAir<T> for BoundCompression {
                 .flatten()
                 .map(|w| T::from_u32(*w))
                 .collect(),
-            66,
+            68,
         ))
     }
 }
@@ -88,9 +97,10 @@ where
                 let bits = &row.w[i][start..start + 16];
                 let column = 2 * i + limb;
                 let word = pack_bits_le::<AB::Expr, _, _>(bits.iter().copied());
-                if (11..19).contains(&(column ^ 1)) {
+                if (11..27).contains(&(column ^ 1)) {
+                    let flag = if (column ^ 1) < 19 { 64 } else { 66 };
                     builder
-                        .when(AB::Expr::ONE - public[64].into())
+                        .when(AB::Expr::ONE - public[flag].into())
                         .assert_eq(word, public[column]);
                 } else {
                     builder.assert_eq(word, public[column]);
@@ -102,23 +112,27 @@ where
                 builder.assert_eq(row.h_in[i][limb], public[32 + 2 * i + limb]);
                 let start = limb * 16;
                 let bits = &row.h_out[i][start..start + 16];
-                builder.when(AB::Expr::ONE - public[65].into()).assert_eq(
-                    pack_bits_le::<AB::Expr, _, _>(bits.iter().copied()),
-                    public[48 + 2 * i + limb],
-                );
+                builder
+                    .when(AB::Expr::ONE - public[65].into() - public[67].into())
+                    .assert_eq(
+                        pack_bits_le::<AB::Expr, _, _>(bits.iter().copied()),
+                        public[48 + 2 * i + limb],
+                    );
             }
         }
         let next: &Sha256Cols<AB::Var> = main.next_slice().borrow();
         for half in 0..8 {
             let src = (half ^ 1) % 2 * 16;
-            let dest_half = (11 + half) ^ 1;
-            let dest = dest_half % 2 * 16;
             let output = &row.h_out[half / 2][src..src + 16];
-            let input = &next.w[dest_half / 2][dest..dest + 16];
-            builder.when(public[65]).assert_eq(
-                pack_bits_le::<AB::Expr, _, _>(output.iter().copied()),
-                pack_bits_le::<AB::Expr, _, _>(input.iter().copied()),
-            );
+            for (offset, flag) in [(11, 65), (19, 67)] {
+                let dest_half = (offset + half) ^ 1;
+                let dest = dest_half % 2 * 16;
+                let input = &next.w[dest_half / 2][dest..dest + 16];
+                builder.when(public[flag]).assert_eq(
+                    pack_bits_le::<AB::Expr, _, _>(output.iter().copied()),
+                    pack_bits_le::<AB::Expr, _, _>(input.iter().copied()),
+                );
+            }
         }
     }
 }
@@ -199,16 +213,28 @@ fn main() {
         .iter()
         .position(|row| row[64] == 1 && row[65] == 1)
         .unwrap();
-    records[interior][6] ^= 1;
-    let invalid = generate_trace_rows::<F>(
-        records
-            .iter()
-            .map(|row| row[..24].try_into().unwrap())
-            .collect(),
-        0,
-    );
-    if let Ok(invalid_proof) = prove_with_preprocessed(&config, &air, invalid, &[], Some(&data)) {
-        assert!(verify_with_preprocessed(&config, &air, &invalid_proof, &[], Some(&vk)).is_err());
+    let path_right = air.fixed.iter().position(|row| row[66] == 1).unwrap();
+    let path_left = records
+        .iter()
+        .zip(&air.fixed)
+        .position(|(record, row)| (record[2] >> 16) & 255 == 2 && row[64] == 1)
+        .unwrap();
+    for (row, word) in [(interior, 6), (path_left, 6), (path_right, 10)] {
+        records[row][word] ^= 1;
+        let invalid = generate_trace_rows::<F>(
+            records
+                .iter()
+                .map(|row| row[..24].try_into().unwrap())
+                .collect(),
+            0,
+        );
+        if let Ok(invalid_proof) = prove_with_preprocessed(&config, &air, invalid, &[], Some(&data))
+        {
+            assert!(
+                verify_with_preprocessed(&config, &air, &invalid_proof, &[], Some(&vk)).is_err()
+            );
+        }
+        records[row][word] ^= 1;
     }
     let mut altered = air;
     for word in [0, 32, 48] {
