@@ -19,24 +19,58 @@ use std::io::{self, BufRead};
 use std::time::Instant;
 
 struct BoundCompression {
-    fixed: Vec<[u32; 68]>,
+    fixed: Vec<[u32; 70]>,
 }
 
 impl BoundCompression {
     fn layer(records: &[[u32; 32]]) -> Self {
         let mut fixed = Vec::new();
         let mut incoming = None;
+        let mut blocks_left = 0;
+        let mut endpoints = [None; 35];
+        let mut leaf_offset = 0;
+        let mut incoming_state = false;
         for (index, row) in records.iter().enumerate() {
             // Row zero initializes the seed. Every WOTS chain runs through step 14.
             let address_type = (row[2] >> 16) & 255;
-            let next_offset = match (index, address_type) {
-                (0, _) => None,
-                (_, 0) if row[5] >> 16 < 14 => Some(11),
-                (_, 2) if row[4] >> 16 < 9 => Some(11 + 8 * ((row[5] >> 16) & 1) as usize),
-                (_, 0 | 2) => None,
-                _ => panic!("unexpected SHA2 address type"),
+            if index != 0 && blocks_left == 0 && address_type == 1 {
+                // Chain ends and aggregation blocks are verifier-owned constants.
+                // Cross-check their bytes before committing the fixed table.
+                let body: Vec<u8> = records[index..index + 10]
+                    .iter()
+                    .flat_map(|r| r[..16].iter().flat_map(|w| w.to_be_bytes()))
+                    .collect();
+                for (chain, endpoint) in endpoints.iter_mut().enumerate() {
+                    if let Some(bytes) = endpoint.take() {
+                        let start = 22 + chain * 16;
+                        assert_eq!(&body[start..start + 16], bytes, "WOTS endpoint mismatch");
+                    }
+                }
+                blocks_left = 10;
+                leaf_offset = 11 + 8 * ((row[3] >> 16) & 1) as usize;
+            }
+            if index != 0 && blocks_left == 0 && address_type == 0 && row[5] >> 16 == 14 {
+                let chain = (row[4] >> 16) as usize;
+                let mut bytes = [0u8; 16];
+                for (chunk, word) in bytes.chunks_exact_mut(4).zip(&row[24..28]) {
+                    chunk.copy_from_slice(&word.to_be_bytes());
+                }
+                assert!(endpoints[chain].replace(bytes).is_none());
+            }
+            let forward_state = blocks_left > 1;
+            let next_offset = if blocks_left > 0 {
+                blocks_left -= 1;
+                (blocks_left == 0).then_some(leaf_offset)
+            } else {
+                match (index, address_type) {
+                    (0, _) => None,
+                    (_, 0) if row[5] >> 16 < 14 => Some(11),
+                    (_, 2) if row[4] >> 16 < 9 => Some(11 + 8 * ((row[5] >> 16) & 1) as usize),
+                    (_, 0 | 2) => None,
+                    _ => panic!("unexpected SHA2 address type"),
+                }
             };
-            let mut cells = [0; 68];
+            let mut cells = [0; 70];
             for (i, w) in row.iter().enumerate() {
                 cells[2 * i] = w & 65535;
                 cells[2 * i + 1] = w >> 16;
@@ -46,17 +80,26 @@ impl BoundCompression {
                     cells[half ^ 1] = 0;
                 }
             }
-            if next_offset.is_some() {
+            if incoming_state {
+                cells[32..48].fill(0);
+            }
+            if next_offset.is_some() || forward_state {
                 cells[48..64].fill(0);
             }
             cells[64] = u32::from(incoming == Some(11));
             cells[65] = u32::from(next_offset == Some(11));
             cells[66] = u32::from(incoming == Some(19));
             cells[67] = u32::from(next_offset == Some(19));
+            cells[68] = u32::from(incoming_state);
+            cells[69] = u32::from(forward_state);
+            incoming_state = forward_state;
             fixed.push(cells);
             incoming = next_offset;
         }
-        assert!(incoming.is_none(), "incomplete WOTS chain");
+        assert!(
+            blocks_left == 0 && incoming.is_none() && !incoming_state,
+            "incomplete WOTS chain"
+        );
         fixed.resize(records.len().next_power_of_two().max(2), fixed[0]);
         Self { fixed }
     }
@@ -66,7 +109,7 @@ impl<T: PrimeCharacteristicRing + Send + Sync> BaseAir<T> for BoundCompression {
         NUM_SHA256_COLS
     }
     fn preprocessed_width(&self) -> usize {
-        68
+        70
     }
     fn preprocessed_next_row_columns(&self) -> Vec<usize> {
         vec![]
@@ -78,7 +121,7 @@ impl<T: PrimeCharacteristicRing + Send + Sync> BaseAir<T> for BoundCompression {
                 .flatten()
                 .map(|w| T::from_u32(*w))
                 .collect(),
-            68,
+            70,
         ))
     }
 }
@@ -109,11 +152,13 @@ where
         }
         for i in 0..8 {
             for limb in 0..2 {
-                builder.assert_eq(row.h_in[i][limb], public[32 + 2 * i + limb]);
+                builder
+                    .when(AB::Expr::ONE - public[68].into())
+                    .assert_eq(row.h_in[i][limb], public[32 + 2 * i + limb]);
                 let start = limb * 16;
                 let bits = &row.h_out[i][start..start + 16];
                 builder
-                    .when(AB::Expr::ONE - public[65].into() - public[67].into())
+                    .when(AB::Expr::ONE - public[65].into() - public[67].into() - public[69].into())
                     .assert_eq(
                         pack_bits_le::<AB::Expr, _, _>(bits.iter().copied()),
                         public[48 + 2 * i + limb],
@@ -121,6 +166,14 @@ where
             }
         }
         let next: &Sha256Cols<AB::Var> = main.next_slice().borrow();
+        for half in 0..16 {
+            let start = half % 2 * 16;
+            let bits = &row.h_out[half / 2][start..start + 16];
+            builder.when(public[69]).assert_eq(
+                pack_bits_le::<AB::Expr, _, _>(bits.iter().copied()),
+                next.h_in[half / 2][half % 2],
+            );
+        }
         for half in 0..8 {
             let src = (half ^ 1) % 2 * 16;
             let output = &row.h_out[half / 2][src..src + 16];
@@ -219,7 +272,13 @@ fn main() {
         .zip(&air.fixed)
         .position(|(record, row)| (record[2] >> 16) & 255 == 2 && row[64] == 1)
         .unwrap();
-    for (row, word) in [(interior, 6), (path_left, 6), (path_right, 10)] {
+    let chained_state = air.fixed.iter().position(|row| row[68] == 1).unwrap();
+    for (row, word) in [
+        (interior, 6),
+        (path_left, 6),
+        (path_right, 10),
+        (chained_state, 16),
+    ] {
         records[row][word] ^= 1;
         let invalid = generate_trace_rows::<F>(
             records

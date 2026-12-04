@@ -81,7 +81,18 @@ if sys.argv[2:] in (["--records"], ["--statement"], ["--records-all"], ["--state
         # Compress all 35 endpoints into the WOTS public key, then follow
         # the nine authenticated siblings to obtain the next layer message.
         addr = struct.pack(">BQBIII", layer, tree, 1, leaf, 0, 0)
-        node = sha(prefix + addr + b"".join(ends))[:16]
+        body = addr + b"".join(ends)
+        padded = body + bytes([128]) + bytes((-len(body)-9) % 64) + ((64+len(body))*8).to_bytes(8, "big")
+        chaining = state
+        for pos in range(0, len(padded), 64):
+            block = padded[pos:pos+64]
+            input_state = struct.pack(">8I", *chaining)
+            chaining = sha2_compress_function(chaining, compute_message_schedule(struct.unpack(">16I", block)))
+            output_state = struct.pack(">8I", *chaining)
+            public_state = bytes(32) if statement_only and pos else input_state
+            print((block + public_state + (bytes(32) if statement_only else output_state)).hex())
+        node = sha(prefix + body)[:16]
+        assert output_state[:16] == node
         for height in range(1, 10):
             offset = 16 * (1 + 14 * 13 + layer * 44 + 35 + height - 1)
             sibling = signature[offset:offset + 16]
@@ -94,9 +105,8 @@ if sys.argv[2:] in (["--records"], ["--statement"], ["--records-all"], ["--state
             block = body + bytes([128, 0]) + (944).to_bytes(8, "big")
             output = digest
             if statement_only:
-                if height > 1:
-                    start = 22 + 16 * right_child
-                    block = block[:start] + bytes(16) + block[start+16:]
+                start = 22 + 16 * right_child
+                block = block[:start] + bytes(16) + block[start+16:]
                 if height < 9:
                     output = bytes(32)
             print((block + midstate + output).hex())
