@@ -69,3 +69,19 @@ let () =
     let state = Array.init 8 word and block = Array.init 16 word in
     assert (Sha256.compress state block = Sha256.portable_compress state block)
   done
+
+external seeded_hash : int array -> string -> bytes -> bool = "cvm_slh_sha2_thash" [@@noalloc]
+
+let () =
+  if native_available () then begin
+    let seed_block = String.init 64 Char.chr in
+    let words = Array.init 16 (fun i ->
+      Option.get (Int32.unsigned_to_int (String.get_int32_be seed_block (4*i)))) in
+    let state = Sha256.portable_compress Sha256.iv words in
+    List.iter (fun length ->
+      let input = String.init length (fun i -> Char.chr ((19*i) land 255)) in
+      let out = Bytes.create 16 in
+      assert (seeded_hash state input out);
+      assert (Bytes.to_string out = String.sub (Sha256.digest (seed_block ^ input)) 0 16))
+      [0; 1; 38; 54; 55; 56; 63; 64; 65; 119; 120; 128; 246; 582]
+  end

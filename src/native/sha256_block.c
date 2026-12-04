@@ -41,6 +41,14 @@ static void compress_words(uint32_t state[8], const uint32_t words[16]) {
     vst1q_u32(state, vaddq_u32(vld1q_u32(state), abcd));
     vst1q_u32(state + 4, vaddq_u32(vld1q_u32(state + 4), efgh));
 }
+static void compress_bytes(uint32_t state[8], const unsigned char block[64]) {
+    uint32_t words[16];
+    for (int i = 0; i < 16; ++i) {
+        const unsigned char *p = block + 4*i;
+        words[i] = (uint32_t)p[0]<<24 | (uint32_t)p[1]<<16 | (uint32_t)p[2]<<8 | p[3];
+    }
+    compress_words(state, words);
+}
 #endif
 
 value cvm_sha256_available(value unit) {
@@ -135,13 +143,9 @@ value cvm_slh_sha2_chain(value state, value address, value node, value start, va
         for (int i = 0; i < 16; ++i)
             block[22+i] = (unsigned char)(ctx.h[i/4] >> (24-8*(i%4)));
 #else
-        uint32_t digest[8], words[16];
+        uint32_t digest[8];
         memcpy(digest, seed_words, sizeof(digest));
-        for (int i = 0; i < 16; ++i) {
-            const unsigned char *p = block + 4*i;
-            words[i] = (uint32_t)p[0]<<24 | (uint32_t)p[1]<<16 | (uint32_t)p[2]<<8 | p[3];
-        }
-        compress_words(digest, words);
+        compress_bytes(digest, block);
         for (int i = 0; i < 16; ++i)
             block[22+i] = (unsigned char)(digest[i/4] >> (24-8*(i%4)));
 #endif
@@ -171,6 +175,34 @@ value cvm_slh_sha2_thash(value state, value body, value out) {
     SHA256_Update(&ctx, String_val(body), caml_string_length(body));
     SHA256_Final(digest, &ctx);
     memcpy(Bytes_val(out), digest, 16);
+    return Val_true;
+#elif defined(OXC_ARM_SHA2)
+    if (Wosize_val(state) != 8 || caml_string_length(out) != 16) return Val_false;
+    uint32_t hash[8];
+    for (int i = 0; i < 8; ++i) {
+        uintnat word = Long_val(Field(state, i));
+        if (word > UINT32_MAX) return Val_false;
+        hash[i] = (uint32_t)word;
+    }
+    const unsigned char *input = (const unsigned char *)String_val(body);
+    size_t length = caml_string_length(body);
+    size_t remaining = length;
+    while (remaining >= 64) {
+        compress_bytes(hash, input);
+        input += 64;
+        remaining -= 64;
+    }
+    unsigned char tail[128] = {0};
+    memcpy(tail, input, remaining);
+    tail[remaining] = 0x80;
+    size_t padded = remaining < 56 ? 64 : 128;
+    uint64_t bits = ((uint64_t)length + 64) * 8;
+    for (int i = 0; i < 8; ++i)
+        tail[padded-1-i] = (unsigned char)(bits >> (8*i));
+    compress_bytes(hash, tail);
+    if (padded == 128) compress_bytes(hash, tail + 64);
+    for (int i = 0; i < 16; ++i)
+        Bytes_val(out)[i] = (unsigned char)(hash[i/4] >> (24-8*(i%4)));
     return Val_true;
 #else
     (void)state; (void)body; (void)out;

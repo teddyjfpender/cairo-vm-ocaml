@@ -99,3 +99,11 @@ Arm SHA2 instructions for arbitrary-state compression and fused WOTS+ chains.
 | --- | ---: | ---: | ---: |
 | BLAKE2s | 1,440.7 | 405.2 | 3.56× |
 | BLAKE3 | 1,418.0 | 406.6 | 3.49× |
+
+For direct in-memory verification on the same Arm SHA2 build without OpenSSL,
+both modes use native WOTS+ chains. Moving the remaining seeded tweakable
+hashes from OCaml block assembly (`fused`) to the Arm routine (`native`)
+reduced the median from 138.9 to 109.7 µs for the BLAKE3 signed fixture and
+from 129.4 to 110.7 µs for BLAKE2s. Each mode ran three interleaved batches
+of 200 successful verifications with a signature-bit rejection control.
+These calls bypass the VM builtin memory interface used in the preceding table.
