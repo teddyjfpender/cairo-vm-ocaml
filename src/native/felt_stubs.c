@@ -1224,6 +1224,19 @@ value cvm_zalloc(value vn) {
   return caml_ba_alloc_dims(CAML_BA_CAML_INT | CAML_BA_C_LAYOUT | CAML_BA_MANAGED, 1, p, n);
 }
 
+static inline void encode_byte_cells(intnat *cells, value source, mlsize_t count) {
+  const unsigned char *bytes = (const unsigned char *)String_val(source);
+  for (mlsize_t i = 0; i < count; ++i) cells[i] = ((intnat)bytes[i] << 2) | 1;
+}
+
+CAMLprim value cvm_append_byte_cells(value segment, value offset, value source) {
+  intnat start = Long_val(offset), capacity = Caml_ba_array_val(segment)->dim[0];
+  mlsize_t count = caml_string_length(source);
+  if (start < 0 || start > capacity || count > (uintnat)(capacity - start)) return Val_false;
+  encode_byte_cells((intnat *)Caml_ba_data_val(segment) + start, source, count);
+  return Val_true;
+}
+
 /* Construct fresh Cairo memory. Each unsigned host byte has exactly one
    small-felt encoding. The buffer is private until the caller registers it. */
 CAMLprim value cvm_byte_cells(value source) {
@@ -1231,9 +1244,7 @@ CAMLprim value cvm_byte_cells(value source) {
   CAMLlocal1(segment);
   mlsize_t count = caml_string_length(source);
   segment = cvm_zalloc(Val_long(count));
-  intnat *cells = Caml_ba_data_val(segment);
-  const unsigned char *bytes = (const unsigned char *)String_val(source);
-  for (mlsize_t i = 0; i < count; ++i) cells[i] = ((intnat)bytes[i] << 2) | 1;
+  encode_byte_cells(Caml_ba_data_val(segment), source, count);
   CAMLreturn(segment);
 }
 

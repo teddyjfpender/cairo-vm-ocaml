@@ -47,7 +47,7 @@ external fused_chain : int array -> string -> string -> int -> bytes -> bool
 
 external native_thash : int array -> string -> bytes -> bool = "cvm_slh_sha2_thash" [@@noalloc]
 
-let checked_hash program seed layout builtin =
+let checked_hash ?(bulk=false) program seed layout builtin =
   let open Cairovm in
   let vm = (Runner.initialize {Cairo_run.default_config with layout}
     {program with builtins=[builtin]}).vm in
@@ -57,6 +57,7 @@ let checked_hash program seed layout builtin =
     let start = !offset in
     String.iter (fun c -> Vm.write vm storage !offset (Felt.of_int (Char.code c)); incr offset) s;
     Felt.reloc storage start in
+  let input = if bulk then Vm.append_bytes vm storage else input in
   let seed_ptr = input seed in
   fun address node digit ->
     let inputs = [seed_ptr; input address; input node; Felt.of_int digit] in
@@ -74,10 +75,10 @@ let verify pk msg sigbytes =
   let compress = if Array.length Sys.argv > 2 && List.mem Sys.argv.(2) ["syscall"; "checked-syscall"] then syscall_compressor () else Sha.compress in
   let seed_state = compress Sha.iv (words (seed ^ String.make 48 '\000') 0) in
   let mode = if Array.length Sys.argv > 2 then Sys.argv.(2) else "original" in
-  let checked = if List.mem mode ["checked"; "checked-syscall"; "checked-all"] then
-    Some (checked_hash (Lazy.force checked_program) seed "perseverance_wots_chain" "pq_wots_chain") else None in
-  let thash = if mode = "checked-all" then begin
-    let hash = checked_hash (Lazy.force checked_program) seed "perseverance_slh_thash" "pq_slh_thash" in
+  let checked = if List.mem mode ["checked"; "checked-syscall"; "checked-all"; "checked-bulk"] then
+    Some (checked_hash ~bulk:(mode = "checked-bulk") (Lazy.force checked_program) seed "perseverance_wots_chain" "pq_wots_chain") else None in
+  let thash = if mode = "checked-all" || mode = "checked-bulk" then begin
+    let hash = checked_hash ~bulk:(mode = "checked-bulk") (Lazy.force checked_program) seed "perseverance_slh_thash" "pq_slh_thash" in
     fun body ->
       let length = String.length body - 22 in
       hash (String.sub body 0 22) (String.sub body 22 length) (length / 16)

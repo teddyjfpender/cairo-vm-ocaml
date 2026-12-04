@@ -120,3 +120,12 @@ the median increased from 394.8 to 457.4 µs (BLAKE3) and from 401.6 to
 459.0 µs (BLAKE2s). Each mode ran three interleaved batches of 200 valid
 signatures plus a rejection control per invocation. This byte-per-cell
 interface gave no host speedup on the measured workload.
+
+In a three-way interleaved run, changing only input construction for both
+descriptors from per-cell writes to bulk append (`checked-bulk`) reduced
+BLAKE3 verification from 473.5 to 402.3 µs and BLAKE2s from 475.4 to
+408.0 µs. The same run's interleaved syscall controls
+measured 411.5 and 413.4 µs respectively. Each median covers three batches
+of 200 valid verifications. The candidate still allocates two VMs and
+validates the same Cairo byte cells during deduction. The comparison
+isolates host input construction across both descriptors.

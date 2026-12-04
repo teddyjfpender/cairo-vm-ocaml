@@ -69,3 +69,16 @@ let () =
   reject (fun () -> get 4 0);
   record 5 (input "short") 2;
   reject (fun () -> get 5 0)
+
+let () =
+  let vm = (Runner.initialize config program).vm in
+  let seg = Vm.add_segment vm in
+  Vm.write vm seg 3 (Felt.of_int 42);
+  let bytes = String.init 256 Char.chr in
+  assert (Vm.append_bytes vm seg bytes = Felt.reloc seg 4);
+  assert (Vm.append_bytes vm seg "" = Felt.reloc seg 260);
+  assert (Vm.read vm seg 3 = Felt.of_int 42);
+  String.iteri (fun i c -> assert (Vm.read vm seg (4+i) = Felt.of_int (Char.code c))) bytes;
+  reject (fun () -> Vm.write vm seg 4 (Felt.of_int 1));
+  List.iter (fun s -> reject (fun () -> Vm.append_bytes vm s bytes))
+    [0; 1; -1; (List.hd vm.builtins).base; vm.nsegs]

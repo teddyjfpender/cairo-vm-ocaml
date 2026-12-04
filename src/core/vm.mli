@@ -72,6 +72,9 @@ val add_byte_segment : vm -> string -> int
 (** Allocate a fresh ordinary segment after program and execution memory have been initialized.
     Each input byte becomes one canonical Cairo felt. The result has ordinary write-once semantics. *)
 
+val append_bytes : vm -> int -> string -> Felt.t
+(** Append canonical byte cells to an ordinary input segment and return the start pointer. *)
+
 val add_temp_segment : vm -> int
 (** Append a temporary segment and return its (negative) index. *)
 

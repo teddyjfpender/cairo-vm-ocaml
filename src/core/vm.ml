@@ -243,6 +243,20 @@ let[@inline] write vm seg off v =
     fail "Inconsistent memory assignment at address %d:%d. %s != %s" seg off (value_to_string cur)
       (value_to_string v)
 
+external append_byte_cells : seg -> int -> string -> bool = "cvm_append_byte_cells" [@@noalloc]
+
+(* Host byte input is appended only above the assigned high-water mark. *)
+let append_bytes vm seg bytes =
+  if seg < 2 || not (seg_ok vm seg) || vm.seg_flag.(seg) <> k_plain ||
+     Option.is_some vm.seg_builtin.(seg) then fail "Byte input requires an ordinary source segment";
+  let start = vm.hi.(seg) and length = String.length bytes in
+  if length > Felt.off_mask - start then fail "Byte input exceeds Cairo address range";
+  let finish = start + length in
+  if finish > slen vm.segs.(seg) then grow_seg vm seg (finish - 1);
+  if not (append_byte_cells vm.segs.(seg) start bytes) then fail "Byte input exceeds segment capacity";
+  vm.hi.(seg) <- finish;
+  Felt.reloc seg start
+
 let[@inline never] temp_write vm seg off v =
   if not (temp_ok vm seg) then fail "Unknown memory segment %d" seg;
   if off < 0 then fail "Negative memory offset %d:%d" seg off;
