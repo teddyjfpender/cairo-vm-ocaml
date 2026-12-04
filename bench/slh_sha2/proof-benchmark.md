@@ -1,8 +1,8 @@
 # Signed SHA2-128s fixture proof benchmark
 
 Build the test-only example in Plonky3 at revision
-`0d803737b681774186cd283b1fd2d8e493655c82`. Copy `bound_compression.rs` and
-`account_binding.rs` to `sha256-air/examples/` and add
+`0d803737b681774186cd283b1fd2d8e493655c82`. Copy `bound_compression.rs`,
+`account_binding.rs` and `round_rows.rs` to `sha256-air/examples/` and add
 `postcard = { workspace = true, features = ["alloc"] }` to that package's
 dev-dependencies. Build with `cargo build --release -p p3-sha256-air --example bound_compression`.
 The example uses upstream FRI benchmark parameters.
@@ -183,3 +183,17 @@ opening. On both fixtures all 7,728 columns were distinct and none was
 constant. Transposing the 3,091,200 raw value bytes to column-major order
 and applying zstd level 3 produced 3,091,282 bytes on each fixture.
 Dictionary encoding repeated columns therefore offers no reduction here.
+
+With `SLH_CHECK_ROUND_ROWS=1` the prover also projects each original witness
+row into four rows of sixteen rounds and reconstructs all 7,728 original
+values. This passed on both complete wallet fixtures including trace padding.
+Each group carries the input state, four preceding A/E chain entries and the
+sixteen preceding schedule words used by the recurrence.
+
+The projected shape is 16,384 × 2,864, requiring 179 MiB for the field cells
+alone versus 120.75 MiB in the original shape. At 100 queries this would give
+1,145,600 raw queried trace bytes versus 3,091,200, assuming the same opening
+scheme. The experiment streams the projection and still proves the original
+AIR. The projected shape needs its own round, boundary, padding and
+cross-compression binding constraints before proof bytes or prover RSS can
+be measured for it.

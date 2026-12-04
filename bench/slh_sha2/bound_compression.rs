@@ -1,5 +1,6 @@
 // Build as an example of p3-sha256-air at Plonky3 0d803737b681774186cd283b1fd2d8e493655c82.
 mod account_binding;
+mod round_rows;
 use p3_air::utils::pack_bits_le;
 use p3_air::{Air, AirBuilder, BaseAir, WindowAccess};
 use p3_baby_bear::BabyBear as F;
@@ -385,6 +386,9 @@ fn main() {
     );
     assert_eq!(trace.values.len(), height * NUM_SHA256_COLS);
     let generation = generation.elapsed();
+    if std::env::var_os("SLH_CHECK_ROUND_ROWS").is_some() {
+        round_rows::check(&trace.values);
+    }
 
     let begin = Instant::now();
     let proof = prove_with_preprocessed(&config, &air, trace, &[], Some(&data)).unwrap();
