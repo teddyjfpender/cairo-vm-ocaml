@@ -45,6 +45,29 @@ checksum = sum(15 - d for d in digits)
 digits.extend(int(c, 16) for c in f"{checksum:03x}")
 address = bytearray(struct.pack(">BQBIII", 0, tree, 0, leaf, 0, 0))
 
+# Emit a verifier-owned compression table for the external proof benchmark.
+# Include the seed initialization row, then reconstruct each address, starting
+# node and endpoint from the signed fixture independently of the OxCairo trace.
+if sys.argv[2:] == ["--records"]:
+    from starkware.cairo.common.cairo_sha256.sha256_utils import (
+        IV, compute_message_schedule, sha2_compress_function,
+    )
+    prefix = seed + bytes(48)
+    state = sha2_compress_function(IV, compute_message_schedule(struct.unpack(">16I", prefix)))
+    midstate = struct.pack(">8I", *state)
+    print((prefix + struct.pack(">8I", *IV) + midstate).hex())
+    for index, digit in enumerate(digits):
+        offset = 16 * (1 + 14 * 13 + index)
+        node = signature[offset:offset + 16]
+        for step in range(digit, 15):
+            addr = struct.pack(">BQBIII", 0, tree, 0, leaf, index, step)
+            body = addr + node
+            digest = sha(prefix + body)
+            block = body + bytes([128]) + bytes(17) + (816).to_bytes(8, "big")
+            print((block + midstate + digest).hex())
+            node = digest[:16]
+    sys.exit(0)
+
 def literal(words):
     return "cast(new (" + ", ".join(map(str, words)) + "), felt*)"
 
