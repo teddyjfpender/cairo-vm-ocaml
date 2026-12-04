@@ -19,8 +19,37 @@ import sdk
 def run(*argv):
     return subprocess.run([args.openssl, *argv], check=True, capture_output=True)
 
+def compression_profile(fixture, folder):
+    # The records runner reconstructs the public root before exiting successfully.
+    trace = subprocess.run([fixture.resolve(), folder, "records"], check=True,
+                           capture_output=True, text=True).stdout.splitlines()
+    lengths = []
+    rows = 0
+    for line in trace:
+        if line.startswith("chain "):
+            _, layer, chain, digit = line.split()
+            if (int(layer), int(chain)) != divmod(len(lengths), 35):
+                raise ValueError("unexpected WOTS chain order")
+            if not 0 <= int(digit) <= 15:
+                raise ValueError("invalid WOTS digit")
+            lengths.append(15 - int(digit))
+        else:
+            if len(bytes.fromhex(line)) != 128:
+                raise ValueError("invalid compression record")
+            rows += 1
+    if len(lengths) != 7 * 35 or rows != sum(lengths):
+        raise ValueError("incomplete WOTS trace")
+    # Seed and message setup, FORS leaves/paths/root list, then seven XMSS
+    # layers, each with a ten-block endpoint list and nine path blocks.
+    fixed = 1 + 4 + 14 * 13 + 4 + 7 * (10 + 9)
+    return rows, fixed, [sum(lengths[i:i+35]) for i in range(0, len(lengths), 35)]
+
+
 def check_digest(folder, suite, digest, other):
     msg = folder / "run.msg.bin"
+    msg.write_bytes(digest)
+    wots, fixed, layers = compression_profile(args.fixture, folder)
+    print(f"{suite} SHA-256 blocks: WOTS chains={wots}, other={fixed}, total={wots+fixed}, layers={layers}")
     for mode in ("original", "native"):
         command = [args.fixture.resolve(), folder, mode]
         msg.write_bytes(digest)

@@ -39,3 +39,13 @@ verifications. Across nine local runs the median native times were 74.1 µs
 (BLAKE2s Invoke) and 72.7 µs (BLAKE3 Invoke). Replacing OpenSSL's update/final
 with a single explicitly padded compression for FORS leaves and Merkle parents
 gave 75.6 and 72.4 µs on the same inputs. The default code retains update/final.
+
+The signed BLAKE2s wallet fixture uses 1,890 WOTS+ chain blocks out of
+2,214 SHA-256 compressions. The BLAKE3 fixture uses 1,830 out of 2,154.
+The fixture runner reports all seven layer counts. The independent
+`layer_statement.py --records-all` reconstruction produced the same totals
+and recovered both public roots. The remaining 324 blocks include 5 setup
+blocks, 186 FORS blocks, 70 WOTS+ endpoint-list blocks and 63 XMSS path blocks.
+At 839,995 gas per block, those 324 blocks alone account for 272,158,380
+scheduled gas. A verifier targeting the current 100 million validation limit
+needs to cover the non-chain hashes as well.
