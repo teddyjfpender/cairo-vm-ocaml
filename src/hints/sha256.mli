@@ -3,6 +3,9 @@
 val iv : int array
 (** The SHA-256 initial hash value (8 words). *)
 
+val native_available : unit -> bool
+(** Whether this build provides native SHA-256 compression. *)
+
 val compress : int array -> int array -> int array
 (** [compress state block]: the state after one 16-word block. *)
 

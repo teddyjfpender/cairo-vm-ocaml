@@ -4,6 +4,7 @@ open Vm
 open Cpu
 
 let layout_builtins = function
+  | "perseverance_slh_thash" -> Some [Output; Range_check; Slh_thash]
   | "perseverance_wots_chain" -> Some [Output; Range_check; Wots_chain]
   | "perseverance_blake3_path" -> Some [Output; Range_check; Blake3_bytes; Path_ops]
   | "perseverance_blake2s_path" -> Some [Output; Range_check; Blake2s_bytes; Path_ops]
@@ -113,6 +114,7 @@ let initialize ?image ?(compile_hint = Hints.compile) ?layout_def ?(proof = fals
   in
   let experimental =
     match cfg.layout with
+    | "perseverance_slh_thash" -> Some Slh_thash
     | "perseverance_wots_chain" -> Some Wots_chain
     | "perseverance_blake3" -> Some Blake3
     | "perseverance_blake3_path" | "perseverance_blake3_bytes" | "perseverance_blake3_byte_ops" | "perseverance_blake3_envelope" -> Some Blake3_bytes

@@ -47,10 +47,10 @@ external fused_chain : int array -> string -> string -> int -> bytes -> bool
 
 external native_thash : int array -> string -> bytes -> bool = "cvm_slh_sha2_thash" [@@noalloc]
 
-let checked_chain program seed =
+let checked_hash program seed layout builtin =
   let open Cairovm in
-  let vm = (Runner.initialize {Cairo_run.default_config with layout="perseverance_wots_chain"}
-    {program with builtins=["pq_wots_chain"]}).vm in
+  let vm = (Runner.initialize {Cairo_run.default_config with layout}
+    {program with builtins=[builtin]}).vm in
   let b = List.hd vm.builtins and storage = Vm.add_segment vm in
   let offset = ref 0 and record = ref 0 in
   let input s =
@@ -74,9 +74,14 @@ let verify pk msg sigbytes =
   let compress = if Array.length Sys.argv > 2 && List.mem Sys.argv.(2) ["syscall"; "checked-syscall"] then syscall_compressor () else Sha.compress in
   let seed_state = compress Sha.iv (words (seed ^ String.make 48 '\000') 0) in
   let mode = if Array.length Sys.argv > 2 then Sys.argv.(2) else "original" in
-  let checked = if List.mem mode ["checked"; "checked-syscall"] then
-    Some (checked_chain (Lazy.force checked_program) seed) else None in
-  let thash = if mode = "native" || mode = "checked" then (fun body ->
+  let checked = if List.mem mode ["checked"; "checked-syscall"; "checked-all"] then
+    Some (checked_hash (Lazy.force checked_program) seed "perseverance_wots_chain" "pq_wots_chain") else None in
+  let thash = if mode = "checked-all" then begin
+    let hash = checked_hash (Lazy.force checked_program) seed "perseverance_slh_thash" "pq_slh_thash" in
+    fun body ->
+      let length = String.length body - 22 in
+      hash (String.sub body 0 22) (String.sub body 22 length) (length / 16)
+  end else if mode = "native" || mode = "checked" then (fun body ->
     let out = Bytes.create 16 in
     if not (native_thash seed_state body out) then failwith "native SHA2 unavailable";
     Bytes.unsafe_to_string out) else hash16 compress seed_state in

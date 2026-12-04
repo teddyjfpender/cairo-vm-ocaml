@@ -107,3 +107,16 @@ reduced the median from 138.9 to 109.7 µs for the BLAKE3 signed fixture and
 from 129.4 to 110.7 µs for BLAKE2s. Each mode ran three interleaved batches
 of 200 successful verifications with a signature-bit rejection control.
 These calls bypass the VM builtin memory interface used in the preceding table.
+
+The experimental execution layout `perseverance_slh_thash` accepts a
+`pq_slh_thash` descriptor with seed, compressed-address and node-list
+pointers, a node count (1, 2, 14 or 35), and 16 deduced output bytes.
+The VM charges its byte-work budget for the seed block and all padded body
+blocks. This budget is separate from Cairo gas. The layout rejects proof mode.
+
+The `checked-all` fixture uses separate VM instances for the chain and
+seeded-hash descriptors. Against `checked-syscall` on the same Arm build,
+the median increased from 394.8 to 457.4 µs (BLAKE3) and from 401.6 to
+459.0 µs (BLAKE2s). Each mode ran three interleaved batches of 200 valid
+signatures plus a rejection control per invocation. This byte-per-cell
+interface gave no host speedup on the measured workload.

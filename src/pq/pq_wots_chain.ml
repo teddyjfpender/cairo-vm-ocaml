@@ -49,3 +49,31 @@ let run vm (b : Builtin.builtin) inst =
     vm.pq_byte_work <- vm.pq_byte_work + work;
     Some (Array.init 16 (fun i -> Felt.of_int (Bytes.get_uint8 out i)))
   end
+
+external seeded_hash : int array -> string -> bytes -> bool = "cvm_slh_sha2_thash" [@@noalloc]
+
+(* The four inputs are the seed pointer, compressed address pointer, node-list
+   pointer and number of 16-byte nodes. F, H, FORS roots and WOTS+ endpoints
+   are the four tweakable hash shapes in SHA2-128s. *)
+let thash vm (b : Builtin.builtin) inst =
+  let read i = Vm.read vm b.base (inst + i) in
+  let seed = read 0 and address = read 1 and nodes = read 2 and count = read 3 in
+  if List.exists ((=) Felt.empty) [seed; address; nodes; count] then None else begin
+    if not (Felt.is_small count) then Errors.fail "Invalid SLH node count";
+    let n = Felt.small_val count in
+    if not (List.mem n [1; 2; 14; 35]) then Errors.fail "Invalid SLH node count";
+    let length = 22 + 16*n in
+    let work = 64 * (1 + (length + 9 + 63) / 64) in
+    if inst / 20 >= Pq_byte_span.max_instances ||
+       work > Pq_byte_span.max_work - vm.pq_byte_work then Errors.fail "SLH hash work limit";
+    let prefix = input vm seed 16 ^ String.make 48 '\000' in
+    let body = input vm address 22 ^ input vm nodes (16*n) in
+    let out = Bytes.create 16 in
+    if Sha256.native_available () then begin
+      let state = Sha256.compress Sha256.iv (Array.init 16 (fun i ->
+      Option.get (Int32.unsigned_to_int (String.get_int32_be prefix (4*i))))) in
+      if not (seeded_hash state body out) then Errors.fail "Invalid seeded hash state"
+    end else Bytes.blit_string (Sha256.digest (prefix ^ body)) 0 out 0 16;
+    vm.pq_byte_work <- vm.pq_byte_work + work;
+    Some (Array.init 16 (fun i -> Felt.of_int (Bytes.get_uint8 out i)))
+  end

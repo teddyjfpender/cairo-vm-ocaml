@@ -38,3 +38,34 @@ let () =
   done;
   record 16 16;
   reject (fun () -> get 16 0)
+
+let () =
+  let program = {program with builtins=["pq_slh_thash"]} in
+  let config = {config with layout="perseverance_slh_thash"} in
+  reject (fun () -> Runner.initialize {config with layout="starknet"} program);
+  reject (fun () -> Runner.initialize ~proof:true config program);
+  reject (fun () -> Runner.initialize {config with secure_run=false} program);
+  let vm = (Runner.initialize config program).vm in
+  let b = List.hd vm.builtins in
+  let input s =
+    let seg = Vm.add_segment vm in
+    String.iteri (fun i c -> Vm.write vm seg i (Felt.of_int (Char.code c))) s;
+    Felt.reloc seg 0 in
+  let seed = String.make 16 's' and addr = String.make 22 'a' in
+  let seed_ptr = input seed and addr_ptr = input addr in
+  let record lane nodes count =
+    List.iteri (fun i v -> Vm.write vm b.base (20*lane+i) v)
+      [seed_ptr; addr_ptr; nodes; Felt.of_int count] in
+  let get lane i = Deduce.deduce_builtin vm b b.base (20*lane+4+i) in
+  List.iteri (fun lane n ->
+    let nodes = String.init (16*n) (fun i -> Char.chr (i land 255)) in
+    record lane (input nodes) n;
+    let expected = Sha256.digest (seed ^ String.make 48 '\000' ^ addr ^ nodes) in
+    let before = vm.pq_byte_work in
+    for i = 15 downto 0 do assert (get lane i = Felt.of_int (String.get_uint8 expected i)) done;
+    assert (vm.pq_byte_work - before = 64 * (1 + (22 + 16*n + 72)/64))
+  ) [1; 2; 14; 35];
+  record 4 (input "") 3;
+  reject (fun () -> get 4 0);
+  record 5 (input "short") 2;
+  reject (fun () -> get 5 0)
