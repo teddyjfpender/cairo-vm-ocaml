@@ -286,27 +286,27 @@ fn read_records(input: impl BufRead) -> Vec<[u32; 32]> {
 }
 
 fn main() {
-    let mut records = read_records(io::stdin().lock());
-    let path = std::env::args()
-        .nth(1)
+    let started = Instant::now();
+    let mut args = std::env::args().skip(1);
+    let mode = args.next().expect("expected prove or verify");
+    assert!(mode == "prove" || mode == "verify");
+    let proof_file = args.next().expect("expected proof file");
+    let path = args
+        .next()
         .expect("expected independently prepared verifier table");
     let statement = read_records(io::BufReader::new(std::fs::File::open(path).unwrap()));
-    let inputs: Vec<_> = std::env::args()
-        .skip(2)
-        .map(|p| std::fs::read(p).unwrap())
-        .collect();
+    let inputs: Vec<_> = args.map(|p| std::fs::read(p).unwrap()).collect();
     assert_eq!(
         inputs.len(),
         3,
         "expected raw public key, message and signature files"
     );
     account_binding::bind(&statement, &inputs[0], &inputs[1], &inputs[2]);
-    let count = records.len();
-    assert_eq!(count, statement.len());
+    let count = statement.len();
     assert!(count > 0);
     let height = count.next_power_of_two().max(2);
     let air = BoundCompression::layer(&statement);
-    records.resize(height, records[0]);
+
     type Challenge = BinomialExtensionField<F, 4>;
     let hash = PaddingFreeSponge::<KeccakF, 25, 17, 4>::new(KeccakF {});
     let mmcs =
@@ -316,16 +316,7 @@ fn main() {
             3,
         );
     let fri = FriParameters::new_benchmark(ExtensionMmcs::<F, Challenge, _>::new(mmcs.clone()));
-    let generation = Instant::now();
-    let trace = generate_trace_rows::<F>(
-        records
-            .iter()
-            .map(|row| row[..24].try_into().unwrap())
-            .collect(),
-        fri.log_blowup,
-    );
-    assert_eq!(trace.values.len(), height * NUM_SHA256_COLS);
-    let generation = generation.elapsed();
+    let blowup = fri.log_blowup;
     let challenger = SerializingChallenger32::<F, HashChallenger<u8, _, 32>>::from_hasher(
         vec![],
         Keccak256Hash {},
@@ -338,9 +329,36 @@ fn main() {
     let bits = height.ilog2() as usize;
     let (data, vk) = setup_preprocessed(&config, &air, bits).unwrap().unwrap();
     let setup = begin.elapsed();
+    if mode == "verify" {
+        let encoded = std::fs::read(proof_file).unwrap();
+        let (proof, tail) = postcard::take_from_bytes(&encoded).unwrap();
+        assert!(tail.is_empty(), "trailing proof bytes");
+        verify_with_preprocessed(&config, &air, &proof, &[], Some(&vk)).unwrap();
+        println!(
+            "proof_bytes={} verifier_total={:?}",
+            encoded.len(),
+            started.elapsed()
+        );
+        return;
+    }
+    let mut records = read_records(io::stdin().lock());
+    assert_eq!(records.len(), count);
+    records.resize(height, records[0]);
+    let generation = Instant::now();
+    let trace = generate_trace_rows::<F>(
+        records
+            .iter()
+            .map(|row| row[..24].try_into().unwrap())
+            .collect(),
+        blowup,
+    );
+    assert_eq!(trace.values.len(), height * NUM_SHA256_COLS);
+    let generation = generation.elapsed();
+
     let begin = Instant::now();
     let proof = prove_with_preprocessed(&config, &air, trace, &[], Some(&data)).unwrap();
     let proved = begin.elapsed();
+    std::fs::write(proof_file, postcard::to_allocvec(&proof).unwrap()).unwrap();
     let begin = Instant::now();
     verify_with_preprocessed(&config, &air, &proof, &[], Some(&vk)).unwrap();
     println!(
