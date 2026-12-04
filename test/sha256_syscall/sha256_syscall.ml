@@ -19,3 +19,45 @@ let () =
     | _ -> failwith "invalid SHA-256 operand accepted") [0; 23])
     [None; Some (Felt.reloc 0 0); Some (Felt.small 0x100000000);
      Some (Felt.of_z (Z.shift_left Z.one 128))]
+
+external native_available : unit -> bool = "cvm_sha256_available" [@@noalloc]
+external fused_chain : int array -> string -> string -> int -> bytes -> bool
+  = "cvm_slh_sha2_chain" [@@noalloc]
+
+(* Build each reference round as a complete SHA-256 message, so the test also
+   checks the fused routine's midstate handling, padding and address encoding. *)
+let () =
+  if native_available () then begin
+    let rng = Random.State.make [|128; 256|] in
+    let random_bytes n = String.init n (fun _ -> Char.chr (Random.State.int rng 256)) in
+    for _case = 1 to 64 do
+      let prefix = random_bytes 16 ^ String.make 48 '\000' in
+      let words = Array.init 16 (fun i ->
+        Option.get (Int32.unsigned_to_int (String.get_int32_be prefix (4*i)))) in
+      let state = Sha256.compress Sha256.iv words in
+      let address = random_bytes 22 and node = random_bytes 16 in
+      for first = 0 to 15 do
+        let expected = ref node and addr = Bytes.of_string address in
+        for round = first to 14 do
+          Bytes.set_int32_be addr 18 (Int32.of_int round);
+          expected := String.sub (Sha256.digest (prefix ^ Bytes.to_string addr ^ !expected)) 0 16
+        done;
+        let result = Bytes.create 16 in
+        assert (fused_chain state address node first result);
+        assert (Bytes.to_string result = !expected)
+      done;
+      let reject s a n i out =
+        let before = Bytes.copy out in
+        assert (not (fused_chain s a n i out));
+        assert (out = before)
+      in
+      let out = Bytes.make 16 'x' in
+      reject state address node (-1) out;
+      reject state address node 16 out;
+      reject [||] address node 0 out;
+      reject (Array.make 8 0x100000000) address node 0 out;
+      reject state "" node 0 out;
+      reject state address "" 0 out;
+      reject state address node 0 (Bytes.create 15)
+    done
+  end
