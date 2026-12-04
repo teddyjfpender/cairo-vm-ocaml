@@ -128,6 +128,59 @@ where
             finalize.assert_zero(low.clone() * (low + AB::Expr::from_u32(1 << 16)));
             finalize.assert_zero(full.clone() * (full + AB::Expr::ONE.mul_2exp_u64(32)));
         }
+        let schedule = INPUT + 2 * CHAIN;
+        let auxiliary = schedule + 2 * SCHEDULE;
+        let word = |index: usize| &current[schedule + index * 32..schedule + (index + 1) * 32];
+        for i in 0..16 {
+            for &bit in word(i + 16) {
+                builder.assert_bool(bit);
+            }
+            let mut expand = builder.when(AB::Expr::ONE - first.clone());
+            for (base, input, rot1, rot2, shift) in [
+                (auxiliary, word(i + 1), 7, 18, 3),
+                (auxiliary + 32, word(i + 14), 17, 19, 10),
+            ] {
+                for limb in 0..2 {
+                    let bits = (16 * limb..16 * limb + 16).map(|j| {
+                        let a: AB::Expr = input[(j + rot1) % 32].into();
+                        let b: AB::Expr = input[(j + rot2) % 32].into();
+                        let c = input.get(j + shift).map_or(AB::Expr::ZERO, |&v| v.into());
+                        a.xor3(&b, &c)
+                    });
+                    expand.assert_eq(
+                        current[base + 2 * i + limb],
+                        pack_bits_le::<AB::Expr, _, _>(bits),
+                    );
+                }
+            }
+            let tmp: &[AB::Var; 2] = current[auxiliary + 64 + 2 * i..auxiliary + 66 + 2 * i]
+                .try_into()
+                .unwrap();
+            let sigma1: &[AB::Var; 2] = current[auxiliary + 32 + 2 * i..auxiliary + 34 + 2 * i]
+                .try_into()
+                .unwrap();
+            let packed_word = |index: usize, limb: usize| pack(schedule + index * 32 + 16 * limb);
+            p3_air::utils::add2(
+                &mut expand,
+                tmp,
+                sigma1,
+                &std::array::from_fn(|limb| packed_word(i + 9, limb)),
+            );
+            let difference = |limb| {
+                packed_word(i + 16, limb)
+                    - tmp[limb]
+                    - current[auxiliary + 2 * i + limb]
+                    - packed_word(i, limb)
+            };
+            let low: AB::Expr = difference(0);
+            let full = low.clone() + difference(1).mul_2exp_u64(16);
+            for (delta, shift) in [(low, 16), (full, 32)] {
+                let unit = AB::Expr::ONE.mul_2exp_u64(shift);
+                expand.assert_zero(
+                    delta.clone() * (delta.clone() + unit.clone()) * (delta + unit.double()),
+                );
+            }
+        }
         let mut link = builder.when(builder.periodic_values()[0]);
         for i in 0..INPUT {
             link.assert_eq(current[i], next[i]);
@@ -182,6 +235,22 @@ mod tests {
     use super::*;
     use p3_baby_bear::BabyBear;
     use p3_field::PrimeCharacteristicRing;
+
+    #[test]
+    fn rejects_consistently_carried_wrong_schedule_word() {
+        let mut trace = RowMajorMatrix::new(vec![BabyBear::ZERO; 4 * WIDTH], WIDTH);
+        let schedule = INPUT + 2 * CHAIN;
+        for phase in 1..4 {
+            trace.values[phase * WIDTH + schedule + SCHEDULE] = BabyBear::ONE;
+            if phase < 3 {
+                trace.values[(phase + 1) * WIDTH + schedule] = BabyBear::ONE;
+            }
+            assert!(
+                std::panic::catch_unwind(|| check_constraints(&CarryAir, &trace, &[])).is_err()
+            );
+            trace.values.fill(BabyBear::ZERO);
+        }
+    }
 
     #[test]
     fn final_feed_forward_wraps_and_rejects_changed_limbs() {
