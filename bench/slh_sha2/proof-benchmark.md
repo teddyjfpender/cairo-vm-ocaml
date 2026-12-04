@@ -237,3 +237,22 @@ proofs on both fixtures. Peak RSS in a fresh process fell to 1,375,191,040
 bytes for BLAKE3 and 1,368,817,664 for BLAKE2s. Narrow witness construction
 took 15.1 and 15.4 ms respectively. Proof construction still took 1.52 and
 1.51 seconds, so witness generation was under 1% of the measured total.
+
+### Parallel prover and stage timings
+
+Build the same example with `--features parallel` and set
+`RAYON_NUM_THREADS=8` for the eight-worker run. The local machine had 14
+physical cores. Each entry below is one timed construction call on the same
+signed fixture. All narrow proofs at four, eight and fourteen workers were
+byte-identical to their serial counterpart and passed verification.
+
+| Fixture | Narrow serial | 4 workers | 8 workers | 14 workers | Wide at 8 workers |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| BLAKE3 | 1,563 ms | 507 ms | 401 ms | 407 ms | 135 ms |
+| BLAKE2s | 1,547 ms | 505 ms | 402 ms | 411 ms | 136 ms |
+
+Wall-clock probes around the pinned uni-stark prover calls attributed the
+eight-worker BLAKE3 time to quotient-domain trace and preprocessing
+evaluations (187 ms), trace commitment (105 ms), constraint evaluation
+(65 ms), openings (19 ms), and quotient commitment (4 ms). The same stages
+took 188, 104, 64, 19 and 4 ms on BLAKE2s. Times exclude witness generation.
