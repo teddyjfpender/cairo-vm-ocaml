@@ -197,3 +197,13 @@ scheme. The experiment streams the projection and still proves the original
 AIR. The projected shape needs its own round, boundary, padding and
 cross-compression binding constraints before proof bytes or prover RSS can
 be measured for it.
+
+The projection check now also evaluates 784 carry equalities at each of
+the three internal row boundaries. They cover 16 input-state limbs, the
+four trailing A and E words (256 bits), and all 16 preceding schedule
+words (512 bits). A verifier-owned periodic selector disables these
+equalities after the fourth row. Both padded wallet traces passed the AIR
+constraint checker. The focused `rejects_broken_carries_at_each_internal_boundary`
+test rejected separate changes in each of the four carried regions at all
+three boundaries. This checks continuity within a compression; the complete
+narrow SHA and signature-binding proof is still pending.
