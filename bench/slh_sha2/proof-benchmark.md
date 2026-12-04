@@ -159,3 +159,21 @@ Times include setup and verification over three runs per fixture. On each,
 the verifier rejected individual bit changes to the sidecar, both public-key
 halves, the message and three signature positions. This reduces supplemental
 table transport; the roughly 3.5 MB proof remains the dominant payload.
+
+### Proof payload attribution
+
+Set `SLH_PROOF_SIZE_PROFILE=1` when running either verifier to print the
+serialized opening sizes after verification. Both wallet proofs contained
+3,091,501 bytes of queried trace row values. The 100 queries each open 7,728
+four-byte field elements (3,091,200 bytes before framing). This one field
+accounts for about 88% of either proof. The out-of-domain evaluations took
+248,556 bytes in each proof. All three input authentication multiproofs
+together took 64,189 bytes for BLAKE3 and 62,695 bytes for BLAKE2s.
+
+With zstd levels 1, 3 and 9, the smallest BLAKE3 result was 3,478,546 bytes
+(level 3, down 1.03%). BLAKE2s reached 3,507,665 bytes at all three levels
+(down 0.10%). Every decoded payload matched the source and verified against
+the compact statement. At level 3 the median elapsed times from launching the
+decoder to verifier process exit were 40.52 and 41.19 ms respectively over
+five runs, including local file output. A narrower SHA-256 trace targets the
+dominant cost while retaining the query count used for these measurements.

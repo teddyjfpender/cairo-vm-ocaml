@@ -345,6 +345,19 @@ fn main() {
             encoded.len(),
             started.elapsed()
         );
+        if std::env::var_os("SLH_PROOF_SIZE_PROFILE").is_some() {
+            let queries = &proof.opening_proof.input_openings;
+            for (batch, opening) in queries.iter().enumerate() {
+                println!("batch={batch} queries={} row_bytes={} authentication_bytes={}",
+                    opening.opened_values.len(),
+                    postcard::to_allocvec(&opening.opened_values).unwrap().len(),
+                    postcard::to_allocvec(&opening.opening_proof).unwrap().len());
+            }
+            println!("out_of_domain_bytes={} fri_input_bytes={} commit_phase_opening_bytes={}",
+                postcard::to_allocvec(&proof.opened_values).unwrap().len(),
+                postcard::to_allocvec(queries).unwrap().len(),
+                postcard::to_allocvec(&proof.opening_proof.commit_phase_openings).unwrap().len());
+        }
         return;
     }
     let mut records = read_records(io::stdin().lock());
