@@ -63,7 +63,7 @@ let deduce_blake3_segment segment b inst =
     end else false
   end
 
-let deduce_builtin vm (b : builtin) seg off =
+let rec deduce_builtin vm (b : builtin) seg off =
   let cpi = cells_per_instance b.kind in
   let idx = off mod cpi in
   let nin = n_input_cells b.kind in
@@ -74,7 +74,13 @@ let deduce_builtin vm (b : builtin) seg off =
     if c <> Felt.empty then c
     else begin
       let inst = off - idx in
-      if b.kind = Byte_ops then begin
+      if b.kind = Path_ops then begin
+        match Pq_path_ops.run vm b inst (fun other off -> deduce_builtin vm other other.base off) with
+        | None -> Felt.empty
+        | Some words ->
+            Array.iteri (fun i v -> cache_set b (inst+nin+i) v) words;
+            cache_get b off
+      end else if b.kind = Byte_ops then begin
         match Pq_byte_span.ops vm b inst with
         | None -> Felt.empty
         | Some words ->

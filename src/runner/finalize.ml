@@ -130,9 +130,9 @@ let end_run ?(fill_holes=false) ?(disable_trace_padding=false) r ~secure ~allow_
   if not secure then List.iter (fun k -> if is_experimental k then fail "%s requires secure finalization" (experimental_name k)) r.prog_builtins;
   if disable_trace_padding && not r.proof then fail "Disabling trace padding requires proof mode";
   List.iter (fun b ->
-    if is_byte_hash b.kind || b.kind = Byte_ops then begin
+    if is_byte_hash b.kind || b.kind = Byte_ops || b.kind = Path_ops then begin
       let cells = cells_per_instance b.kind in
-      let limit = if b.kind = Byte_ops then Pq_byte_span.max_ops else Pq_byte_span.max_instances in
+      let limit = if b.kind = Path_ops then Pq_path_ops.max_instances else if b.kind = Byte_ops then Pq_byte_span.max_ops else Pq_byte_span.max_instances in
       Array.iter (fun rule ->
         if Felt.is_reloc rule && Felt.rseg rule = b.base then
           fail "Byte hash descriptors cannot be populated by temporary relocation") r.vm.rules;

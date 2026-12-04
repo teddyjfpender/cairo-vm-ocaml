@@ -1,0 +1,9 @@
+# Experimental transfer path operations
+
+On the frozen ten-write transfer, the sequential Cairo forest verifier uses 34,912 steps. The zero/nonzero control-flow specialization takes 33,987. Adding fixed-width key decoding and digest comparison in a dedicated experimental runner layout takes 21,398. Both BLAKE suites check the same respective 110-byte statements and hash 78 messages totalling 10,784 bytes. In the original forest trace, eq32 accounts for 6,435 steps, key decoding for 5,184 and appending paths for 3,777.
+
+Each nine-cell native row takes four inputs and determines five outputs. Mode zero decodes a big-endian, MSB-first path of at most 256 bits and requires zero tail padding. The residue modulo the Cairo prime and the low eight bits uniquely identify the decoded value in this range. Mode one checks equality of 32 bytes, supporting an ordinary byte span or the deduced digest of a fixed-suite scalar hash. The Cairo code still traverses both forests and checks frontier equality, leaf paths and ordered writes. The new modes are experimental execution primitives requiring independent constraints for proof use.
+
+Compile with the arguments of the sibling pq_forest/compile.py and append --path-ops for the dedicated layout. Run the sibling check.py against the same named fixtures and the resulting program.json for each suite. controls.txt records the 112 transfer and deletion acceptance/rejection cases. receipts.txt records isolated samples and fixture pins. The timing samples include PC collection and have no paired full-process control. They do not establish a wall-time speedup or a proof.
+
+TODO if resumed: validate the native ABI directly with malformed memory and budget cases, independently constrain or replay every new row, and collect paired VM and process timings. This checkpoint is for local evaluation.

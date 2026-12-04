@@ -1,0 +1,113 @@
+blake2s transfer accept
+blake2s transfer duplicate identity group reject
+blake2s transfer descending identity groups reject
+blake2s transfer missing private group reject
+blake2s transfer reused old leaf index reject
+blake2s transfer out of bounds old leaf index reject
+blake2s transfer reused new leaf index reject
+blake2s transfer out of bounds new leaf index reject
+blake2s transfer reused original write index reject
+blake2s transfer out of bounds write index reject
+blake2s transfer public byte 0 anchor
+blake2s transfer public byte 14 anchor
+blake2s transfer public byte 46 anchor
+blake2s transfer public byte 78 anchor
+blake2s transfer trailing input reject
+blake2s transfer truncated permutation reject
+blake2s transfer wrong storage value reject
+blake2s transfer changed metadata reject
+blake2s transfer leaf path key reject
+blake2s transfer field alias reject
+blake2s transfer wrong edge depth reject
+blake2s transfer adjacent edges reject
+blake2s transfer changed classes root reject
+blake2s transfer nonzero edge padding reject
+blake2s transfer opaque digest substitution reject
+blake2s transfer swapped child positions reject
+blake2s transfer zero storage leaf reject
+blake2s overwritten earlier ordered write accept
+blake2s incorrect write order inside identity group reject
+blake2s unopened changed storage owner reject
+blake2s changed last ordered write reject
+blake2s overwritten noncanonical felt reject
+blake2s unconsumed target reject
+blake2s unsupported operation reject
+blake2s dropped committed write reject
+blake2s deletion accept
+blake2s deletion duplicate identity group reject
+blake2s deletion descending identity groups reject
+blake2s deletion missing private group reject
+blake2s deletion reused old leaf index reject
+blake2s deletion out of bounds old leaf index reject
+blake2s deletion out of bounds new leaf index reject
+blake2s deletion out of bounds write index reject
+blake2s deletion public byte 0 anchor
+blake2s deletion public byte 14 anchor
+blake2s deletion public byte 46 anchor
+blake2s deletion public byte 78 anchor
+blake2s deletion trailing input reject
+blake2s deletion truncated permutation reject
+blake2s deletion wrong storage value reject
+blake2s deletion changed metadata reject
+blake2s deletion leaf path key reject
+blake2s deletion field alias reject
+blake2s deletion wrong edge depth reject
+blake2s deletion adjacent edges reject
+blake2s deletion changed classes root reject
+blake3 transfer accept
+blake3 transfer duplicate identity group reject
+blake3 transfer descending identity groups reject
+blake3 transfer missing private group reject
+blake3 transfer reused old leaf index reject
+blake3 transfer out of bounds old leaf index reject
+blake3 transfer reused new leaf index reject
+blake3 transfer out of bounds new leaf index reject
+blake3 transfer reused original write index reject
+blake3 transfer out of bounds write index reject
+blake3 transfer public byte 0 anchor
+blake3 transfer public byte 14 anchor
+blake3 transfer public byte 46 anchor
+blake3 transfer public byte 78 anchor
+blake3 transfer trailing input reject
+blake3 transfer truncated permutation reject
+blake3 transfer wrong storage value reject
+blake3 transfer changed metadata reject
+blake3 transfer leaf path key reject
+blake3 transfer field alias reject
+blake3 transfer wrong edge depth reject
+blake3 transfer adjacent edges reject
+blake3 transfer changed classes root reject
+blake3 transfer nonzero edge padding reject
+blake3 transfer opaque digest substitution reject
+blake3 transfer swapped child positions reject
+blake3 transfer zero storage leaf reject
+blake3 overwritten earlier ordered write accept
+blake3 incorrect write order inside identity group reject
+blake3 unopened changed storage owner reject
+blake3 changed last ordered write reject
+blake3 overwritten noncanonical felt reject
+blake3 unconsumed target reject
+blake3 unsupported operation reject
+blake3 dropped committed write reject
+blake3 deletion accept
+blake3 deletion duplicate identity group reject
+blake3 deletion descending identity groups reject
+blake3 deletion missing private group reject
+blake3 deletion reused old leaf index reject
+blake3 deletion out of bounds old leaf index reject
+blake3 deletion out of bounds new leaf index reject
+blake3 deletion out of bounds write index reject
+blake3 deletion public byte 0 anchor
+blake3 deletion public byte 14 anchor
+blake3 deletion public byte 46 anchor
+blake3 deletion public byte 78 anchor
+blake3 deletion trailing input reject
+blake3 deletion truncated permutation reject
+blake3 deletion wrong storage value reject
+blake3 deletion changed metadata reject
+blake3 deletion leaf path key reject
+blake3 deletion field alias reject
+blake3 deletion wrong edge depth reject
+blake3 deletion adjacent edges reject
+blake3 deletion changed classes root reject
+112 checks passed

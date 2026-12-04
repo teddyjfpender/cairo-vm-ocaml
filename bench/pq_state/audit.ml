@@ -87,6 +87,8 @@ let () =
   let layout =
     if List.mem "sha3_384_bytes" program.builtins then
       (if List.mem "blake3_bytes" program.builtins then "perseverance_blake3_envelope" else "perseverance_blake2s_envelope")
+    else if List.mem "pq_path_ops" program.builtins then
+      (if List.mem "blake3_bytes" program.builtins then "perseverance_blake3_path" else "perseverance_blake2s_path")
     else if List.mem "pq_byte_ops" program.builtins then
       (if List.mem "blake3_bytes" program.builtins then "perseverance_blake3_byte_ops" else "perseverance_blake2s_byte_ops")
     else if List.mem "blake3_bytes" program.builtins then "perseverance_blake3_bytes"
