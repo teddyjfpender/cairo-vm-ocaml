@@ -111,6 +111,7 @@ let verify pk msg sigbytes =
     for i = 0 to 2 do digits.(32+i) <- (!sum lsr (8-4*i)) land 15 done;
     let ends = Array.mapi (fun i digit ->
       let value = ref (take ()) in
+      if mode = "records" then Printf.printf "chain %d %d %d\n" layer i digit;
       match checked with
       | Some chain -> chain (addr layer !tree 0 !leaf i 0) !value digit
       | None -> if mode = "fused" || mode = "native" then begin
@@ -119,7 +120,16 @@ let verify pk msg sigbytes =
         then failwith "native SHA2 chain unavailable";
         Bytes.unsafe_to_string out
       end else begin
-      for j = digit to 14 do value := thash (addr layer !tree 0 !leaf i j ^ !value) done;
+      for j = digit to 14 do
+        let body = addr layer !tree 0 !leaf i j ^ !value in
+        if mode = "records" then begin
+          let block = words (body ^ "\x80" ^ String.make 23 '\000' ^ "\x03\x30") 0 in
+          let digest = Sha.compress seed_state block in
+          Array.iter (Printf.printf "%08x") (Array.concat [block; seed_state; digest]);
+          print_newline ()
+        end;
+        value := thash body
+      done;
       !value end) digits in
     let pk = thash (addr layer !tree 1 !leaf 0 0 ^ String.concat "" (Array.to_list ends)) in
     node := climb layer 2 0 !leaf pk 9;
@@ -135,6 +145,7 @@ let () =
   let pk = String.sub der (String.length der - 32) 32 in
   let msg = read "run.msg.bin" and signature = read "run.sig.bin" in
   if not (verify pk msg signature) then failwith "fixture signature rejected";
+  if Array.length Sys.argv > 2 && Sys.argv.(2) = "records" then exit 0;
   let bad = Bytes.of_string signature in
   Bytes.set_uint8 bad 40 (Bytes.get_uint8 bad 40 lxor 1);
   if verify pk msg (Bytes.to_string bad) then failwith "tampered signature accepted";
