@@ -230,3 +230,10 @@ Peak process RSS for generation, proving and verification together was
 On each suite standalone verification rejected individual bit changes to
 proof, sidecar, public key, signing digest and signature. These experimental
 parameters and constraints have no independent security qualification.
+
+Generating the wide witness in batches of at most 64 compressions and
+copying contiguous ranges into the narrow witness produced byte-identical
+proofs on both fixtures. Peak RSS in a fresh process fell to 1,375,191,040
+bytes for BLAKE3 and 1,368,817,664 for BLAKE2s. Narrow witness construction
+took 15.1 and 15.4 ms respectively. Proof construction still took 1.52 and
+1.51 seconds, so witness generation was under 1% of the measured total.

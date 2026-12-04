@@ -392,11 +392,41 @@ where
     }
 }
 
-pub fn project<T: Field>(wide: &[T]) -> RowMajorMatrix<T> {
-    let map: Vec<_> = projection().into_iter().flatten().collect();
-    let mut values = Vec::with_capacity(wide.len() / NUM_SHA256_COLS * 4 * WIDTH);
-    for row in wide.chunks_exact(NUM_SHA256_COLS) {
-        values.extend(map.iter().map(|index| index.map_or(T::ZERO, |i| row[i])));
+pub fn generate<T: p3_field::PrimeField64>(records: &[[u32; 32]]) -> RowMajorMatrix<T> {
+    let height = records.len().next_power_of_two().max(2);
+    let group = 4 * WIDTH;
+    let mut values = T::zero_vec(height * group);
+    // Consecutive projected cells often come from one contiguous wide range.
+    // Zero padding is already initialized in the destination.
+    let mut copies: Vec<(usize, usize, usize)> = Vec::new();
+    for (dst, src) in projection().into_iter().flatten().enumerate() {
+        if let Some(src) = src {
+            if let Some((d, s, len)) = copies.last_mut() {
+                if *d + *len == dst && *s + *len == src {
+                    *len += 1;
+                    continue;
+                }
+            }
+            copies.push((dst, src, 1));
+        }
+    }
+    let mut written = 0;
+    for batch in records.chunks(64) {
+        let mut inputs: Vec<[u32; 24]> =
+            batch.iter().map(|r| r[..24].try_into().unwrap()).collect();
+        inputs.resize(batch.len().next_power_of_two(), inputs[0]);
+        let wide = p3_sha256_air::generate_trace_rows::<T>(inputs, 0);
+        for row in wide.values.chunks_exact(NUM_SHA256_COLS).take(batch.len()) {
+            let output = &mut values[written..written + group];
+            for &(dst, src, len) in &copies {
+                output[dst..dst + len].copy_from_slice(&row[src..src + len]);
+            }
+            written += group;
+        }
+    }
+    let (actual, padding) = values.split_at_mut(written);
+    for row in padding.chunks_exact_mut(group) {
+        row.copy_from_slice(&actual[..group]);
     }
     RowMajorMatrix::new(values, WIDTH)
 }

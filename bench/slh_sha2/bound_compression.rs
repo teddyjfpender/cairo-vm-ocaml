@@ -337,12 +337,11 @@ fn main() {
         let bits = height.ilog2() as usize + 2;
         let (data, vk) = setup_preprocessed(&config,&air,bits).unwrap().unwrap();
         if mode == "prove-rounds" {
-            let mut records = read_records(io::stdin().lock());
+            let records = read_records(io::stdin().lock());
             assert_eq!(records.len(), count);
-            records.resize(height,records[0]);
-            let wide = generate_trace_rows::<F>(records.iter().map(|r| r[..24].try_into().unwrap()).collect(),0);
-            let trace = round_rows::project(&wide.values);
-            drop(wide);
+            let generation = Instant::now();
+            let trace = round_rows::generate::<F>(&records);
+            println!("rounds_generation={:?}",generation.elapsed());
             let begin = Instant::now();
             let proof = prove_with_preprocessed(&config,&air,trace,&[],Some(&data)).unwrap();
             println!("rounds_prove={:?}",begin.elapsed());
