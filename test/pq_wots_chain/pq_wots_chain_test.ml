@@ -27,6 +27,11 @@ let () =
       Bytes.set_int32_be a 18 (Int32.of_int j);
       expected := String.sub (Sha256.digest (seed ^ String.make 48 '\000' ^ Bytes.to_string a ^ !expected)) 0 16
     done;
+    let portable = Bytes.create 16 in
+    let state = Sha256.compress Sha256.iv (Array.init 16 (fun i ->
+      if i < 4 then Option.get (Int32.unsigned_to_int (String.get_int32_be seed (4*i))) else 0)) in
+    Pq_wots_chain.portable_chain state addr node digit portable;
+    assert (Bytes.to_string portable = !expected);
     let before = vm.pq_byte_work in
     for i = 15 downto 0 do assert (get digit i = Felt.of_int (String.get_uint8 !expected i)) done;
     assert (vm.pq_byte_work - before = (16-digit)*64)

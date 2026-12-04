@@ -3,6 +3,25 @@
 external fused : int array -> string -> string -> int -> bytes -> bool
   = "cvm_slh_sha2_chain" [@@noalloc]
 
+(* The public seed occupies the entire first SHA-256 block. Reuse its
+   midstate across rounds and only compress the padded address/node block. *)
+let portable_chain state address node digit out =
+  let block = Bytes.make 64 '\000' in
+  Bytes.blit_string address 0 block 0 22;
+  Bytes.blit_string node 0 block 22 16;
+  Bytes.set_uint8 block 38 0x80;
+  Bytes.set_uint16_be block 62 ((64 + 22 + 16) * 8);
+  for round = digit to 14 do
+    Bytes.set_int32_be block 18 (Int32.of_int round);
+    let words = Array.init 16 (fun i ->
+      Option.get (Int32.unsigned_to_int (Bytes.get_int32_be block (4 * i)))) in
+    let digest = Sha256.compress state words in
+    for i = 0 to 3 do
+      Bytes.set_int32_be block (22 + 4 * i) (Int32.of_int digest.(i))
+    done
+  done;
+  Bytes.blit block 22 out 0 16
+
 let input vm pointer length =
   let seg, off, size = Pq_byte_span.span vm pointer (Felt.of_int length) in
   let bytes = Bytes.create size in
@@ -26,15 +45,7 @@ let run vm (b : Builtin.builtin) inst =
     let state = Sha256.compress Sha256.iv (Array.init 16 (fun i ->
       Option.get (Int32.unsigned_to_int (String.get_int32_be prefix (4*i))))) in
     let out = Bytes.create 16 in
-    if not (fused state address node digit out) then begin
-      let addr = Bytes.of_string address in
-      Bytes.blit_string node 0 out 0 16;
-      for round = digit to 14 do
-        Bytes.set_int32_be addr 18 (Int32.of_int round);
-        let digest = Sha256.digest (prefix ^ Bytes.to_string addr ^ Bytes.to_string out) in
-        Bytes.blit_string digest 0 out 0 16
-      done
-    end;
+    if not (fused state address node digit out) then portable_chain state address node digit out;
     vm.pq_byte_work <- vm.pq_byte_work + work;
     Some (Array.init 16 (fun i -> Felt.of_int (Bytes.get_uint8 out i)))
   end
