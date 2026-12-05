@@ -357,3 +357,28 @@ proof. Zstandard levels 1, 3 and 9 each round-tripped both proofs exactly.
 The smallest sizes observed were 1,509,240 and 1,518,969 bytes respectively,
 saving less than 1% on either proof. These results prioritize reducing
 the opened trace width at fixed verification parameters.
+
+### Reusing first-phase schedule columns for the preceding digest
+
+The first sixteen rounds read the message block directly, leaving the
+previous-schedule columns free in that phase. The four-row layout now puts
+the preceding compression's 256 digest bits there. Final feed-forward,
+digest bitness, public-output and next-compression link constraints read
+those cells on the following row. Generation shifts the slice after padding,
+including the cyclic boundary. The round-layout proof format changes with
+the trace commitment. The prior verifier at `98c9f45` reads its saved proofs.
+
+On both applied V2 transfers the trace shrank from 2,864 to 2,608 columns
+at the same height, 100 queries and fourfold extension. The first opening
+batch's queried values fell from 1,145,901 to 1,043,501 bytes.
+
+| Suite | Previous proof | New proof | Previous prove | New prove |
+|---|---:|---:|---:|---:|
+| BLAKE3 | 1,517,759 bytes | 1,410,714 bytes | 298.10 ms | 281.43 ms |
+| BLAKE2s | 1,531,209 bytes | 1,412,055 bytes | 299.41 ms | 277.39 ms |
+
+Construction times are medians of three interleaved eight-worker runs per
+layout. Each run reproduced its layout's saved bytes. Both new proofs
+verified independently and rejected a changed signature. Five constraint
+tests passed, including a digest-bit mutation at every compression boundary
+in a three-compression fixture with one padding compression.

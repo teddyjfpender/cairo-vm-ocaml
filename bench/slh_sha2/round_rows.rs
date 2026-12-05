@@ -22,7 +22,10 @@ fn projection() -> Vec<Vec<Option<usize>>> {
         }
         // Sixteen old schedule words feed the next sixteen recurrences.
         if start == 0 {
-            row.extend([None; 16 * 32]);
+            // Populate the otherwise unused previous-schedule cells with the
+                // digest. Generation shifts this slice to the next compression.
+                row.extend(wide.h_out.iter().flatten().copied().map(Some));
+                row.extend([None; 8 * 32]);
         } else {
             row.extend(
                 wide.w[start - 16..start]
@@ -58,11 +61,6 @@ fn projection() -> Vec<Vec<Option<usize>>> {
                 row.extend(field.iter().copied().map(Some));
             }
         }
-        if end == 64 {
-            row.extend(wide.h_out.iter().flatten().copied().map(Some));
-        } else {
-            row.extend([None; 256]);
-        }
         groups.push(row);
     }
     groups
@@ -74,7 +72,8 @@ struct CarryAir;
 const INPUT: usize = 16;
 const CHAIN: usize = 20 * 32;
 const SCHEDULE: usize = 16 * 32;
-const WIDTH: usize = INPUT + 2 * CHAIN + 2 * SCHEDULE + 3 * 32 + 16 * 12 + 256;
+const WIDTH: usize = INPUT + 2 * CHAIN + 2 * SCHEDULE + 3 * 32 + 16 * 12;
+const OUTPUT: usize = INPUT + 2 * CHAIN;
 
 impl<F: Field> BaseAir<F> for CarryAir {
     fn width(&self) -> usize {
@@ -107,13 +106,13 @@ where
         for word in 0..8 {
             let base = INPUT + (word / 4) * CHAIN + (3 - word % 4) * 32;
             let tail = base + 16 * 32;
-            let output = WIDTH - 256 + word * 32;
+            let output = OUTPUT + word * 32;
             for bit in 0..32 {
                 builder.when(first.clone()).assert_bool(current[base + bit]);
                 builder.when(last.clone()).assert_bool(current[tail + bit]);
                 builder
                     .when(last.clone())
-                    .assert_bool(current[output + bit]);
+                    .assert_bool(next[output + bit]);
             }
             for limb in 0..2 {
                 builder
@@ -121,8 +120,9 @@ where
                     .assert_eq(current[2 * word + limb], pack(base + 16 * limb));
             }
             // Low and full differences must encode a single modular-add carry.
-            let low = pack(output) - current[2 * word] - pack(tail);
-            let high = pack(output + 16) - current[2 * word + 1] - pack(tail + 16);
+            let digest = |offset: usize| pack_bits_le::<AB::Expr, _, _>(next[offset..offset + 16].iter().copied());
+            let low = digest(output) - current[2 * word] - pack(tail);
+            let high = digest(output + 16) - current[2 * word + 1] - pack(tail + 16);
             let full = low.clone() + high.mul_2exp_u64(16);
             let mut finalize = builder.when(last.clone());
             finalize.assert_zero(low.clone() * (low + AB::Expr::from_u32(1 << 16)));
@@ -352,7 +352,7 @@ where
         let first: AB::Expr = builder.periodic_values()[1].into();
         let last = AB::Expr::ONE - builder.periodic_values()[0].into();
         let block = INPUT + 2 * CHAIN + SCHEDULE;
-        let out = WIDTH - 256;
+        let out = OUTPUT;
         let pack = |cells: &[AB::Var], offset: usize| {
             pack_bits_le::<AB::Expr, _, _>(cells[offset..offset + 16].iter().copied())
         };
@@ -370,7 +370,7 @@ where
             builder
                 .when(first.clone() * (AB::Expr::ONE - fixed[68].into()))
                 .assert_eq(row[half], fixed[32 + half]);
-            let digest = pack(row, out + 16 * half);
+            let digest = pack(next, out + 16 * half);
             builder
                 .when(
                     last.clone()
@@ -384,7 +384,7 @@ where
         for half in 0..8 {
             for (offset, flag) in [(11, 65), (19, 67)] {
                 builder.when(last.clone() * fixed[flag]).assert_eq(
-                    pack(row, out + 16 * (half ^ 1)),
+                    pack(next, out + 16 * (half ^ 1)),
                     pack(next, block + 16 * ((offset + half) ^ 1)),
                 );
             }
@@ -427,6 +427,13 @@ pub fn generate<T: p3_field::PrimeField64>(records: &[[u32; 32]]) -> RowMajorMat
     let (actual, padding) = values.split_at_mut(written);
     for row in padding.chunks_exact_mut(group) {
         row.copy_from_slice(&actual[..group]);
+    }
+    // Each final phase reads its digest from the following first phase.
+    // The trace is cyclic, including the final padding compression.
+    let last = values.len() - group + OUTPUT;
+    let mut carry: [T; 256] = values[last..last + 256].try_into().unwrap();
+    for compression in values.chunks_exact_mut(group) {
+        carry.swap_with_slice(&mut compression[OUTPUT..OUTPUT + 256]);
     }
     RowMajorMatrix::new(values, WIDTH)
 }
@@ -531,13 +538,33 @@ mod tests {
         trace.values[initial..initial + 32].fill(BabyBear::ONE);
         trace.values[3 * WIDTH + initial + 16 * 32] = BabyBear::ONE;
         check_constraints(&CarryAir, &trace, &[]);
-        for cell in [initial, initial + 16, 4 * WIDTH - 256, 4 * WIDTH - 256 + 16] {
+        for cell in [initial, initial + 16, OUTPUT, OUTPUT + 16] {
             let before = trace.values[cell];
             trace.values[cell] = BabyBear::ONE - before;
             assert!(
                 std::panic::catch_unwind(|| check_constraints(&CarryAir, &trace, &[])).is_err()
             );
             trace.values[cell] = before;
+        }
+    }
+
+    #[test]
+    fn binds_digest_across_compressions_padding_and_wraparound() {
+        let records: Vec<[u32; 32]> = (1..=3u32)
+            .map(|seed| std::array::from_fn(|i| (seed + i as u32).wrapping_mul(0x9e3779b9)))
+            .collect();
+        let mut trace = generate::<BabyBear>(&records);
+        check_constraints(&CarryAir, &trace, &[]);
+        // Three real compressions pad to four. Group zero holds the last
+        // padding digest, and group three holds the last real digest.
+        for group in 0..4 {
+            let index = group * 4 * WIDTH + OUTPUT;
+            let before = trace.values[index];
+            trace.values[index] = BabyBear::ONE - before;
+            assert!(
+                std::panic::catch_unwind(|| check_constraints(&CarryAir, &trace, &[])).is_err()
+            );
+            trace.values[index] = before;
         }
     }
 
