@@ -374,6 +374,14 @@ fn main() {
                 read_time.as_micros(), decode_time.as_micros(), verify_time.as_micros());
         }
         println!("rounds_bytes={} total={:?}",encoded.len(),started.elapsed());
+        if std::env::var_os("SLH_PROOF_SIZE_PROFILE").is_some() {
+            for (batch, opening) in proof.opening_proof.input_openings.iter().enumerate() {
+                println!("batch={batch} queries={} row_bytes={} authentication_bytes={}",
+                    opening.opened_values.len(),
+                    postcard::to_allocvec(&opening.opened_values).unwrap().len(),
+                    postcard::to_allocvec(&opening.opening_proof).unwrap().len());
+            }
+        }
         return;
     }
     let begin = Instant::now();

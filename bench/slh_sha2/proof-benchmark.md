@@ -340,3 +340,20 @@ The eight-worker post-setup verification medians were 10.40 and 10.66 ms.
 Median BLAKE3 proof construction fell from 1.521 s to 297.6 ms.
 Median BLAKE2S proof construction fell from 1.527 s to 297.0 ms.
 All twelve regenerated proofs matched their saved per-suite proof bytes.
+
+### CPU tuning and proof size controls
+
+With eight workers on an Apple M4 Max, six interleaved standalone verification
+runs per release build gave BLAKE3 medians of 20.58 ms (default) and 20.91 ms
+(`-C target-cpu=native`). BLAKE2s medians were 20.74 and 20.65 ms.
+Both compiler configurations already enabled NEON and SHA3. All invocations
+verified the same saved fourfold-extension proofs.
+
+Set `SLH_PROOF_SIZE_PROFILE=1` on `verify-rounds-4x` to report each input
+opening batch's serialized values and authentication bytes. The first batch
+alone contained 1,145,901 bytes of queried row values on each applied transfer
+(100 queries). That is 75.5% of the BLAKE3 proof and 74.8% of the BLAKE2s
+proof. Zstandard levels 1, 3 and 9 each round-tripped both proofs exactly.
+The smallest sizes observed were 1,509,240 and 1,518,969 bytes respectively,
+saving less than 1% on either proof. These results prioritize reducing
+the opened trace width at fixed verification parameters.
