@@ -101,3 +101,42 @@ void arm_chain_layer(const uint32_t seed[8], uint32_t blocks[35][16],
             __builtin_memcpy(blocks[order[first+i]], lanes[i], sizeof lanes[i]);
     }
 }
+
+/* Caller supplies the first 14 address bytes (layer, tree, type, keypair)
+ * and one signature layer. Return endpoints in the original chain order. */
+int arm_wots_endpoints(const uint32_t seed[8], const unsigned char prefix[14],
+                       const unsigned char signature[560], const unsigned char digits[35],
+                       unsigned char endpoints[560], int batch) {
+    uint32_t blocks[35][16];
+    for (unsigned i = 0; i < 35; ++i) {
+        if (digits[i] > 15) return 0;
+        unsigned char block[64] = {0};
+        __builtin_memcpy(block, prefix, 14);
+        block[17] = i;
+        __builtin_memcpy(block + 22, signature + 16*i, 16);
+        block[38] = 0x80;
+        block[62] = 3;
+        block[63] = 48;
+        for (unsigned j = 0; j < 16; ++j) {
+            const unsigned char *p = block + 4*j;
+            blocks[i][j] = (uint32_t)p[0]<<24 | (uint32_t)p[1]<<16 | (uint32_t)p[2]<<8 | p[3];
+        }
+    }
+    arm_chain_layer(seed, blocks, digits, batch);
+    for (unsigned i = 0; i < 35; ++i)
+        for (unsigned j = 0; j < 16; ++j) {
+            unsigned offset = 22+j;
+            endpoints[16*i+j] = blocks[i][offset/4] >> (24-8*(offset%4));
+        }
+    return 1;
+}
+
+void arm_wots_seed(const unsigned char seed[16], uint32_t state[8]) {
+    const uint32_t iv[8] = {0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,
+                            0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19};
+    uint32_t block[16] = {0};
+    for (unsigned i = 0; i < 16; ++i)
+        block[i/4] |= (uint32_t)seed[i] << (24-8*(i%4));
+    __builtin_memcpy(state, iv, sizeof iv);
+    compress_words(state, block);
+}
