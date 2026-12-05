@@ -625,3 +625,33 @@ Median total time including generation, construction and checking fell from
 286.75 to 230.17 ms on BLAKE3 and from 282.52 to 224.26 ms on BLAKE2s.
 A separate single-run comparison also reproduced the Bowers proof bytes
 for both transfers with the wide SHA layout and its twofold extension.
+
+### Construction profile and worker scaling
+
+For opt-in phase timings add `slh-profile = []` to the example package's
+features and `tracing-subscriber = { workspace = true, features = ["fmt", "env-filter"] }`
+to its dev-dependencies. Build the example with `parallel,blake3-mmcs,slh-profile`
+and set `SLH_PROVER_SPANS=1`. Closing spans are printed on standard error.
+
+At eight workers the BLAKE3 and BLAKE2s trace commitments took 90.8 and
+92.8 ms respectively, including 26.4 and 26.3 ms building the Merkle tree.
+Both extended trace matrices had 65,536 rows and 2,608 field columns.
+Quotient evaluation took 59.4 and 64.1 ms, quotient commitment 1.66 and
+1.76 ms, and openings 27.2 and 26.6 ms. These are single instrumented
+observations; nested Merkle time is included in trace commitment.
+
+With logging off, five runs per worker count rotated execution order on each
+signed transfer. Median proof construction time in milliseconds was:
+
+| Workers | BLAKE3 | BLAKE2s |
+|---:|---:|---:|
+| 4 | 328.86 | 327.07 |
+| 8 | 194.97 | 191.82 |
+| 10 | 169.60 | 168.87 |
+| 12 | 168.16 | 167.04 |
+| 14 | 164.89 | 162.49 |
+
+Every proof verified and matched the saved eight-worker proof bytes for
+its suite. On this otherwise locally benchmarked M4 Max, fourteen workers
+improved construction by about 15% relative to eight. Co-located validator
+latency and contention were outside the measurement.

@@ -291,6 +291,13 @@ fn read_records(input: impl BufRead) -> Vec<[u32; 32]> {
 }
 
 fn main() {
+    #[cfg(feature = "slh-profile")]
+    if std::env::var_os("SLH_PROVER_SPANS").is_some() {
+        tracing_subscriber::fmt()
+            .with_env_filter("p3_uni_stark=debug,p3_fri=info,p3_merkle_tree=debug")
+            .with_span_events(tracing_subscriber::fmt::format::FmtSpan::CLOSE)
+            .with_ansi(false).with_writer(std::io::stderr).init();
+    }
     let started = Instant::now();
     let mut args = std::env::args().skip(1);
     let mode = args.next().expect("expected prove or verify");
