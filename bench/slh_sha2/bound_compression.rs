@@ -344,7 +344,9 @@ fn main() {
     if mode.contains("-rounds") {
         let air = round_rows::BoundRounds(air);
         let bits = height.ilog2() as usize + 2;
+        let setup_start = Instant::now();
         let (data, vk) = setup_preprocessed(&config,&air,bits).unwrap().unwrap();
+        let setup_time = setup_start.elapsed();
         if mode.starts_with("prove-rounds") {
             let records = read_records(io::stdin().lock());
             assert_eq!(records.len(), count);
@@ -356,10 +358,21 @@ fn main() {
             println!("rounds_prove={:?}",begin.elapsed());
             std::fs::write(&proof_file,postcard::to_allocvec(&proof).unwrap()).unwrap();
         }
+        let read_start = Instant::now();
         let encoded = std::fs::read(proof_file).unwrap();
+        let read_time = read_start.elapsed();
+        let decode_start = Instant::now();
         let (proof,tail) = postcard::take_from_bytes(&encoded).unwrap();
         assert!(tail.is_empty());
+        let decode_time = decode_start.elapsed();
+        let verify_start = Instant::now();
         verify_with_preprocessed(&config,&air,&proof,&[],Some(&vk)).unwrap();
+        let verify_time = verify_start.elapsed();
+        if std::env::var_os("SLH_VERIFY_TIMINGS").is_some() {
+            println!("binding_config_us={} setup_us={} read_us={} decode_us={} verify_us={}",
+                setup_start.duration_since(started).as_micros(), setup_time.as_micros(),
+                read_time.as_micros(), decode_time.as_micros(), verify_time.as_micros());
+        }
         println!("rounds_bytes={} total={:?}",encoded.len(),started.elapsed());
         return;
     }

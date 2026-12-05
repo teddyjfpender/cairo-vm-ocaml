@@ -4,7 +4,7 @@ Build the test-only example in Plonky3 at revision
 `0d803737b681774186cd283b1fd2d8e493655c82`. Copy `bound_compression.rs`,
 `account_binding.rs` and `round_rows.rs` to `sha256-air/examples/` and add
 `postcard = { workspace = true, features = ["alloc"] }` to that package's
-dev-dependencies. Build with `cargo build --release -p p3-sha256-air --example bound_compression`.
+dev-dependencies. Build with `cargo build --release -p p3-sha256-air --features parallel --example bound_compression` for worker-count comparisons.
 The example uses upstream FRI benchmark parameters.
 
 With the Cairo Python dependencies installed, set VECTORS to the directory
@@ -316,3 +316,27 @@ and BLAKE2s from 325.82 to 89.09 µs. Three separate process measurements
 per implementation showed no overall verifier speedup: BLAKE3 medians
 were 42.25 and 43.29 ms, BLAKE2s 42.33 and 42.88 ms. These timings use
 the same default release build flags for each side of the comparison.
+
+### Worker scaling on applied V2 account signatures
+
+The package's default features omit parallel execution. Build with
+`--features parallel` before setting `RAYON_NUM_THREADS`. Set
+`SLH_VERIFY_TIMINGS=1` to report input binding and configuration,
+preprocessed-table commitment, proof read, postcard decode and verification
+after setup. The verifier recomputes the table commitment for each signed
+statement. Both the statement and proof were identical across worker counts.
+
+| Verifier workers | BLAKE3 total | BLAKE2s total |
+|---:|---:|---:|
+| 1 | 44.12 ms | 44.50 ms |
+| 2 | 30.22 ms | 29.99 ms |
+| 4 | 22.96 ms | 22.98 ms |
+| 8 | 20.19 ms | 20.31 ms |
+
+Each timing is the median of three independent processes with the same
+release executable and fourfold extension. From one to eight workers,
+setup fell from 31.91 to 8.62 ms on BLAKE3 and 32.16 to 8.57 ms on BLAKE2s.
+The eight-worker post-setup verification medians were 10.40 and 10.66 ms.
+Median BLAKE3 proof construction fell from 1.521 s to 297.6 ms.
+Median BLAKE2S proof construction fell from 1.527 s to 297.0 ms.
+All twelve regenerated proofs matched their saved per-suite proof bytes.
