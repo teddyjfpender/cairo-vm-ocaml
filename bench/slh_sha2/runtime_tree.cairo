@@ -50,7 +50,7 @@ func address_bytes{range_check_ptr}(p: felt*, layer, tree: felt*, kind, leaf_hi,
 }
 
 func path{range_check_ptr, pq_slh_thash_ptr: felt*}(
-    seed: felt*, layer, tree: felt*, kind, leaf, height, index, node: felt*, siblings: felt*, remaining
+    seed: felt*, layer, tree: felt*, kind, leaf_hi, leaf_lo, height, index, node: felt*, siblings: felt*, remaining
 ) -> (root: felt*) {
     alloc_locals;
     if (remaining == 0) {
@@ -58,21 +58,24 @@ func path{range_check_ptr, pq_slh_thash_ptr: felt*}(
     }
     let (local addr) = alloc();
     let (local idx, side) = unsigned_div_rem(index, 2);
-    address(addr, layer, tree, kind, leaf, height, idx);
+    let (idx_hi, idx_lo) = unsigned_div_rem(idx, 256);
+    address_bytes(addr, layer, tree, kind, leaf_hi, leaf_lo, height, idx_hi, idx_lo);
     if (side == 0) {
         let (next) = parent(seed, addr, node, siblings);
-        return path(seed, layer, tree, kind, leaf, height + 1, idx, next, siblings + 16, remaining - 1);
+        return path(seed, layer, tree, kind, leaf_hi, leaf_lo, height + 1, idx, next, siblings + 16, remaining - 1);
     }
     let (next) = parent(seed, addr, siblings, node);
-    return path(seed, layer, tree, kind, leaf, height + 1, idx, next, siblings + 16, remaining - 1);
+    return path(seed, layer, tree, kind, leaf_hi, leaf_lo, height + 1, idx, next, siblings + 16, remaining - 1);
 }
 
 func fors_one{range_check_ptr, pq_slh_thash_ptr: felt*}(seed: felt*, tree: felt*, leaf, index, sig: felt*, out: felt*) {
     alloc_locals;
     let (local addr) = alloc();
-    address(addr, 0, tree, 3, leaf, 0, index);
+    let (local leaf_hi, local leaf_lo) = unsigned_div_rem(leaf, 256);
+    let (idx_hi, idx_lo) = unsigned_div_rem(index, 256);
+    address_bytes(addr, 0, tree, 3, leaf_hi, leaf_lo, 0, idx_hi, idx_lo);
     let (node) = tweak(seed, addr, sig, 1);
-    let (root) = path(seed, 0, tree, 3, leaf, 1, index, node, sig + 16, 12);
+    let (root) = path(seed, 0, tree, 3, leaf_hi, leaf_lo, 1, index, node, sig + 16, 12);
     copy_node(out, root);
     return ();
 }
@@ -112,7 +115,7 @@ func hypertree{range_check_ptr, pq_wots_chain_ptr: felt*, pq_slh_thash_ptr: felt
     chain_addresses(addresses, layer, tree_bytes, leaf_hi, leaf_lo, 0);
     address_bytes(addr, layer, tree_bytes, 1, leaf_hi, leaf_lo, 0, 0, 0);
     let (node) = wots_pk(seed, addresses, sig, message, addr);
-    let (local root) = path(seed, layer, tree_bytes, 2, 0, 1, leaf, node, sig + 560, 9);
+    let (local root) = path(seed, layer, tree_bytes, 2, 0, 0, 1, leaf, node, sig + 560, 9);
     let (next_tree, next_leaf) = unsigned_div_rem(tree, 512);
     return hypertree(seed, layer + 1, next_tree, next_leaf, sig + 704, root);
 }

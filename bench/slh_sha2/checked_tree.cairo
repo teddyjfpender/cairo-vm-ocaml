@@ -1,5 +1,6 @@
 // Byte-oriented inputs match the execution-only SLH descriptors.
 from starkware.cairo.common.alloc import alloc
+from starkware.cairo.common.math import unsigned_div_rem
 from wots_relation import nibbles
 
 func copy_node(dst: felt*, src: felt*) {
@@ -62,14 +63,24 @@ func parent{pq_slh_thash_ptr: felt*}(seed: felt*, address: felt*, left: felt*, r
     return tweak(seed, address, pair, 2);
 }
 
+// The checked thash output supplies 16 bytes in network order.
+func message_digits{range_check_ptr}(message: felt*, digits: felt*, count, checksum) -> (sum: felt) {
+    if (count == 0) {
+        return (checksum,);
+    }
+    let (hi, lo) = unsigned_div_rem(message[0], 16);
+    assert digits[0] = hi;
+    assert digits[1] = lo;
+    return message_digits(message + 1, digits + 2, count - 1, checksum + 30 - hi - lo);
+}
+
 func wots_pk{range_check_ptr, pq_wots_chain_ptr: felt*, pq_slh_thash_ptr: felt*}(
     seed: felt*, addresses: felt*, nodes: felt*, message: felt*, pk_address: felt*
 ) -> (out: felt*) {
     alloc_locals;
     let (local ends) = alloc();
     let (local digits) = alloc();
-    let (value) = pack_node(message, 16, 0);
-    let (sum) = nibbles(value, digits + 32, 32, 0);
+    let (sum) = message_digits(message, digits, 16, 0);
     nibbles(sum, digits + 35, 3, 0);
     chains(seed, addresses, nodes, digits, 35, ends);
     let (result) = tweak(seed, pk_address, ends, 35);

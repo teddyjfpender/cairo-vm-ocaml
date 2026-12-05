@@ -571,3 +571,20 @@ commitments determine the sampled rows. Sizes apply to these instances.
 This external Plonky3 experiment uses its pinned workspace's BLAKE3
 implementation. It measures a standalone SLH proof, outside the node gas
 meter and the block prover.
+
+The runtime Merkle path now carries the two encoded leaf bytes unchanged
+through all levels. This removes the repeated division by 256 for the
+keypair address and takes the signed-transfer fixtures from 100,730 to
+93,016 steps. The WOTS verifier then splits each of the 16 message bytes
+directly into its high and low base-16 digits, accumulating their checksum
+in the same pass. Its input bytes come from the checked hash output. This
+eliminates packing a 128-bit intermediate and reduces the count to 88,592
+steps for each fixture.
+
+Across 24 alternating process pairs per suite, median VM time fell from
+1,391 to 1,311 microseconds for BLAKE3 and from 1,383.5 to 1,306.5 for
+BLAKE2s. The runner accepted six additional OpenSSL signatures on distinct
+digests under a freshly generated key. Both transfer fixtures rejected
+independent bit changes to the public seed, root, digest, signature
+randomizer, first FORS secret, first WOTS element and final XMSS sibling.
+These are execution-only measurements under the existing SLH layout.
