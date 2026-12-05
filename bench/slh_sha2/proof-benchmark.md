@@ -542,3 +542,32 @@ timer moved from 1,519 to 1,444 microseconds for BLAKE3 and from 1,542.5 to
 1,438 for BLAKE2s. Changing the final byte of each public key, signing digest,
 or signature independently caused rejection in all six cases. This timer
 covers VM execution and secure finalization, excluding input setup and H_msg.
+
+### BLAKE3 Merkle commitments for the SHA-256 signature proof
+
+To reproduce this test-only configuration, add `blake3-mmcs = []` under
+the example package's features and `p3-blake3 = { path = "../blake3" }`
+under dev-dependencies. Build the example with `parallel,blake3-mmcs`.
+Prove with `prove-rounds-4x` and check the compact statement in a separate
+process with `verify-rounds-4x`. The switch changes the hash for Merkle
+leaves and binary parents. Both configurations use the Keccak transcript,
+100 FRI queries, 32-byte Merkle digests and identical SHA-256 constraints.
+
+On the two applied packed transfers, four alternating pairs per suite at
+eight Rayon workers gave the following medians. Proving times the proof
+construction call. Verification includes process-side file reads, account
+binding, verifier setup, proof decoding and checking.
+
+| Signed transfer | Merkle hash | Prove (ms) | Verify (ms) | Proof bytes |
+|---|---|---:|---:|---:|
+| BLAKE3 | Keccak | 281.73 | 21.31 | 1,410,714 |
+| BLAKE3 | BLAKE3 | 250.60 | 18.11 | 1,373,669 |
+| BLAKE2s | Keccak | 279.97 | 21.22 | 1,412,055 |
+| BLAKE2s | BLAKE3 | 248.85 | 18.30 | 1,379,173 |
+
+Both BLAKE3-Merkle verifiers rejected a one-bit change to the signing digest.
+The two proof encodings serialize Merkle digests differently, and the
+commitments determine the sampled rows. Sizes apply to these instances.
+This external Plonky3 experiment uses its pinned workspace's BLAKE3
+implementation. It measures a standalone SLH proof, outside the node gas
+meter and the block prover.

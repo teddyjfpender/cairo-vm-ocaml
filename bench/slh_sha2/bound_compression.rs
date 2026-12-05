@@ -8,11 +8,15 @@ use p3_challenger::{HashChallenger, SerializingChallenger32};
 use p3_commit::ExtensionMmcs;
 use p3_field::{PrimeCharacteristicRing, extension::BinomialExtensionField};
 use p3_fri::{FriParameters, TwoAdicFriPcs};
-use p3_keccak::{Keccak256Hash, KeccakF};
+use p3_keccak::Keccak256Hash;
+#[cfg(not(feature = "blake3-mmcs"))]
+use p3_keccak::KeccakF;
 use p3_matrix::dense::RowMajorMatrix;
 use p3_merkle_tree::MerkleTreeMmcs;
 use p3_sha256_air::{NUM_SHA256_COLS, Sha256Air, Sha256Cols, generate_trace_rows};
-use p3_symmetric::{CompressionFunctionFromHasher, PaddingFreeSponge, SerializingHasher};
+use p3_symmetric::{CompressionFunctionFromHasher, SerializingHasher};
+#[cfg(not(feature = "blake3-mmcs"))]
+use p3_symmetric::PaddingFreeSponge;
 use p3_uni_stark::{
     StarkConfig, prove_with_preprocessed, setup_preprocessed, verify_with_preprocessed,
 };
@@ -320,13 +324,20 @@ fn main() {
     let air = BoundCompression { fixed };
 
     type Challenge = BinomialExtensionField<F, 4>;
+    #[cfg(not(feature = "blake3-mmcs"))]
     let hash = PaddingFreeSponge::<KeccakF, 25, 17, 4>::new(KeccakF {});
+    #[cfg(not(feature = "blake3-mmcs"))]
     let mmcs =
         MerkleTreeMmcs::<[F; p3_keccak::VECTOR_LEN], [u64; p3_keccak::VECTOR_LEN], _, _, 2, 4>::new(
             SerializingHasher::new(hash),
             CompressionFunctionFromHasher::new(hash),
             3,
         );
+    #[cfg(feature = "blake3-mmcs")]
+    let mmcs = MerkleTreeMmcs::<F, u8, _, _, 2, 32>::new(
+        SerializingHasher::new(p3_blake3::Blake3),
+        CompressionFunctionFromHasher::new(p3_blake3::Blake3), 3,
+    );
     let mut fri = FriParameters::new_benchmark(ExtensionMmcs::<F, Challenge, _>::new(mmcs.clone()));
     // Compare committing four evaluations per trace row with the standard two.
     if mode.ends_with("-4x") {
