@@ -24,9 +24,9 @@ struct Rows<'a> {
     outputs: &'a [[u8; 32]],
     records: Vec<Record>,
 }
-impl Rows<'_> {
-    fn take(&mut self, block: &[u8], state: &[u8]) -> Vec<u8> {
-        let output = self.outputs[self.records.len()];
+impl<'a> Rows<'a> {
+    fn take(&mut self, block: &[u8], state: &[u8]) -> &'a [u8] {
+        let output = &self.outputs[self.records.len()];
         let mut row = [0; 32];
         for (word, bytes) in row.iter_mut().zip(
             block
@@ -37,10 +37,10 @@ impl Rows<'_> {
             *word = u32::from_be_bytes(bytes.try_into().unwrap());
         }
         self.records.push(row);
-        output.to_vec()
+        output
     }
-    fn hash(&mut self, body: &[u8], prefix: usize, state: &[u8]) -> Vec<u8> {
-        let mut out = Vec::new();
+    fn hash(&mut self, body: &[u8], prefix: usize, state: &[u8]) -> &'a [u8] {
+        let mut out: &[u8] = &[];
         for (i, block) in padded(body, prefix).chunks_exact(64).enumerate() {
             out = self.take(block, if i == 0 { state } else { &[0; 32] });
         }
@@ -67,7 +67,7 @@ pub fn reconstruct(
     let r = sig.next().unwrap();
     let state = tab.take(&[seed, &[0; 48]].concat(), &iv);
     let inner = tab.hash(&[r, pk, &[0, 0], message].concat(), 0, &iv);
-    let digest = tab.hash(&[r, seed, &inner, &[0; 4]].concat(), 0, &iv);
+    let digest = tab.hash(&[r, seed, inner, &[0; 4]].concat(), 0, &iv);
     let mut tree = u64::from_be_bytes(digest[20..28].try_into().unwrap()) & ((1 << 54) - 1);
     let mut leaf = u16::from_be_bytes(digest[28..30].try_into().unwrap()) as u32 & 511;
     let mut roots = address(0, tree, 4, leaf, 0, 0);
@@ -78,7 +78,7 @@ pub fn reconstruct(
             (4096 * t) as u32 + u32::from((bits >> (if t % 2 == 0 { 4 } else { 0 })) & 4095);
         let mut body = address(0, tree, 3, leaf, 0, idx);
         body.extend(sig.next().unwrap());
-        let mut output = tab.hash(&body, 64, &state);
+        let mut output = tab.hash(&body, 64, state);
         for h in 1..=12 {
             let sibling = sig.next().unwrap();
             let mut body = address(0, tree, 3, leaf, h, idx / 2);
@@ -89,12 +89,12 @@ pub fn reconstruct(
                 body.extend([0; 16]);
                 body.extend(sibling);
             }
-            output = tab.hash(&body, 64, &state);
+            output = tab.hash(&body, 64, state);
             idx /= 2;
         }
         roots.extend(&output[..16]);
     }
-    let mut msg = tab.hash(&roots, 64, &state);
+    let mut msg = tab.hash(&roots, 64, state);
     for layer in 0..7 {
         let mut digits: Vec<_> = msg[..16].iter().flat_map(|b| [b >> 4, b & 15]).collect();
         let sum: u16 = digits.iter().map(|d| u16::from(15 - d)).sum();
@@ -102,15 +102,26 @@ pub fn reconstruct(
         let mut endpoints = address(layer, tree, 1, leaf, 0, 0);
         for (chain, digit) in digits.into_iter().enumerate() {
             let start = sig.next().unwrap();
-            let mut end = start.to_vec();
-            for step in digit..15 {
-                let mut body = address(layer, tree, 0, leaf, chain as u32, u32::from(step));
-                body.extend(if step == digit { start } else { &[0; 16] });
-                end = tab.hash(&body, 64, &state);
+            let mut end = start;
+            if digit < 15 {
+                // The linked SHA rows supply the previous output after the first step.
+                // Only the step byte changes in the 22-byte compressed address.
+                let mut block = [0u8; 64];
+                block[..22].copy_from_slice(&address(layer, tree, 0, leaf, chain as u32, 0));
+                block[22..38].copy_from_slice(start);
+                block[38] = 0x80;
+                block[56..].copy_from_slice(&816u64.to_be_bytes());
+                block[21] = digit;
+                end = tab.take(&block, state);
+                block[22..38].fill(0);
+                for step in digit + 1..15 {
+                    block[21] = step;
+                    end = tab.take(&block, state);
+                }
             }
             endpoints.extend(&end[..16]);
         }
-        tab.hash(&endpoints, 64, &state);
+        tab.hash(&endpoints, 64, state);
         for h in 1..=9 {
             let sibling = sig.next().unwrap();
             let mut body = address(layer, tree, 2, 0, h, leaf / 2);
@@ -121,7 +132,7 @@ pub fn reconstruct(
                 body.extend([0; 16]);
                 body.extend(sibling);
             }
-            msg = tab.hash(&body, 64, &state);
+            msg = tab.hash(&body, 64, state);
             leaf /= 2;
         }
         leaf = (tree & 511) as u32;

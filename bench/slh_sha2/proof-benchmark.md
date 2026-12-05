@@ -298,3 +298,21 @@ Baseline and candidate ran in alternating order on the same host against
 identical frames. Both binaries passed the altered digest, key and signature
 cases. The work limit still charges for the seed block on every instance.
 The measurement covers the in-memory equation with checked hash builtins.
+
+### Packed-context applied transfer signatures
+
+On the two height-one V2 account receipts from Perseverance commit
+`a67a61774`, the compact verifier can borrow intermediate outputs from
+its immutable sidecar and assemble one padded SHA block per WOTS chain.
+The round index is the only address byte that changes inside a chain.
+After the first round, the linked input field in the statement is zero.
+The reconstructed rows matched the independent Python statement byte for byte
+on both applied signatures, and the rebuilt verifier accepted the original
+4× proofs and rejected an altered signature on each suite.
+
+Paired release measurements used three interleaved batches of 200
+reconstructions per implementation. BLAKE3 fell from 333.64 to 89.40 µs,
+and BLAKE2s from 325.82 to 89.09 µs. Three separate process measurements
+per implementation showed no overall verifier speedup: BLAKE3 medians
+were 42.25 and 43.29 ms, BLAKE2s 42.33 and 42.88 ms. These timings use
+the same default release build flags for each side of the comparison.
