@@ -1,15 +1,25 @@
-/* Experimental eight-chain ARM SHA2 kernel. Inputs are padded WOTS blocks
+/* Experimental multi-chain ARM SHA2 kernel. Inputs are padded WOTS blocks
  * in big-endian word order, with each lane's address and initial node set. */
 #include "../../src/native/arm_sha256.h"
 
-void arm_chain_batch(const uint32_t seed[8], uint32_t blocks[8][16],
-                     const unsigned char digits[8]) {
+#ifndef WOTS_LANES
+#define WOTS_LANES 8
+#endif
+
+#if WOTS_LANES < 1 || WOTS_LANES > 8
+#error "WOTS_LANES must be between one and eight"
+#endif
+
+unsigned arm_chain_width(void) { return WOTS_LANES; }
+
+void arm_chain_batch(const uint32_t seed[8], uint32_t blocks[WOTS_LANES][16],
+                     const unsigned char digits[WOTS_LANES]) {
     unsigned first = 15;
-    for (unsigned lane = 0; lane < 8; ++lane)
+    for (unsigned lane = 0; lane < WOTS_LANES; ++lane)
         if (digits[lane] < first) first = digits[lane];
     for (unsigned step = first; step < 15; ++step) {
-        uint32x4_t hi[8], lo[8], schedule[8][4];
-        for (unsigned lane = 0; lane < 8; ++lane) {
+        uint32x4_t hi[WOTS_LANES], lo[WOTS_LANES], schedule[WOTS_LANES][4];
+        for (unsigned lane = 0; lane < WOTS_LANES; ++lane) {
             /* The four-byte step at offset 18 crosses a word boundary. */
             blocks[lane][4] &= 0xffff0000;
             blocks[lane][5] = (blocks[lane][5] & 0xffff) | (step << 16);
@@ -21,7 +31,7 @@ void arm_chain_batch(const uint32_t seed[8], uint32_t blocks[8][16],
         for (unsigned group = 0; group < 16; ++group) {
             unsigned i = group & 3;
             uint32x4_t k = vld1q_u32(round_constants + 4*group);
-            for (unsigned lane = 0; lane < 8; ++lane) {
+            for (unsigned lane = 0; lane < WOTS_LANES; ++lane) {
                 uint32x4_t *w = schedule[lane];
                 uint32x4_t wk = vaddq_u32(w[i], k), old = hi[lane];
                 hi[lane] = vsha256hq_u32(old, lo[lane], wk);
@@ -31,7 +41,7 @@ void arm_chain_batch(const uint32_t seed[8], uint32_t blocks[8][16],
                                             w[(i+2)&3], w[(i+3)&3]);
             }
         }
-        for (unsigned lane = 0; lane < 8; ++lane) {
+        for (unsigned lane = 0; lane < WOTS_LANES; ++lane) {
             if (step < digits[lane]) continue;
             uint32_t digest[4], *block = blocks[lane];
             vst1q_u32(digest, vaddq_u32(vld1q_u32(seed), hi[lane]));
@@ -75,10 +85,10 @@ void arm_chain_layer(const uint32_t seed[8], uint32_t blocks[35][16],
     }
     for (unsigned i = 0; i < 35; ++i) order[counts[digits[i]]++] = i;
 
-    for (unsigned first = 0; first < 35; first += 8) {
-        uint32_t lanes[8][16] = {0};
-        unsigned char starts[8];
-        for (unsigned i = 0; i < 8; ++i) {
+    for (unsigned first = 0; first < 35; first += WOTS_LANES) {
+        uint32_t lanes[WOTS_LANES][16] = {0};
+        unsigned char starts[WOTS_LANES];
+        for (unsigned i = 0; i < WOTS_LANES; ++i) {
             starts[i] = 15;
             if (first+i < 35) {
                 unsigned chain = order[first+i];
@@ -87,7 +97,7 @@ void arm_chain_layer(const uint32_t seed[8], uint32_t blocks[35][16],
             }
         }
         arm_chain_batch(seed, lanes, starts);
-        for (unsigned i = 0; i < 8 && first+i < 35; ++i)
+        for (unsigned i = 0; i < WOTS_LANES && first+i < 35; ++i)
             __builtin_memcpy(blocks[order[first+i]], lanes[i], sizeof lanes[i]);
     }
 }

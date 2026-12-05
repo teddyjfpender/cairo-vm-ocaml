@@ -5,7 +5,9 @@ import sys
 
 Word = ctypes.c_uint32
 Block = Word * 16
-kernel = ctypes.CDLL(sys.argv[1]).arm_chain_batch
+library = ctypes.CDLL(sys.argv[1])
+width = library.arm_chain_width()
+kernel = library.arm_chain_batch
 kernel.argtypes = [ctypes.POINTER(Word), ctypes.POINTER(Block), ctypes.POINTER(ctypes.c_ubyte)]
 kernel.restype = None
 layers = [[] for _ in range(7)]
@@ -23,10 +25,10 @@ for chains in layers:
     assert len(chains) == 35
     seed = next(records[0][16:24] for _, records in chains if records)
     ordered = sorted(chains, key=lambda item: item[0])
-    for start in range(0, 35, 8):
-        batch = ordered[start:start+8]
-        blocks = (Block * 8)()
-        digits = (ctypes.c_ubyte * 8)(*([15] * 8))
+    for start in range(0, 35, width):
+        batch = ordered[start:start+width]
+        blocks = (Block * width)()
+        digits = (ctypes.c_ubyte * width)(*([15] * width))
         expected = []
         for lane, (digit, records) in enumerate(batch):
             assert len(records) == 15 - digit
@@ -47,7 +49,7 @@ print("verified all 245 chain endpoints")
 from statistics import median
 from time import perf_counter_ns
 
-layer_kernel = ctypes.CDLL(sys.argv[1]).arm_chain_layer
+layer_kernel = library.arm_chain_layer
 layer_kernel.argtypes = [*kernel.argtypes, ctypes.c_int]
 layer_kernel.restype = None
 inputs = []
@@ -73,4 +75,4 @@ for iteration in range(22):
             times[mode].append(elapsed / 1000)
         for _, b, _, expected in work:
             assert [struct.pack(">16I", *block)[22:38] for block in b] == expected
-print(f"seven WOTS layers median us: scalar={median(times[0]):.1f}, grouped={median(times[1]):.1f}")
+print(f"{width} lanes, seven WOTS layers median us: scalar={median(times[0]):.1f}, grouped={median(times[1]):.1f}")
