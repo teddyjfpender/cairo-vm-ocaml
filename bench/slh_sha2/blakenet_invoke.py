@@ -44,14 +44,22 @@ def compression_profile(fixture, folder):
     # Seed and message setup, FORS leaves/paths/root list, then seven XMSS
     # layers, each with a ten-block endpoint list and nine path blocks.
     fixed = 1 + 4 + 14 * 13 + 4 + 7 * (10 + 9)
-    return rows, fixed, [sum(lengths[i:i+35]) for i in range(0, len(lengths), 35)]
+    return rows, fixed, [lengths[i:i+35] for i in range(0, len(lengths), 35)]
 
 
 def check_digest(folder, suite, digest, other):
     msg = folder / "run.msg.bin"
     msg.write_bytes(digest)
     wots, fixed, layers = compression_profile(args.fixture, folder)
-    print(f"{suite} SHA-256 blocks: WOTS chains={wots}, other={fixed}, total={wots+fixed}, layers={layers}")
+    print(f"{suite} SHA-256 blocks: WOTS chains={wots}, other={fixed}, total={wots+fixed}, layers={list(map(sum, layers))}")
+    # Model lockstep batches within one layer. A batch runs until its longest
+    # chain finishes. Sorting is possible once the layer input is known.
+    for width in (4, 8):
+        def rounds(layer):
+            return sum(max(layer[i:i+width]) for i in range(0, len(layer), width))
+        ordered = sum(map(rounds, layers))
+        grouped = sum(rounds(sorted(layer, reverse=True)) for layer in layers)
+        print(f"{suite} {width}-lane WOTS rounds (model): wire order={ordered}, length grouped={grouped}")
     modes = [("original",), ("native",)]
     if args.checked_program:
         modes.append(("checked-combined", args.checked_program.resolve()))
