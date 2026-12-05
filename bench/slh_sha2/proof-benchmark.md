@@ -418,3 +418,22 @@ measurement order. Both kernels used the same compiler and flags
 (`-O3 -mcpu=native`), arbitrary input states, 64-byte message blocks and
 eight-word output comparison. Timing covers independent compression
 records. It excludes signature parsing, VM dispatch, proving and RPC.
+
+Rebuilding the release verification fixture before and after the same change
+also reduced time for the complete SHA2-128s signature. The native path runs
+the host verifier. The checked path builds a VM and deduces WOTS chain and
+seeded hash outputs through its two descriptors. Both reconstruct the public
+root from the 7,856-byte signature and full transaction digest.
+
+| Applied packed transfer | Native before | Native after | Checked before | Checked after |
+|---|---:|---:|---:|---:|
+| BLAKE3 | 106.3 µs | 74.4 µs | 296.9 µs | 255.2 µs |
+| BLAKE2s | 106.3 µs | 75.3 µs | 299.5 µs | 259.4 µs |
+
+Each median covers seven interleaved processes per build and mode, each
+timing 200 verifications. Each process also checked rejection of a damaged
+signature before timing. Both modes on both suites separately rejected
+changes to the public seed, public root, message and last signature byte.
+The release install target and WOTS descriptor tests passed. The checked
+fixture drives VM deduction from the host. The result excludes Cairo
+account execution, transaction admission, receipt gas and proof generation.
