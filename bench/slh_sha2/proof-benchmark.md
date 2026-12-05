@@ -502,3 +502,34 @@ WOTS signature element, last XMSS sibling and expected root failed the
 Cairo root assertion. These measurements cover fixture-specialized
 execution. A generic account still needs runtime message hashing and
 address derivation, transaction and state binding, and a proof layout.
+
+### One runtime program for both SHA2-128s signatures
+
+`runtime_tree.cairo` derives the FORS and XMSS addresses from input bytes
+on every invocation. The OCaml runner checks input lengths and computes
+FIPS 205 H_msg from R, PK and the 32-byte transaction digest with the empty
+context. It supplies PK, H_msg and the remaining signature bytes through
+one byte segment. Cairo extracts the indices, traverses every path and
+checks the final root against PK.root. The runner also checks the public
+output after secure finalization. The program is identical for both suites.
+
+```sh
+cairo-compile bench/slh_sha2/runtime_tree.cairo --cairo_path bench/slh_sha2 \
+  --no_debug_info --output runtime_tree.json
+dune build --profile release bench/slh_sha2/runtime_verify.exe
+tail -c 32 "$VECTORS/run.pub.der" > public.bin
+_build/default/bench/slh_sha2/runtime_verify.exe runtime_tree.json \
+  public.bin "$VECTORS/run.msg.bin" "$VECTORS/run.sig.bin"
+```
+
+Encoding the eight tree bytes once per layer and exploiting the fixed-width
+address fields reduced the generic program from 390,717 to 108,207 steps on
+each applied V2 signature. Median VM execution including input assignment,
+secure finalization and output comparison took 1.447 ms for BLAKE3 and
+1.450 ms for BLAKE2s over eleven processes per fixture. The timer excludes
+program loading, H_msg, initialization and startup. Independent changes
+to the public seed, public root, transaction digest, R, first FORS secret,
+first WOTS signature element and final XMSS sibling were rejected in both
+suites with the same compiled program. This harness takes its public key
+from a file. Validator admission needs the key and class from the parent
+state, and the execution-only layout has no proof-mode acceptance.
