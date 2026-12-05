@@ -382,3 +382,20 @@ layout. Each run reproduced its layout's saved bytes. Both new proofs
 verified independently and rejected a changed signature. Five constraint
 tests passed, including a digest-bit mutation at every compression boundary
 in a three-compression fixture with one padding compression.
+
+The same column reuse also reduced joint signature proofs. The first two
+rows below use the two ordered Invokes from each applied diagnostic block.
+The last row combines one applied V2 transfer from each network as an
+external batching experiment. Each comparison uses the same statements,
+eight workers, 100 queries and fourfold extension.
+
+| Signed workload | Previous bytes | New bytes | Previous prove | New prove | Previous verify | New verify |
+|---|---:|---:|---:|---:|---:|---:|
+| BLAKE3 block, two Invokes | 1,569,894 | 1,458,808 | 579.00 ms | 542.27 ms | 30.92 ms | 29.53 ms |
+| BLAKE2s block, two Invokes | 1,575,500 | 1,465,910 | 580.59 ms | 541.43 ms | 30.72 ms | 30.21 ms |
+| Two independent V2 transfers | 1,566,559 | 1,451,773 | 579.41 ms | 542.05 ms | 29.71 ms | 29.54 ms |
+
+Times are medians of three interleaved runs per layout, with a separate
+process for verification. Dropping the second input, reversing order and
+substituting a duplicate first input each failed verification on all three
+workloads. Sizes exclude the compact sidecar required for each input.
