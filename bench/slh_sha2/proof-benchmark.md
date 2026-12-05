@@ -655,3 +655,28 @@ Every proof verified and matched the saved eight-worker proof bytes for
 its suite. On this otherwise locally benchmarked M4 Max, fourteen workers
 improved construction by about 15% relative to eight. Co-located validator
 latency and contention were outside the measurement.
+
+### Three distinct signatures under one commitment
+
+Run `RAYON_NUM_THREADS=14 python3 bench/slh_sha2/compare_batch.py EXE DIR0 DIR1 DIR2`
+to compare three independent proofs with one joint proof. Each directory
+supplies records, statement, compact sidecar, public key, signing digest
+and signature. The script rotates execution order and separately verifies
+each proof. Each suite below combines two Invokes from one applied diagnostic
+block with a third applied packed transfer from another genesis. This tests
+signature aggregation across distinct digests, without asserting they form
+a valid three-transaction block.
+
+| Suite | Padded compression slots, separate → joint | Construction (ms) | Verification (ms) | Proof bytes |
+|---|---:|---:|---:|---:|
+| BLAKE3 | 12,288 → 8,192 | 487.51 → 311.69 | 49.43 → 23.21 | 4,131,183 → 1,418,481 |
+| BLAKE2s | 10,240 → 8,192 | 415.70 → 307.69 | 48.17 → 23.32 | 4,103,107 → 1,419,057 |
+
+Separate times sum the three individual medians. Joint times are medians
+of three runs. Each compression takes four trace rows. The BLAKE2s inputs
+contained 2,169, 1,974 and 2,109 compressions, so the middle signature
+already fit in 2,048 slots on its own. The three BLAKE3 inputs each exceeded
+that boundary. Both joint proofs rejected reordered, omitted and duplicated
+inputs. The proof byte counts exclude the same three compact sidecars on
+both sides. Waiting to form a batch and submitting a block are outside the
+timers.
