@@ -15,6 +15,15 @@ func write_be{range_check_ptr}(end: felt*, count: felt, value: felt) {
 }
 
 func address{range_check_ptr}(p: felt*, layer, tree: felt*, kind, leaf, height, index) {
+    // Leaf is at most 511, height or WOTS chain number at most 34,
+    // and the largest of the 14 FORS tree indices is below 2^16.
+    let (leaf_hi, leaf_lo) = unsigned_div_rem(leaf, 256);
+    let (idx_hi, idx_lo) = unsigned_div_rem(index, 256);
+    address_bytes(p, layer, tree, kind, leaf_hi, leaf_lo, height, idx_hi, idx_lo);
+    return ();
+}
+
+func address_bytes{range_check_ptr}(p: felt*, layer, tree: felt*, kind, leaf_hi, leaf_lo, height, idx_hi, idx_lo) {
     assert p[0] = layer;
     assert p[1] = tree[0];
     assert p[2] = tree[1];
@@ -25,10 +34,6 @@ func address{range_check_ptr}(p: felt*, layer, tree: felt*, kind, leaf, height, 
     assert p[7] = tree[6];
     assert p[8] = tree[7];
     assert p[9] = kind;
-    // Leaf is at most 511, height or WOTS chain number at most 34,
-    // and the largest of the 14 FORS tree indices is below 2^16.
-    let (leaf_hi, leaf_lo) = unsigned_div_rem(leaf, 256);
-    let (idx_hi, idx_lo) = unsigned_div_rem(index, 256);
     assert p[10] = 0;
     assert p[11] = 0;
     assert p[12] = leaf_hi;
@@ -83,12 +88,12 @@ func fors{range_check_ptr, pq_slh_thash_ptr: felt*}(seed: felt*, tree: felt*, le
     return fors(seed, tree, leaf, dig + 3, sig + 416, roots + 32, i + 2);
 }
 
-func chain_addresses{range_check_ptr}(p: felt*, layer, tree: felt*, leaf, i) {
+func chain_addresses{range_check_ptr}(p: felt*, layer, tree: felt*, leaf_hi, leaf_lo, i) {
     if (i == 35) {
         return ();
     }
-    address(p, layer, tree, 0, leaf, i, 0);
-    return chain_addresses(p + 22, layer, tree, leaf, i + 1);
+    address_bytes(p, layer, tree, 0, leaf_hi, leaf_lo, i, 0, 0);
+    return chain_addresses(p + 22, layer, tree, leaf_hi, leaf_lo, i + 1);
 }
 
 func hypertree{range_check_ptr, pq_wots_chain_ptr: felt*, pq_slh_thash_ptr: felt*}(
@@ -103,8 +108,9 @@ func hypertree{range_check_ptr, pq_wots_chain_ptr: felt*, pq_slh_thash_ptr: felt
     let (local addr) = alloc();
     let (local tree_bytes) = alloc();
     write_be(tree_bytes + 8, 8, tree);
-    chain_addresses(addresses, layer, tree_bytes, leaf, 0);
-    address(addr, layer, tree_bytes, 1, leaf, 0, 0);
+    let (leaf_hi, leaf_lo) = unsigned_div_rem(leaf, 256);
+    chain_addresses(addresses, layer, tree_bytes, leaf_hi, leaf_lo, 0);
+    address_bytes(addr, layer, tree_bytes, 1, leaf_hi, leaf_lo, 0, 0, 0);
     let (node) = wots_pk(seed, addresses, sig, message, addr);
     let (local root) = path(seed, layer, tree_bytes, 2, 0, 1, leaf, node, sig + 560, 9);
     let (next_tree, next_leaf) = unsigned_div_rem(tree, 512);

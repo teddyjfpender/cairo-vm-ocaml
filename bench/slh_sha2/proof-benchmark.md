@@ -533,3 +533,12 @@ first WOTS signature element and final XMSS sibling were rejected in both
 suites with the same compiled program. This harness takes its public key
 from a file. Validator admission needs the key and class from the parent
 state, and the execution-only layout has no proof-mode acceptance.
+
+The execution-only runtime verifier now splits the WOTS leaf index once per
+hypertree layer and encodes the fixed zero index directly for all 35 chain
+addresses. On both signed Invoke fixtures the step count fell from 108,207
+to 100,730. Across 16 alternating process pairs per fixture the median VM
+timer moved from 1,519 to 1,444 microseconds for BLAKE3 and from 1,542.5 to
+1,438 for BLAKE2s. Changing the final byte of each public key, signing digest,
+or signature independently caused rejection in all six cases. This timer
+covers VM execution and secure finalization, excluding input setup and H_msg.
