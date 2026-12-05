@@ -22,12 +22,15 @@ let portable_chain state address node digit out =
   done;
   Bytes.blit block 22 out 0 16
 
-let input vm pointer length =
+let copy_input vm pointer length bytes dst =
   let seg, off, size = Pq_byte_span.span vm pointer (Felt.of_int length) in
-  let bytes = Bytes.create size in
-  if Pq_byte_span.copy_span vm.Vm.segs.(seg) off size bytes 0 <> -1 then
+  if Pq_byte_span.copy_span vm.Vm.segs.(seg) off size bytes dst <> -1 then
     Errors.fail "WOTS+ input contains missing or invalid bytes";
-  Pq_byte_span.mark vm seg off size;
+  Pq_byte_span.mark vm seg off size
+
+let input vm pointer length =
+  let bytes = Bytes.create length in
+  copy_input vm pointer length bytes 0;
   Bytes.unsafe_to_string bytes
 
 (* Validate the seed bytes in VM memory for every instance. Only the pure
@@ -60,7 +63,7 @@ let run vm (b : Builtin.builtin) inst =
     let out = Bytes.create 16 in
     if not (fused state address node digit out) then portable_chain state address node digit out;
     vm.pq_byte_work <- vm.pq_byte_work + work;
-    Some (Array.init 16 (fun i -> Felt.of_int (Bytes.get_uint8 out i)))
+    Some out
   end
 
 external seeded_hash : int array -> string -> bytes -> bool = "cvm_slh_sha2_thash" [@@noalloc]
@@ -80,12 +83,15 @@ let thash vm (b : Builtin.builtin) inst =
     if inst / 20 >= Pq_byte_span.max_instances ||
        work > Pq_byte_span.max_work - vm.pq_byte_work then Errors.fail "SLH hash work limit";
     let seed = input vm seed 16 in
-    let body = input vm address 22 ^ input vm nodes (16*n) in
+    let buffer = Bytes.create length in
+    copy_input vm nodes (16*n) buffer 22;
+    copy_input vm address 22 buffer 0;
+    let body = Bytes.unsafe_to_string buffer in
     let out = Bytes.create 16 in
     if Sha256.native_available () then begin
       let state = seed_state vm seed in
       if not (seeded_hash state body out) then Errors.fail "Invalid seeded hash state"
     end else Bytes.blit_string (Sha256.digest (seed ^ String.make 48 '\000' ^ body)) 0 out 0 16;
     vm.pq_byte_work <- vm.pq_byte_work + work;
-    Some (Array.init 16 (fun i -> Felt.of_int (Bytes.get_uint8 out i)))
+    Some out
   end

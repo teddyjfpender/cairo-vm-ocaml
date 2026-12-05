@@ -166,6 +166,8 @@ let () =
   let bad = Bytes.of_string signature in
   Bytes.set_uint8 bad 40 (Bytes.get_uint8 bad 40 lxor 1);
   if verify pk msg (Bytes.to_string bad) then failwith "tampered signature accepted";
+  let iterations = Option.fold ~none:200 ~some:int_of_string (Sys.getenv_opt "OXC_SLH_ITERATIONS") in
+  if iterations < 1 then invalid_arg "OXC_SLH_ITERATIONS must be positive";
   let start = Unix.gettimeofday () in
-  for _ = 1 to 200 do if not (verify pk msg signature) then failwith "verification" done;
-  Printf.printf "%.1f us/verification\n" ((Unix.gettimeofday () -. start) *. 5000.)
+  for _ = 1 to iterations do if not (verify pk msg signature) then failwith "verification" done;
+  Printf.printf "%.1f us/verification\n" ((Unix.gettimeofday () -. start) *. 1e6 /. float_of_int iterations)

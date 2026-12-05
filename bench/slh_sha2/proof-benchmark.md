@@ -437,3 +437,22 @@ changes to the public seed, public root, message and last signature byte.
 The release install target and WOTS descriptor tests passed. The checked
 fixture drives VM deduction from the host. The result excludes Cairo
 account execution, transaction admission, receipt gas and proof generation.
+
+A four-second, one-millisecond sampling profile of the checked BLAKE3
+verification found the OCaml write barrier, builtin deduction and cache
+insertion among the busiest functions. The checked descriptors now copy
+address and node bytes into the seeded hash input buffer and write the
+sixteen digest bytes into the builtin output cache after reserving its
+capacity once. Input validation, access marking and instance work charges
+still occur during deduction.
+
+| Applied packed transfer | Checked before | Checked after |
+|---|---:|---:|
+| BLAKE3 | 259.7 µs | 233.1 µs |
+| BLAKE2s | 269.2 µs | 246.2 µs |
+
+Both release builds include the unrolled Arm schedule. Each timing is the
+median of fifteen interleaved processes running 200 complete verifications
+with the combined descriptor layout. Each process also rejected a changed
+signature. Set `OXC_SLH_ITERATIONS` to a positive count when a longer
+sampling window is needed.

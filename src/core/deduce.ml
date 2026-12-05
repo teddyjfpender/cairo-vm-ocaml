@@ -6,7 +6,7 @@ open Vm
 
 let cache_get b off = if off < Array.length b.cache then b.cache.(off) else Felt.empty
 
-let cache_set b off v =
+let[@inline] reserve_cache b off =
   if off >= Array.length b.cache then begin
     let n = ref (max 64 (Array.length b.cache)) in
     while !n <= off do
@@ -15,7 +15,10 @@ let cache_set b off v =
     let na = Array.make !n Felt.empty in
     Array.blit b.cache 0 na 0 (Array.length b.cache);
     b.cache <- na
-  end;
+  end
+
+let cache_set b off v =
+  reserve_cache b off;
   b.cache.(off) <- v
 
 (* inputs of instance starting at [inst]; None if a cell is missing *)
@@ -74,9 +77,18 @@ let rec deduce_builtin vm (b : builtin) seg off =
     if c <> Felt.empty then c
     else begin
       let inst = off - idx in
-      if b.kind = Slh_thash || b.kind = Wots_chain || b.kind = Path_ops then begin
-        let result = if b.kind = Slh_thash then Pq_wots_chain.thash vm b inst else if b.kind = Wots_chain then Pq_wots_chain.run vm b inst else
-          Pq_path_ops.run vm b inst (fun other off -> deduce_builtin vm other other.base off) in
+      if b.kind = Slh_thash || b.kind = Wots_chain then begin
+        let result = if b.kind = Slh_thash then Pq_wots_chain.thash vm b inst
+          else Pq_wots_chain.run vm b inst in
+        match result with
+        | None -> Felt.empty
+        | Some digest ->
+            let dest = inst + nin in
+            reserve_cache b (dest + Bytes.length digest - 1);
+            Bytes.iteri (fun i byte -> b.cache.(dest+i) <- Felt.of_int (Char.code byte)) digest;
+            cache_get b off
+      end else if b.kind = Path_ops then begin
+        let result = Pq_path_ops.run vm b inst (fun other off -> deduce_builtin vm other other.base off) in
         match result with
         | None -> Felt.empty
         | Some words ->
