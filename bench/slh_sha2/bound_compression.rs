@@ -349,7 +349,7 @@ fn main() {
         Keccak256Hash {},
     );
     let config = StarkConfig::new(
-        TwoAdicFriPcs::new(p3_dft::Radix2Bowers, mmcs, fri),
+        TwoAdicFriPcs::new(p3_dft::Radix2DFTSmallBatch::default(), mmcs, fri),
         challenger,
     );
     if mode.contains("-rounds") {

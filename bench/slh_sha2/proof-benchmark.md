@@ -604,3 +604,24 @@ BLAKE3 transfer and from 16.34 to 11.53 ms on BLAKE2s. The respective total
 in-process times, including proof construction and checking, fell from
 285.21 to 281.58 ms and from 284.98 to 279.53 ms. Proof construction itself
 still took roughly 247 ms on each fixture.
+
+### Transform choice for the proof construction call
+
+On the same applied SLH transfers, the external prover now evaluates its
+polynomials using Plonky3's small-batch radix-two transform. Each candidate
+was paired with Bowers for six alternating runs per suite, holding the AIR,
+inputs, transcript, BLAKE3 Merkle commitments, fourfold extension, 100 queries
+and eight-worker configuration fixed. Each pair constructed and verified
+byte-identical proofs.
+
+| Transform | BLAKE3 construction (ms) | BLAKE2s construction (ms) |
+|---|---:|---:|
+| Bowers, control paired with small-batch | 251.59 | 250.21 |
+| Small-batch | 194.82 | 193.33 |
+| Parallel decimation in time | 214.21 | 212.40 |
+| Montgomery recursive | 305.01 | 305.36 |
+
+Median total time including generation, construction and checking fell from
+286.75 to 230.17 ms on BLAKE3 and from 282.52 to 224.26 ms on BLAKE2s.
+A separate single-run comparison also reproduced the Bowers proof bytes
+for both transfers with the wide SHA layout and its twofold extension.
