@@ -27,6 +27,10 @@ static void compress_words(uint32_t state[8], const uint32_t words[16]) {
     uint32x4_t abcd = vld1q_u32(state), efgh = vld1q_u32(state + 4);
     uint32x4_t schedule[4];
     for (int i = 0; i < 4; ++i) schedule[i] = vld1q_u32(words + 4*i);
+    /* Constant indices let Clang keep the rolling message schedule in registers. */
+#ifdef __clang__
+#pragma clang loop unroll(full)
+#endif
     for (int group = 0; group < 16; ++group) {
         int i = group & 3;
         uint32x4_t wk = vaddq_u32(schedule[i], vld1q_u32(round_constants + 4*group));

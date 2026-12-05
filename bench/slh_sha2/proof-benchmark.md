@@ -399,3 +399,22 @@ Times are medians of three interleaved runs per layout, with a separate
 process for verification. Dropping the second input, reversing order and
 substituting a duplicate first input each failed verification on all three
 workloads. Sizes exclude the compact sidecar required for each input.
+
+### Arm SHA2 message schedule on applied account signatures
+
+On an Apple M4 Max, Apple Clang 17 compiled the sixteen groups of four
+SHA-256 rounds with a loop over the four rotating message vectors. Fully
+unrolling that outer loop makes each vector index constant. A C replay
+of the Arm compression routine checked every output word against the
+saved compression records from both applied packed V2 signatures.
+
+| Applied signature | Blocks per pass | Previous ns/block | Unrolled ns/block |
+|---|---:|---:|---:|
+| BLAKE3 transfer | 2,064 | 26.46 | 16.33 |
+| BLAKE2s transfer | 2,109 | 26.58 | 16.35 |
+
+Each value is the median of seven batches of 200 passes, alternating
+measurement order. Both kernels used the same compiler and flags
+(`-O3 -mcpu=native`), arbitrary input states, 64-byte message blocks and
+eight-word output comparison. Timing covers independent compression
+records. It excludes signature parsing, VM dispatch, proving and RPC.
