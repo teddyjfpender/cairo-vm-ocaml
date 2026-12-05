@@ -4,6 +4,8 @@ from hashlib import sha256
 from pathlib import Path
 import struct
 import sys
+from statistics import median
+from time import perf_counter_ns
 
 from blake3 import blake3
 from hashlib import blake2s
@@ -80,3 +82,15 @@ for suite, hash_fn in [('blake3', blake3), ('blake2s', blake2s)]:
             assert not verify(pk, msg, bytes(changed), mode)
         assert not verify(pk, bytes(32), sig, mode)
     print(suite, 'verified full signature and rejected mutations')
+    samples = [[], []]
+    for pair in range(42):
+        for mode in (pair % 2, 1 - pair % 2):
+            start = perf_counter_ns()
+            accepted = verify(pk, msg, sig, mode)
+            elapsed = perf_counter_ns() - start
+            if not accepted:
+                raise ValueError("timed signature verification failed")
+            if pair >= 2:
+                samples[mode].append(elapsed / 1000)
+    print(f"{suite} full verifier median us: scalar={median(samples[0]):.1f}, "
+          f"grouped={median(samples[1]):.1f}")
