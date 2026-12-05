@@ -156,6 +156,49 @@ if sys.argv[2:] in (["--records"], ["--statement"], ["--records-all"], ["--state
 def literal(words):
     return "cast(new (" + ", ".join(map(str, words)) + "), felt*)"
 
+if sys.argv[2:] == ["--builtin-layer"]:
+    print("""%builtins output range_check pq_wots_chain pq_slh_thash
+from starkware.cairo.common.alloc import alloc
+from starkware.cairo.common.memcpy import memcpy
+from wots_relation import nibbles
+
+func main{output_ptr: felt*, range_check_ptr, pq_wots_chain_ptr: felt*, pq_slh_thash_ptr: felt*}() {
+    alloc_locals;
+    let (local starts) = alloc();
+    let (local endpoints) = alloc();""")
+    print(f"    local seed: felt* = {literal(seed)};")
+    print(f"    let (checksum) = nibbles({layer_message}, starts + 32, 32, 0);")
+    print("    nibbles(checksum, starts + 35, 3, 0);")
+    ends = bytearray()
+    for index, digit in enumerate(digits):
+        offset = 16 * (1 + 14 * 13 + index)
+        node = signature[offset:offset+16]
+        address = bytearray(struct.pack(">BQBIII", 0, tree, 0, leaf, index, 0))
+        print("    assert [pq_wots_chain_ptr] = cast(seed, felt);")
+        print(f"    assert [pq_wots_chain_ptr + 1] = cast({literal(address)}, felt);")
+        print(f"    assert [pq_wots_chain_ptr + 2] = cast({literal(node)}, felt);")
+        print(f"    assert [pq_wots_chain_ptr + 3] = starts[{index}];")
+        for byte in range(16):
+            print(f"    assert endpoints[{16*index+byte}] = [pq_wots_chain_ptr + {4+byte}];")
+        print("    let pq_wots_chain_ptr = pq_wots_chain_ptr + 20;")
+        for step in range(digit, 15):
+            address[21] = step
+            node = sha(seed + bytes(48) + address + node)[:16]
+        ends.extend(node)
+    address = struct.pack(">BQBIII", 0, tree, 1, leaf, 0, 0)
+    print("    assert [pq_slh_thash_ptr] = cast(seed, felt);")
+    print(f"    assert [pq_slh_thash_ptr + 1] = cast({literal(address)}, felt);")
+    print("    assert [pq_slh_thash_ptr + 2] = cast(endpoints, felt);")
+    print("    assert [pq_slh_thash_ptr + 3] = 35;")
+    for index, byte in enumerate(sha(seed + bytes(48) + address + ends)[:16]):
+        print(f"    assert [pq_slh_thash_ptr + {4+index}] = {byte};")
+    print("""    memcpy(output_ptr, pq_slh_thash_ptr + 4, 16);
+    let output_ptr = output_ptr + 16;
+    let pq_slh_thash_ptr = pq_slh_thash_ptr + 20;
+    return ();
+}""")
+    sys.exit(0)
+
 print("""%builtins range_check bitwise
 from starkware.cairo.common.alloc import alloc
 from starkware.cairo.common.cairo_builtins import BitwiseBuiltin

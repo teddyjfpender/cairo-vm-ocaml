@@ -456,3 +456,28 @@ median of fifteen interleaved processes running 200 complete verifications
 with the combined descriptor layout. Each process also rejected a changed
 signature. Set `OXC_SLH_ITERATIONS` to a positive count when a longer
 sampling window is needed.
+
+### Executing one WOTS layer as Cairo instructions
+
+`layer_statement.py VECTORS --builtin-layer` emits a Cairo program for
+the first WOTS layer of that fixture. Compile with `--cairo_path
+bench/slh_sha2` and execute under the secure `perseverance_slh_sha2`
+layout. The generator derives the layer message from the FORS paths.
+Cairo derives the 35 chain digits and checksum, executes 35 WOTS
+descriptors, copies their endpoints into ordinary VM memory, and uses
+one seeded hash descriptor to compress the 35 endpoints. It checks all
+16 resulting bytes against the independent hashlib computation.
+
+| Applied packed transfer | Software Cairo chain check | OxCairo checked descriptors |
+|---|---:|---:|
+| BLAKE3 | 447,317 steps | 4,412 steps |
+| BLAKE2s | 421,753 steps | 4,412 steps |
+
+The software program checks each endpoint and finalizes the compression
+table using bitwise constraints. The execution-only layout deduces those
+compressions in native code and checks the compressed public key. These
+are interpreter step counts on the same chains, with different verification
+mechanisms. Neither number is a block proof cost or a full account receipt.
+Copying each fixed-size endpoint directly used 1,995 fewer steps per layer
+than calling Cairo memcpy for each chain. Both V2 fixtures rejected an
+incorrect final public-key byte.
