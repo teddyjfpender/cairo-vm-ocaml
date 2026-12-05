@@ -41,3 +41,36 @@ for chains in layers:
         kernel((Word * 8)(*seed), blocks, digits)
         assert [struct.pack(">16I", *blocks[i])[22:38] for i in range(len(batch))] == expected
 print("verified all 245 chain endpoints")
+
+# Time native per-layer calls in alternating order. Prepare identical inputs
+# before starting either timer, then check endpoints back in signature order.
+from statistics import median
+from time import perf_counter_ns
+
+layer_kernel = ctypes.CDLL(sys.argv[1]).arm_chain_layer
+layer_kernel.argtypes = [*kernel.argtypes, ctypes.c_int]
+layer_kernel.restype = None
+inputs = []
+for chains in layers:
+    seed = next(rows[0][16:24] for _, rows in chains if rows)
+    blocks = (Block * 35)()
+    expected = []
+    for i, (_, rows) in enumerate(chains):
+        blocks[i][:] = rows[0][:16] if rows else range(16)
+        expected.append(struct.pack(">4I", *rows[-1][24:28]) if rows else
+                        struct.pack(">16I", *blocks[i])[22:38])
+    inputs.append(((Word * 8)(*seed), blocks, (ctypes.c_ubyte * 35)(*(d for d, _ in chains)), expected))
+
+times = [[], []]
+for iteration in range(22):
+    for mode in (iteration % 2, 1 - iteration % 2):
+        work = [(s, type(b).from_buffer_copy(b), d, e) for s, b, d, e in inputs]
+        start = perf_counter_ns()
+        for s, b, d, _ in work:
+            layer_kernel(s, b, d, mode)
+        elapsed = perf_counter_ns() - start
+        if iteration:
+            times[mode].append(elapsed / 1000)
+        for _, b, _, expected in work:
+            assert [struct.pack(">16I", *block)[22:38] for block in b] == expected
+print(f"seven WOTS layers median us: scalar={median(times[0]):.1f}, grouped={median(times[1]):.1f}")

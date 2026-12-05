@@ -43,3 +43,51 @@ void arm_chain_batch(const uint32_t seed[8], uint32_t blocks[8][16],
         }
     }
 }
+
+/* Benchmark one complete layer from preformatted blocks in signature order. */
+void arm_chain_layer(const uint32_t seed[8], uint32_t blocks[35][16],
+                     const unsigned char digits[35], int batch) {
+    if (!batch) {
+        for (unsigned chain = 0; chain < 35; ++chain) {
+            uint32_t *block = blocks[chain];
+            for (unsigned step = digits[chain]; step < 15; ++step) {
+                uint32_t digest[8];
+                __builtin_memcpy(digest, seed, sizeof digest);
+                block[4] &= 0xffff0000;
+                block[5] = (block[5] & 0xffff) | (step << 16);
+                compress_words(digest, block);
+                block[5] = (block[5] & 0xffff0000) | (digest[0] >> 16);
+                for (unsigned i = 1; i < 4; ++i)
+                    block[5+i] = (digest[i-1] << 16) | (digest[i] >> 16);
+                block[9] = (digest[3] << 16) | (block[9] & 0xffff);
+            }
+        }
+        return;
+    }
+
+    unsigned counts[16] = {0}, order[35];
+    for (unsigned i = 0; i < 35; ++i) ++counts[digits[i]];
+    unsigned offset = 0;
+    for (unsigned i = 0; i < 16; ++i) {
+        unsigned count = counts[i];
+        counts[i] = offset;
+        offset += count;
+    }
+    for (unsigned i = 0; i < 35; ++i) order[counts[digits[i]]++] = i;
+
+    for (unsigned first = 0; first < 35; first += 8) {
+        uint32_t lanes[8][16] = {0};
+        unsigned char starts[8];
+        for (unsigned i = 0; i < 8; ++i) {
+            starts[i] = 15;
+            if (first+i < 35) {
+                unsigned chain = order[first+i];
+                starts[i] = digits[chain];
+                __builtin_memcpy(lanes[i], blocks[chain], sizeof lanes[i]);
+            }
+        }
+        arm_chain_batch(seed, lanes, starts);
+        for (unsigned i = 0; i < 8 && first+i < 35; ++i)
+            __builtin_memcpy(blocks[order[first+i]], lanes[i], sizeof lanes[i]);
+    }
+}
