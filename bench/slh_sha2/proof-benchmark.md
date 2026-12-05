@@ -588,3 +588,19 @@ digests under a freshly generated key. Both transfer fixtures rejected
 independent bit changes to the public seed, root, digest, signature
 randomizer, first FORS secret, first WOTS element and final XMSS sibling.
 These are execution-only measurements under the existing SLH layout.
+
+### Parallel SHA witness projection
+
+The four-row layout now projects independent batches of 64 compressions into
+disjoint trace slices and copies padding rows in parallel. The digest shift
+still runs after all rows are ready, including the cyclic boundary. Each
+active batch can hold its own temporary wide trace (about 1.9 MiB for a full
+64-compression batch in BabyBear).
+
+For the same BLAKE3 Merkle configuration and eight workers, six alternating
+baseline/candidate pairs per transfer produced byte-identical verified proofs
+in every pair. Median witness generation fell from 16.68 to 11.41 ms on the
+BLAKE3 transfer and from 16.34 to 11.53 ms on BLAKE2s. The respective total
+in-process times, including proof construction and checking, fell from
+285.21 to 281.58 ms and from 284.98 to 279.53 ms. Proof construction itself
+still took roughly 247 ms on each fixture.

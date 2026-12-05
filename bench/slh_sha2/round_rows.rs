@@ -410,24 +410,20 @@ pub fn generate<T: p3_field::PrimeField64>(records: &[[u32; 32]]) -> RowMajorMat
             copies.push((dst, src, 1));
         }
     }
-    let mut written = 0;
-    for batch in records.chunks(64) {
+    use p3_maybe_rayon::prelude::*;
+    let (actual, padding) = values.split_at_mut(records.len() * group);
+    actual.par_chunks_mut(64 * group).zip(records.par_chunks(64)).for_each(|(dest, batch)| {
         let mut inputs: Vec<[u32; 24]> =
             batch.iter().map(|r| r[..24].try_into().unwrap()).collect();
         inputs.resize(batch.len().next_power_of_two(), inputs[0]);
         let wide = p3_sha256_air::generate_trace_rows::<T>(inputs, 0);
-        for row in wide.values.chunks_exact(NUM_SHA256_COLS).take(batch.len()) {
-            let output = &mut values[written..written + group];
+        for (output, row) in dest.chunks_exact_mut(group).zip(wide.values.chunks_exact(NUM_SHA256_COLS)) {
             for &(dst, src, len) in &copies {
                 output[dst..dst + len].copy_from_slice(&row[src..src + len]);
             }
-            written += group;
         }
-    }
-    let (actual, padding) = values.split_at_mut(written);
-    for row in padding.chunks_exact_mut(group) {
-        row.copy_from_slice(&actual[..group]);
-    }
+    });
+    padding.par_chunks_mut(group).for_each(|row| row.copy_from_slice(&actual[..group]));
     // Each final phase reads its digest from the following first phase.
     // The trace is cyclic, including the final padding compression.
     let last = values.len() - group + OUTPUT;
