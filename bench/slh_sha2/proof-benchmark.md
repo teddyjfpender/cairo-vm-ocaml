@@ -481,3 +481,24 @@ mechanisms. Neither number is a block proof cost or a full account receipt.
 Copying each fixed-size endpoint directly used 1,995 fewer steps per layer
 than calling Cairo memcpy for each chain. Both V2 fixtures rejected an
 incorrect final public-key byte.
+
+### Cairo execution from FORS leaves to the complete public root
+
+Run `checked_tree.py VECTORS > tree.cairo`, compile with `--cairo_path
+bench/slh_sha2`, then execute with `--layout perseverance_slh_sha2
+--print_output --stats`. The generated program binds one fixed wallet
+fixture. Python evaluates the SHA-256 message digest and derives its tree,
+leaf and FORS indices at generation time. Cairo computes all 14 FORS roots,
+compresses them into the first layer message, derives every WOTS digit and
+checksum from that message or the preceding layer's root, and traverses
+all seven nine-level XMSS paths. It asserts and outputs the final 16 bytes.
+
+Both applied packed transfers took 67,076 VM steps and reproduced the
+wallet root `7ff40db839a1a8f7ff9973a1ddd8dd82`. The initial implementation
+used 129,160 steps. Fixed-width copies and reading seeded hash results
+directly from the builtin removed 62,084 steps. For each suite, regenerated
+fixtures with independent mutations of the message, FORS secret, first
+WOTS signature element, last XMSS sibling and expected root failed the
+Cairo root assertion. These measurements cover fixture-specialized
+execution. A generic account still needs runtime message hashing and
+address derivation, transaction and state binding, and a proof layout.
